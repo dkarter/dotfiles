@@ -27,7 +27,8 @@ Pass `--hwt-bin /path/to/hwt` only to select a different HWT executable.
   Refuse a stale/dirty checkout. Review the fetched base-to-head comparison in
   the checked-out worktree. Use its new root pane, or create a dedicated review
   tab if the checkout was reused. Never take over an existing agent or editor.
-  Do not use `hwt review`, its configured reviewer, or `--review-arg`.
+  Do not use `hwt review` or its configured reviewer, including reviewer arguments
+  passed after `--` (for example, `hwt review -- --some-arg --another-arg`).
 - Local: create a new tab in the caller's workspace, preserving the current
   checkout. Default to staged, unstaged, and non-ignored untracked changes;
   `--revisions` instead selects the specified Git comparison without local edits.
