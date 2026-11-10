@@ -45,14 +45,15 @@ case "$state" in
     ;;
 esac
 
-printf 'Mark %s as Done too? [y/N] ' "$ticket" >&2
+printf 'Update %s? [d] Done / [c] Cancel ticket / [Enter] Leave unchanged: ' "$ticket" >&2
 IFS= read -r answer || exit 0
 case "$answer" in
-  y | Y | yes | YES | Yes)
-    if ! lnr issue update "$ticket" --status Done --json >/dev/null; then
-      warn "could not mark ticket as Done"
-    fi
-    ;;
+  d | D | done | Done | DONE) status=Done ;;
+  c | C | cancel | Cancel | CANCEL) status=Canceled ;;
+  *) exit 0 ;;
 esac
+if ! lnr issue update "$ticket" --status "$status" --json >/dev/null; then
+  warn "could not mark ticket as $status"
+fi
 
 exit 0

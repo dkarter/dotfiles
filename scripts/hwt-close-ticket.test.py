@@ -120,44 +120,56 @@ sys.exit(int(os.environ.get('TEST_UPDATE_EXIT', '0')))
     def test_missing_lnr_skips_lookup(self):
         (self.bin / "lnr").unlink()
         output = self.run_hook()
-        self.assertNotIn("Mark", output)
+        self.assertNotIn("Update PLT-123?", output)
         self.assertEqual(self.calls(), [])
 
     def test_closed_ticket_does_not_prompt(self):
         for state in ("completed", "canceled"):
             with self.subTest(state=state):
                 output = self.run_hook(TEST_ISSUE=json.dumps({"issueId": "PLT-123", "status": {"type": state}}))
-                self.assertNotIn("Mark", output)
+                self.assertNotIn("Update PLT-123?", output)
         self.assertTrue(all(call == ["issue", "get", "PLT-123", "--json"] for call in self.calls()))
 
     def test_declining_or_enter_does_not_update(self):
-        for answer in ("n\n", "\n"):
+        for answer in ("n\n", "\n", "invalid\n", "y\n"):
             with self.subTest(answer=answer):
-                self.assertIn("[y/N]", self.run_hook(answer))
-        self.assertEqual(len(self.calls()), 2)
+                self.assertIn("[Enter] Leave unchanged", self.run_hook(answer))
+        self.assertEqual(len(self.calls()), 4)
         self.assertTrue(all(call[1] == "get" for call in self.calls()))
 
     def test_confirming_updates_only_the_assigned_ticket(self):
-        self.run_hook("y\n")
+        self.run_hook("d\n")
         self.assertEqual(self.calls(), [
             ["issue", "get", "PLT-123", "--json"],
             ["issue", "update", "PLT-123", "--status", "Done", "--json"],
         ])
 
+    def test_cancel_updates_only_the_assigned_ticket(self):
+        self.run_hook("c\n")
+        self.assertEqual(self.calls(), [
+            ["issue", "get", "PLT-123", "--json"],
+            ["issue", "update", "PLT-123", "--status", "Canceled", "--json"],
+        ])
+
+    def test_cancel_failure_does_not_block_removal(self):
+        output = self.run_hook("c\n", TEST_UPDATE_EXIT="1")
+        self.assertIn("could not mark ticket as Canceled", output)
+        self.assertEqual(len(self.calls()), 2)
+
     def test_lookup_failure_does_not_block_or_prompt(self):
         output = self.run_hook(TEST_GET_EXIT="1")
         self.assertIn("continuing worktree removal", output)
-        self.assertNotIn("Mark", output)
+        self.assertNotIn("Update PLT-123?", output)
         self.assertEqual(len(self.calls()), 1)
 
     def test_invalid_output_does_not_prompt(self):
         for data in ("not json", '{}', '{"issueId":"OTHER-1","status":{"type":"started"}}', '{"issueId":"PLT-123","status":{"type":"unknown"}}'):
             with self.subTest(data=data):
-                self.assertNotIn("Mark", self.run_hook(TEST_ISSUE=data))
+                self.assertNotIn("Update PLT-123?", self.run_hook(TEST_ISSUE=data))
         self.assertTrue(all(call[1] == "get" for call in self.calls()))
 
     def test_update_failure_does_not_block_removal(self):
-        output = self.run_hook("yes\n", TEST_UPDATE_EXIT="1")
+        output = self.run_hook("d\n", TEST_UPDATE_EXIT="1")
         self.assertIn("could not mark ticket as Done", output)
         self.assertEqual(len(self.calls()), 2)
 
