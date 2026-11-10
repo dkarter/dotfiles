@@ -8,15 +8,18 @@
         "command": ["playwright-mcp", "--browser", "webkit"]
       },
       "context7": {
+        "pool": true,
         "type": "remote",
         "url": "https://mcp.context7.com/mcp/oauth"
       },
       "github": {
+        "pool": true,
         "type": "remote",
         "url": "http://127.0.0.1:9090/github/mcp",
         "oauth": false
       },
       "linear": {
+        "pool": true,
         "type": "remote",
         "url": "https://mcp.linear.app/mcp",
         "oauth": {}
