@@ -4,6 +4,9 @@ set -euo pipefail
 TARGET_DIR="."
 FORCE="false"
 WITH_RENOVATE="false"
+WITH_FNOX="false"
+WITH_JACTIONLINT="false"
+PROFILE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -11,20 +14,39 @@ while [[ $# -gt 0 ]]; do
       FORCE="true"
       shift
       ;;
+    --go)
+      PROFILE="go"
+      shift
+      ;;
     --with-renovate)
       WITH_RENOVATE="true"
       shift
       ;;
+    --with-fnox)
+      WITH_FNOX="true"
+      shift
+      ;;
+    --with-jactionlint)
+      WITH_JACTIONLINT="true"
+      shift
+      ;;
     -h | --help)
       cat <<'EOF'
-Usage:
-  bash scripts/install_toolkit.sh [target-dir] [--with-renovate] [--force]
+Usage: bash scripts/install_toolkit.sh [target-dir] [--go] [--with-fnox] [--with-jactionlint] [--with-renovate] [--force]
 
-Options:
-  --with-renovate  Copy renovate.json template
-  --force          Overwrite existing files
+Default: Mise, hk, and Betterleaks only.
+  --go             Add native Go formatting, vet, race tests, and build tasks
+  --with-fnox      Add fnox only for projects needing secret-backed commands
+  --with-jactionlint
+                   Add jactionlint and shellcheck for GitHub Actions workflows
+  --with-renovate  Copy renovate.json
+  --force          Overwrite differing template files
 EOF
       exit 0
+      ;;
+    --*)
+      echo "Unknown option: $1" >&2
+      exit 2
       ;;
     *)
       TARGET_DIR="$1"
@@ -34,121 +56,60 @@ EOF
 done
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILL_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-TEMPLATE_DIR="$SKILL_DIR/assets/template"
+TEMPLATE_DIR="$(cd "$SCRIPT_DIR/../assets/template" && pwd)"
 TARGET_DIR="$(cd "$TARGET_DIR" && pwd)"
-
-if [[ ! -d $TEMPLATE_DIR ]]; then
-  echo "Template directory not found: $TEMPLATE_DIR" >&2
-  exit 1
-fi
-
-if [[ ! -d $TARGET_DIR ]]; then
-  echo "Target directory not found: $TARGET_DIR" >&2
-  exit 1
-fi
 
 copy_template() {
   local relative_path="$1"
-  local source="$TEMPLATE_DIR/$relative_path"
+  local source="$TEMPLATE_DIR/${PROFILE:+$PROFILE/}$relative_path"
   local destination="$TARGET_DIR/$relative_path"
-
   if [[ ! -f $source ]]; then
-    echo "Template file not found: $source" >&2
+    source="$TEMPLATE_DIR/$relative_path"
+  fi
+  if [[ ! -f $source ]]; then
+    echo "Template not found: $relative_path" >&2
     exit 1
   fi
-
-  mkdir -p "$(dirname "$destination")"
-
-  if [[ -f $destination ]]; then
+  if [[ -e $destination || -L $destination ]]; then
     if cmp -s "$source" "$destination"; then
-      echo "ok    $relative_path (already up to date)"
+      echo "ok    $relative_path"
       return
     fi
-
     if [[ $FORCE != "true" ]]; then
-      echo "skip  $relative_path (exists and differs; use --force to overwrite)"
+      echo "skip  $relative_path (exists and differs)"
       return
     fi
-
-    cp "$source" "$destination"
-    echo "update $relative_path"
-    return
+    if [[ -L $destination ]]; then
+      echo "Refusing to overwrite symlink: $destination" >&2
+      exit 1
+    fi
   fi
-
+  mkdir -p "$(dirname "$destination")"
   cp "$source" "$destination"
   echo "copy  $relative_path"
 }
 
-ensure_committed_github_backend() {
-  local destination="$TARGET_DIR/mise.toml"
-
-  if [[ ! -f $destination ]]; then
-    return
-  fi
-
-  python3 - "$destination" <<'PY'
-import pathlib
-import re
-import sys
-
-path = pathlib.Path(sys.argv[1])
-text = path.read_text(encoding="utf-8")
-
-github_pattern = re.compile(r'(?m)^\s*"github:crate-ci/committed"\s*=\s*"[^"]+"\s*$')
-legacy_patterns = [
-    re.compile(r'(?m)^(\s*)committed\s*=\s*"([^"]+)"\s*$'),
-    re.compile(r'(?m)^(\s*)"ubi:crate-ci/committed"\s*=\s*"([^"]+)"\s*$'),
-]
-
-if github_pattern.search(text):
-    print("ok    mise.toml (committed uses github backend)")
-    raise SystemExit(0)
-
-for pattern in legacy_patterns:
-    match = pattern.search(text)
-    if match:
-        indent, version = match.group(1), match.group(2)
-        replacement = f'{indent}"github:crate-ci/committed" = "{version}"'
-        updated = text[:match.start()] + replacement + text[match.end():]
-        path.write_text(updated, encoding="utf-8")
-        print("update mise.toml (committed -> github backend)")
-        raise SystemExit(0)
-
-if "[tools]" in text:
-    updated = re.sub(
-        r'(?m)^\[tools\]\s*$',
-        '[tools]\n"github:crate-ci/committed" = "latest"',
-        text,
-        count=1,
-    )
-else:
-    updated = text.rstrip("\n") + '\n\n[tools]\n"github:crate-ci/committed" = "latest"\n'
-
-path.write_text(updated, encoding="utf-8")
-print("update mise.toml (added committed github backend)")
-PY
-}
-
 copy_template "mise.toml"
-ensure_committed_github_backend
-copy_template "dprint.json"
 copy_template "hk.pkl"
-copy_template "committed.toml"
-copy_template "fnox.toml"
-copy_template ".github/jactionlint.yaml"
 
+if [[ $WITH_FNOX == "true" ]]; then
+  copy_template "fnox.toml"
+  mise -C "$TARGET_DIR" use --pin fnox@latest
+fi
+if [[ $WITH_JACTIONLINT == "true" ]]; then
+  copy_template ".github/jactionlint.yaml"
+  mise -C "$TARGET_DIR" use --pin jactionlint@latest shellcheck@latest
+  echo "Add the jactionlint hk step from references/customization.md to hk.pkl."
+fi
 if [[ $WITH_RENOVATE == "true" ]]; then
   copy_template "renovate.json"
 fi
 
 cat <<'EOF'
 
-Done.
-
 Run in the target repository:
+  mise trust
   mise install
   hk install --mise
-  mise run fmt
-  mise run fmt-check
+  mise run check
 EOF

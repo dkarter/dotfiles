@@ -1,0 +1,37 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+go = "latest"
+hk = "2.12.0"
+betterleaks = "1.9.0"
+
+[hooks]
+postinstall = "hk install --mise"
+
+[tasks.fmt]
+description = "Format Go source"
+run = "gofmt -s -w ."
+
+[tasks.fmt-check]
+description = "Check Go formatting without changing files"
+run = 'files="$(gofmt -s -l .)"; if [ -n "$files" ]; then printf "%s\n" "$files"; exit 1; fi'
+
+[tasks.vet]
+description = "Run Go static checks"
+run = "go vet ./..."
+
+[tasks.test]
+description = "Run Go tests with the race detector"
+run = "go test -race ./..."
+
+[tasks.build]
+description = "Compile all Go packages"
+run = "go build ./..."
+
+[tasks.secrets]
+description = "Scan project files for secrets without live validation"
+run = "betterleaks dir --redact --no-banner --validation=false ."
+
+[tasks.check]
+description = "Run formatting, static checks, tests, and secret scanning"
+depends = ["fmt-check", "vet", "test", "secrets"]

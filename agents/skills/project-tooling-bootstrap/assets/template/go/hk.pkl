@@ -1,0 +1,38 @@
+amends "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Builtins.pkl"
+
+hooks {
+  ["check"] {
+    steps {
+      ["go-fmt"] = Builtins.go_fmt
+    }
+  }
+
+  ["fix"] {
+    fix = true
+    steps {
+      ["go-fmt"] = Builtins.go_fmt
+    }
+  }
+
+  ["pre-commit"] {
+    fix = false
+    steps {
+      ["go-fmt"] = Builtins.go_fmt
+      ["betterleaks"] {
+        check = new CommandSpec {
+          command = "betterleaks git --pre-commit --staged --redact --no-banner --validation=false"
+          effect = "read"
+        }
+      }
+    }
+  }
+
+  ["pre-push"] {
+    steps {
+      ["checks"] {
+        check = "mise run check"
+      }
+    }
+  }
+}

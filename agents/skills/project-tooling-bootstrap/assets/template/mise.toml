@@ -1,22 +1,16 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
 [tools]
-"github:crate-ci/committed" = "latest"
-dprint = "latest"
-fnox = "latest"
 betterleaks = "1.9.0"
-hk = "latest"
-jactionlint = "latest"
-pitchfork = "latest"
-shellcheck = "latest"
+hk = "2.12.0"
 
 [hooks]
 postinstall = "hk install --mise"
 
-[tasks.fmt]
-description = "Formats all supported files"
-run = "dprint fmt"
+[tasks.secrets]
+description = "Scan project files for secrets without live validation"
+run = "betterleaks dir --redact --no-banner --validation=false ."
 
-[tasks.fmt-check]
-description = "Checks formatting and fails on differences"
-run = "dprint check"
+[tasks.check]
+description = "Run project checks"
+run = "hk check --all"
