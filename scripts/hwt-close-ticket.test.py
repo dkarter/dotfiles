@@ -141,7 +141,7 @@ sys.exit(int(os.environ.get('TEST_UPDATE_EXIT', '0')))
         self.run_hook("d\n")
         self.assertEqual(self.calls(), [
             ["issue", "get", "PLT-123", "--json"],
-            ["issue", "update", "PLT-123", "--status", "Done", "--json"],
+            ["issue", "update", "PLT-123", "--status", "Done / Released", "--json"],
         ])
 
     def test_cancel_updates_only_the_assigned_ticket(self):
@@ -170,7 +170,7 @@ sys.exit(int(os.environ.get('TEST_UPDATE_EXIT', '0')))
 
     def test_update_failure_does_not_block_removal(self):
         output = self.run_hook("d\n", TEST_UPDATE_EXIT="1")
-        self.assertIn("could not mark ticket as Done", output)
+        self.assertIn("could not mark ticket as Done / Released", output)
         self.assertEqual(len(self.calls()), 2)
 
 

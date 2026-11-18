@@ -48,7 +48,7 @@ esac
 printf 'Update %s? [d] Done / [c] Cancel ticket / [Enter] Leave unchanged: ' "$ticket" >&2
 IFS= read -r answer || exit 0
 case "$answer" in
-  d | D | done | Done | DONE) status=Done ;;
+  d | D | done | Done | DONE) status="Done / Released" ;;
   c | C | cancel | Cancel | CANCEL) status=Canceled ;;
   *) exit 0 ;;
 esac
