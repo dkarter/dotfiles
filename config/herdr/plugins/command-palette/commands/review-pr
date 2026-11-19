@@ -1,14 +1,35 @@
 #!/usr/bin/env zsh
 source "${0:A:h}/lib"
 
-cwd="$(current_pane_cwd)"
-repo_root="$(repo_root_for_cwd "$cwd")"
-if [[ -z "$repo_root" ]]; then
-  gum style --foreground="red" "Not in a git repository"
-  exit 1
-fi
-
 input="$(ink input --placeholder="GitHub PR URL, PR number, or branch name..." --fullscreen)" || exit 0
 [[ -z "$input" ]] && exit 0
 
-exec hwt review --cwd "$repo_root" --focus -- "$input"
+if [[ "$input" =~ '^https://github\.com/([^/]+)/([^/]+)/pull/([0-9]+)([/?#].*)?$' ]]; then
+  repo="$match[1]/$match[2]"
+  # Match herdr-checkout-repo's checkout location, not the active workspace.
+  repo_root="$HOME/dev/$match[2]"
+  input="https://github.com/$repo/pull/$match[3]"
+  if [[ ! -d "$repo_root" ]]; then
+    print -u2 -- "No local checkout for $repo at $repo_root."
+    print -u2 -- "Use 'Checkout GitHub repository' first. Press Enter to close."
+    read -r || true
+    exit 1
+  fi
+else
+  cwd="$(current_pane_cwd)"
+  repo_root="$(repo_root_for_cwd "$cwd")"
+  if [[ -z "$repo_root" ]]; then
+    print -u2 -- "PR numbers and branches require a git repository. Use a full GitHub PR URL from anywhere."
+    read -r || true
+    exit 1
+  fi
+fi
+
+if hwt review --cwd "$repo_root" --focus "$input"; then
+  exit 0
+else
+  result=$?
+  print -u2 -- "\nReview failed (exit $result). Press Enter to close."
+  read -r || true
+  exit "$result"
+fi
