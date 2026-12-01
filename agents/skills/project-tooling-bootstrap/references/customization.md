@@ -46,6 +46,19 @@ Add this step to the `check` hook (and a `fix` hook, if present) in hk.pkl:
 }
 ```
 
+Trace the repository's pre-push command. If it runs `hk check --all`, the hk
+step already covers pre-push. If it runs a standalone `mise run check` task
+that does not invoke the hk check hook, add this task to `mise.toml` and append
+`actions-lint` to the existing `[tasks.check]` dependency list:
+
+```toml
+[tasks.actions-lint]
+description = "Lint GitHub Actions workflows"
+run = "jactionlint"
+```
+
+Verify that the full check command runs jactionlint once.
+
 - Online checks call the GitHub API. jactionlint reads a token from
   `GITHUB_TOKEN`, `GH_TOKEN`, or `gh auth token`; without one it is rate
   limited. In CI, pass `GITHUB_TOKEN: ${{ github.token }}` to the check step.

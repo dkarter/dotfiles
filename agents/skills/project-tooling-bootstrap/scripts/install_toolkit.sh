@@ -99,7 +99,7 @@ fi
 if [[ $WITH_JACTIONLINT == "true" ]]; then
   copy_template ".github/jactionlint.yaml"
   mise -C "$TARGET_DIR" use --pin jactionlint@latest shellcheck@latest
-  echo "Add the jactionlint hk step from references/customization.md to hk.pkl."
+  echo "Follow the jactionlint setup in references/customization.md to wire linting into the project's checks."
 fi
 if [[ $WITH_RENOVATE == "true" ]]; then
   copy_template "renovate.json"

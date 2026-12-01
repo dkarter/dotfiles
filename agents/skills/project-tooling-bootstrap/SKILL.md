@@ -37,7 +37,8 @@ native checks. Optional flags:
 
 - `--with-fnox`: explicitly opt into secret-backed command configuration.
 - `--with-jactionlint`: lint GitHub Actions workflows with jactionlint and
-  shellcheck. Use only when the project has `.github/workflows`.
+  shellcheck. Use only when the project has `.github/workflows`. After install,
+  wire linting into the existing checks using [the jactionlint setup](references/customization.md#jactionlint).
 - `--with-renovate`: include Renovate only when the project will use it.
 - `--force`: overwrite differing template files only with authorization.
 
