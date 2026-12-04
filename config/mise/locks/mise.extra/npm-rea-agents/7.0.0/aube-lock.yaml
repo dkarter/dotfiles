@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       rea-agents:
-        specifier: 6.10.1
-        version: 6.10.1
+        specifier: 7.0.0
+        version: 7.0.0
 
 packages:
 
@@ -27,8 +27,8 @@ packages:
   bl@4.1.0:
     resolution: {integrity: sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==}
 
-  brace-expansion@5.1.0:
-    resolution: {integrity: sha512-aa11Dv491GKnYqxaul3aRJ0szew7yMJMfZPnqD44NjGrZXoj62l41OEDDpdpC4eE2P88vBFfLuSyRhpG91NUvg==}
+  brace-expansion@5.1.2:
+    resolution: {integrity: sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==}
     engines: {node: 20 || >=22}
 
   buffer@5.7.1:
@@ -115,8 +115,8 @@ packages:
     resolution: {integrity: sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==}
     hasBin: true
 
-  rea-agents@6.10.1:
-    resolution: {integrity: sha512-3AWrfFEXppvC98FWhZR2Tzulnqs5xJQrSKmAub6+QME/I58Pr3h8pHqqwM30z2DvlnIx/8Hsu8woMngfi4SNyg==}
+  rea-agents@7.0.0:
+    resolution: {integrity: sha512-aIQx6EVG94lYF0B6CR9LZY0Su+rfhekljIgEdCrAvB/YwIeL9heJYgDDXvKn/2XIbuggNLAs512JmWmAodGMng==}
     engines: {node: ^22.23.4 || ^24.22.1 || >=26.12.1}
     hasBin: true
 
@@ -181,7 +181,7 @@ snapshots:
       readable-stream: 3.6.2
     optional: true
 
-  brace-expansion@5.1.0:
+  brace-expansion@5.1.2:
     dependencies:
       balanced-match: 4.0.4
     optional: true
@@ -244,7 +244,7 @@ snapshots:
 
   minimatch@10.2.6:
     dependencies:
-      brace-expansion: 5.1.0
+      brace-expansion: 5.1.2
     optional: true
 
   minimist@1.2.8:
@@ -296,7 +296,7 @@ snapshots:
       strip-json-comments: 2.0.1
     optional: true
 
-  rea-agents@6.10.1:
+  rea-agents@7.0.0:
     optionalDependencies:
       frida: 17.23.2
     bundledDependencies:
@@ -309,6 +309,7 @@ snapshots:
       - '@modelcontextprotocol/client'
       - '@modelcontextprotocol/server'
       - '@msgpack/msgpack'
+      - '@napi-rs/lzma'
       - '@toon-format/toon'
       - '@xmldom/xmldom'
       - '@xterm/addon-serialize'
