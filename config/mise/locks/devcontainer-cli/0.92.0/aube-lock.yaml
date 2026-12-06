@@ -1,0 +1,24 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@devcontainers/cli':
+        specifier: 0.92.0
+        version: 0.92.0
+
+packages:
+
+  '@devcontainers/cli@0.92.0':
+    resolution: {integrity: sha512-rk3jJsealrtyrS7gl3tRFamgWHY9NHGxBcrHbszrJtJuT0rpXPaM+/Ko9fc1uJAv+yhq/BODW/OZupCJd7+pCA==}
+    engines: {node: '>=22.12.0'}
+    hasBin: true
+
+snapshots:
+
+  '@devcontainers/cli@0.92.0': {}
