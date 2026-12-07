@@ -19,3 +19,10 @@ TUI navigator when both the TUI and native terminal environments are present.
   Neovim for that handoff.
 - Resize: moves the nearest weighted divider in the requested direction.
   This resizes native splits, even when Neovim is focused.
+- `Cmd+Shift+O`: toggle the blurred background at 90% terminal opacity.
+  On first use, Herdr makes a personal copy of the main layout for this setting.
+  This layout gives the terminal and window chrome a shared background and
+  keeps tab shapes visible without hovering.
+- `Cmd+Shift+.`: open Vellum in the focused terminal's working directory.
+  Enter inserts the selected `@path` at the cursor without submitting it.
+- `Cmd+Ctrl+S`: show or hide the sidebar, like `Cmd+B`.

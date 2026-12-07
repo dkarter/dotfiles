@@ -36,6 +36,8 @@
     "cmd-/": "app.help",
     "cmd-shift-/": "app.help",
     "cmd-b": "layout.toggle:sidebar",
+    "cmd-ctrl-s": "layout.toggle:sidebar",
+    "cmd-shift-o": "mod.open:dotfiles-glass",
     "cmd-=": "app.zoom_in",
     "cmd-+": "app.zoom_in",
     "cmd--": "app.zoom_out",
@@ -104,6 +106,7 @@
     "ctrl-z ?": "app.help"
   },
   "terminal": {
+    "cmd-shift-.": "mod.open:dotfiles-file-picker",
     "cmd-f": "terminal.search",
     "cmd-a": "terminal.select_all",
     "cmd-c": "terminal.copy",

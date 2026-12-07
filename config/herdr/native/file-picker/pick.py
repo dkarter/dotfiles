@@ -1,0 +1,87 @@
+"""Run Vellum in its own terminal and insert the result in the originating pane."""
+
+import json
+import shutil
+import struct
+import subprocess
+import sys
+from pathlib import Path
+from threading import Timer
+
+
+# https://github.com/herdrdev/herdr-core/blob/v0.1.23/schema/README.md
+HEADER = struct.Struct("<IBI")
+DATA, CLOSE = 0, 2
+
+
+def frame(channel, kind, payload=b""):
+    return HEADER.pack(channel, kind, len(payload)) + payload
+
+
+def request(method, **params):
+    return json.dumps(
+        {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+    ).encode()
+
+
+def result(payload):
+    reply = json.loads(payload)
+    if "error" in reply:
+        raise RuntimeError(reply["error"]["message"])
+    return reply["result"]
+
+
+def receive(stream):
+    header = stream.read(HEADER.size)
+    if len(header) != HEADER.size:
+        raise RuntimeError("Herdr core disconnected.")
+    channel, kind, size = HEADER.unpack(header)
+    return channel, kind, stream.read(size)
+
+
+def insert(address, text):
+    hc = shutil.which("hc") or str(Path.home() / ".local/bin/hc")
+    # Reuse the pane's current dimensions so attaching does not reflow it.
+    terminal = json.loads(
+        subprocess.check_output([hc, "get", "--json", address], timeout=5)
+    )
+    attach = request(
+        "terminal.attach", terminal=address, cols=terminal["cols"], rows=terminal["rows"]
+    )
+    with subprocess.Popen([hc, "connect"], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as core:
+        deadline = Timer(5, core.kill)
+        deadline.start()
+        try:
+            core.stdin.write(request("hello", generation=1, framed=True) + b"\n")
+            core.stdin.flush()
+            result(core.stdout.readline())
+            core.stdin.write(frame(0, DATA, attach))
+            core.stdin.flush()
+            _, _, payload = receive(core.stdout)
+            channel = result(payload)["channel"]
+            core.stdin.write(frame(channel, DATA, text.encode()) + frame(channel, CLOSE))
+            core.stdin.flush()
+            while True:
+                stream, kind, payload = receive(core.stdout)
+                if stream == channel and kind == CLOSE:
+                    if payload:
+                        raise RuntimeError("The originating terminal closed.")
+                    break
+        finally:
+            deadline.cancel()
+            core.terminate()
+
+
+def main():
+    vlm = shutil.which("vlm") or str(Path.home() / ".local/share/mise/shims/vlm")
+    picker = subprocess.run([vlm, "files"], stdout=subprocess.PIPE, check=True)
+    path = picker.stdout.removesuffix(b"\n").decode()
+    if not path:
+        return
+    if any(ord(char) < 32 or ord(char) == 127 for char in path):
+        raise ValueError("Cannot insert a path containing terminal control characters.")
+    insert(sys.argv[1], "@" + path)
+
+
+if __name__ == "__main__":
+    main()
