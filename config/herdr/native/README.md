@@ -25,6 +25,9 @@ TUI navigator when both the TUI and native terminal environments are present.
   keeps tab shapes visible without hovering.
 - `Cmd+Shift+.`: open Vellum in the focused terminal's working directory.
   Enter inserts the selected `@path` at the cursor without submitting it.
+- `Ctrl+Z`, then `Shift+I`: open a Vellum pane picker for the current tab.
+  Enter inserts a command to read the selected pane's recent output at the
+  cursor without submitting it.
 - `Cmd+Ctrl+S`: show or hide the sidebar, like `Cmd+B`.
 - Click a PR number in Spaces to see its title and state, copy its link, or
   open it on GitHub.
@@ -36,8 +39,8 @@ TUI navigator when both the TUI and native terminal environments are present.
 - `Cmd+[` / `Cmd+]` select the previous or next workspace.
   `Cmd+Shift+N` opens a new space.
 - Use the chevron to fold a space's worktree branches. In the command palette,
-  use **Focus current space tree** to show only that space and its worktrees,
-  or **Show all spaces** to return.
+  **Focus current space tree** toggles between the current tree and all spaces.
+  **Collapse other space trees** (`Cmd+Alt+B`) leaves only the current tree expanded.
 - `Cmd+P` opens the workspace switcher, `Cmd+Alt+P` the agent switcher, and
   `Cmd+Shift+P` the command palette. Use `Ctrl+N` / `Ctrl+P` or the arrow
   keys in these menus. The palette marks pane moves and HWT ticket actions as

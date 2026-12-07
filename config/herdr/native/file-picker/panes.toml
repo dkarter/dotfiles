@@ -1,0 +1,32 @@
+#:schema https://raw.githubusercontent.com/dkarter/vellum/refs/heads/main/schemas/vellum.schema.json
+
+[search]
+title = "Panes"
+placeholder = "Inspect a pane in this tab..."
+
+[source]
+stdin = true
+
+[item]
+value = "$terminal"
+template = [
+  [
+    { token = "$label", bold = true },
+    "  ",
+    { token = "$status", fg = "#7dcfff" },
+    { token = "$current", fg = "#9ece6a", searchable = false, align = "right" },
+  ],
+  [
+    { token = "$cwd", fg = "#565f89" },
+    "  ",
+    { token = "$terminal", fg = "#565f89" },
+  ],
+]
+
+[preview]
+enabled = true
+initial_scroll = "bottom"
+position = "right"
+size = 55
+title = "Recent output"
+command = ["hc", "read", "$terminal", "--lines", "160"]

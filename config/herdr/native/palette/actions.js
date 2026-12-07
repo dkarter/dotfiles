@@ -187,11 +187,23 @@ const direct = (label, id, args, icon) => ({
   go: () => run(id, args),
 });
 
+function rootId() {
+  const id = focused()?.space;
+  return shared('dotfiles.spaces.roots')?.[id] ?? id;
+}
+
+export function collapseOtherTrees() {
+  const current = rootId();
+  if (!current) return;
+  const roots = shared('dotfiles.spaces.roots') ?? {};
+  const folded = new Set();
+  for (const [id, root] of Object.entries(roots)) {
+    if (id !== root && root !== current) folded.add(root);
+  }
+  setShared(foldKey, [...folded]);
+}
+
 export function paletteActions() {
-  const rootId = () => {
-    const id = focused()?.space;
-    return shared('dotfiles.spaces.roots')?.[id] ?? id;
-  };
   return [
     { label: 'Open Project agent', mode: 'project', icon: 'terminal' },
     { ...direct('New workspace', 'space.new', undefined, 'folder-plus'), preferredKey: 'cmd-shift-n' },
@@ -278,6 +290,10 @@ export function paletteActions() {
       go: () => {
         const id = rootId();
         if (!id) return;
+        if (shared(focusKey) === id) {
+          setShared(focusKey, null);
+          return;
+        }
         const folded = new Set(shared(foldKey) ?? []);
         if (folded.delete(id)) setShared(foldKey, [...folded]);
         setShared(focusKey, id);
@@ -295,6 +311,12 @@ export function paletteActions() {
         else folded.add(id);
         setShared(foldKey, [...folded]);
       },
+    },
+    {
+      label: 'Collapse other space trees',
+      icon: 'chevron-right',
+      binding: 'mod.open:dotfiles-collapse-other-trees',
+      go: collapseOtherTrees,
     },
     direct('Toggle Agent Board', 'mod.open', { name: 'dotfiles-agent-board' }, 'layers'),
     direct('Native Herdr commands', 'app.palette', undefined, 'search'),

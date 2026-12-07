@@ -15,7 +15,7 @@ import {
   theme,
   window,
 } from 'herdr';
-import { launchAgent, paletteActions, reviewActions } from './actions.js';
+import { collapseOtherTrees, launchAgent, paletteActions, reviewActions } from './actions.js';
 
 const modes = {
   commands: 'Command palette',
@@ -52,6 +52,14 @@ function shortcut(row, bindings, mac) {
 
 export default class Palette extends View {
   init(_props, cx) {
+    if (props()?.action === 'collapse-other-trees') {
+      this.actionOnly = true;
+      if (!checking()) {
+        collapseOtherTrees();
+        this.close();
+      }
+      return;
+    }
     this.mode = props()?.mode || 'commands';
     this.commandRows = paletteActions();
     this.handle = cx.focus_handle();
@@ -205,6 +213,7 @@ export default class Palette extends View {
   }
 
   render() {
+    if (this.actionOnly) return div().size(0);
     const t = theme();
     const rows = this.rows();
     const selected = Math.min(this.at, rows.length - 1);
