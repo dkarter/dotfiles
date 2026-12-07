@@ -6,6 +6,26 @@ const icon = 'mods/dotfiles-glass/pull-request.svg';
 const fields = 'number,title,url,state,isDraft,headRefName,baseRefName,reviewDecision';
 const refreshMs = 60_000;
 const prUrl = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/pull\/([1-9]\d*)$/;
+let localGh;
+
+export async function github(args, options = {}) {
+  const target = { timeout: 8000, ...options };
+  if (target.on) return exec('gh', args, target);
+  try {
+    return await exec((await localGh) || 'gh', args, target);
+  } catch (error) {
+    // Desktop launches may have mise but omit its shims and tool directories.
+    localGh ??= exec('mise', ['which', 'gh'], { cwd: home(), timeout: 4000 })
+      .then(({ code, stdout }) => (code === 0 ? stdout.trim() : ''))
+      .catch(() => '');
+    const binary = await localGh;
+    if (!binary) {
+      localGh = null;
+      throw error;
+    }
+    return exec(binary, args, target);
+  }
+}
 
 function appearance(pr, t) {
   if (pr.state === 'MERGED') return ['Merged', t.ansi5];
@@ -60,23 +80,7 @@ export class PullRequests {
 
   async lookup(cwd, machine, branch) {
     const args = ['pr', 'view', '--json', fields];
-    const options = { cwd, on: machine, timeout: 8000 };
-    let result;
-    try {
-      result = await exec('gh', args, options);
-    } catch (error) {
-      if (machine) throw error;
-      // Desktop launches may have mise but omit its shims and tool directories.
-      this.localGh ??= exec('mise', ['which', 'gh'], { cwd: home(), timeout: 4000 })
-        .then(({ code, stdout }) => (code === 0 ? stdout.trim() : ''))
-        .catch(() => '');
-      const binary = await this.localGh;
-      if (!binary) {
-        this.localGh = null;
-        throw error;
-      }
-      result = await exec(binary, args, options);
-    }
+    const result = await github(args, { cwd, on: machine });
     if (result.code !== 0) {
       if (/no pull requests? found|none of the git remotes/i.test(result.stderr)) return null;
       throw new Error('GitHub pull request lookup failed');
@@ -87,10 +91,14 @@ export class PullRequests {
     return { ...pr, repo: match[1] };
   }
 
-  badge(key, branch, t) {
+  get(key, branch) {
     const entry = this.entries.get(key);
-    if (!entry?.pr || entry.branch !== branch) return null;
-    const pr = entry.pr;
+    return entry?.branch === branch ? entry?.pr : null;
+  }
+
+  badge(key, branch, t) {
+    const pr = this.get(key, branch);
+    if (!pr) return null;
     const [state, color] = appearance(pr, t);
     const label = `Pull request #${pr.number} · ${state}`;
     return h_flex()

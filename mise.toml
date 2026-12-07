@@ -84,10 +84,18 @@ press_and_hold = false
 # Only link visible entries; Finder creates .DS_Store in both directories.
 "~/.config/[!.]*" = "config/[!.]*"
 "~/.config/herdr-app/keys.json/dotfiles" = { source = "config/herdr/native/keys.json", merge = true }
+"~/.config/herdr-app/layouts/dotfiles-agent-board.json" = { source = "config/herdr/native/agent-board.json", mode = "copy" }
 "~/.config/herdr-app/layouts/terminals-focus.json" = { source = "config/herdr/native/terminals-focus.json", mode = "copy" }
+"~/.config/herdr-app/mods/dotfiles-agent-board/main.js" = "config/herdr/native/board/main.js"
+"~/.config/herdr-app/mods/dotfiles-agent-board/mod.json" = "config/herdr/native/board/mod.json"
 "~/.config/herdr-app/mods/dotfiles-copy-mode" = "config/herdr/native/copy-mode"
 "~/.config/herdr-app/mods/dotfiles-file-picker" = "config/herdr/native/file-picker"
 "~/.config/herdr-app/mods/dotfiles-glass" = "config/herdr/native/glass"
+"~/.config/herdr-app/mods/dotfiles-palette" = "config/herdr/native/palette"
+"~/.config/herdr-app/mods/dotfiles-workspace-picker/main.js" = "config/herdr/native/palette-launchers/spaces.js"
+"~/.config/herdr-app/mods/dotfiles-workspace-picker/mod.json" = "config/herdr/native/palette-launchers/mod.json"
+"~/.config/herdr-app/mods/dotfiles-agent-picker/main.js" = "config/herdr/native/palette-launchers/agents.js"
+"~/.config/herdr-app/mods/dotfiles-agent-picker/mod.json" = "config/herdr/native/palette-launchers/mod.json"
 "~/.config/herdr-app/mods/dotfiles-nav-left/main.js" = "config/herdr/native/navigation/main.js"
 "~/.config/herdr-app/mods/dotfiles-nav-left/mod.json" = "config/herdr/native/navigation/left.json"
 "~/.config/herdr-app/mods/dotfiles-nav-down/main.js" = "config/herdr/native/navigation/main.js"

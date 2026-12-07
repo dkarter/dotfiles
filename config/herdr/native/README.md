@@ -26,3 +26,19 @@ TUI navigator when both the TUI and native terminal environments are present.
 - `Cmd+Shift+.`: open Vellum in the focused terminal's working directory.
   Enter inserts the selected `@path` at the cursor without submitting it.
 - `Cmd+Ctrl+S`: show or hide the sidebar, like `Cmd+B`.
+- Click a PR number in Spaces to see its title and state, copy its link, or
+  open it on GitHub.
+- Agent icons in a space show live status. Click an icon to go to that agent.
+- `Cmd+Shift+K` or **Toggle Agent Board** opens a separate view of agent
+  activity and your open, draft, and landed-today PR counts. It shows the last
+  successful counts while refreshing. Use the same shortcut or **Back to
+  terminals** to return.
+- `Cmd+[` / `Cmd+]` select the previous or next workspace.
+  `Cmd+Shift+N` opens a new space.
+- Use the chevron to fold a space's worktree branches. In the command palette,
+  use **Focus current space tree** to show only that space and its worktrees,
+  or **Show all spaces** to return.
+- `Cmd+P` opens the workspace switcher, `Cmd+Alt+P` the agent switcher, and
+  `Cmd+Shift+P` the command palette. Use `Ctrl+N` / `Ctrl+P` or the arrow
+  keys in these menus. The palette marks pane moves and HWT ticket actions as
+  unavailable in native Herdr.
