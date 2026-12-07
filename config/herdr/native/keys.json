@@ -20,6 +20,8 @@
     "cmd-p": "mod.open:dotfiles-workspace-picker",
     "cmd-alt-p": "mod.open:dotfiles-agent-picker",
     "cmd-shift-p": "mod.open:dotfiles-palette",
+    "cmd-u": "mod.open:dotfiles-links",
+    "cmd-shift-f": "mod.open:dotfiles-visible-files",
     "cmd-,": "app.settings",
     "cmd-d": "pane.split:right",
     "cmd-shift-d": "pane.split:down",
@@ -75,6 +77,7 @@
     "ctrl-z shift-j": "mod.open:dotfiles-agent-picker",
     "ctrl-z shift-i": "mod.open:dotfiles-pane-picker",
     "ctrl-z shift-p": "mod.open:dotfiles-palette",
+    "ctrl-z u": "mod.open:dotfiles-pr-or-repo",
     "ctrl-z c": "tab.new",
     "ctrl-z ,": "tab.rename",
     "ctrl-z left": "tab.prev",
@@ -111,6 +114,7 @@
     "ctrl-z ?": "app.help"
   },
   "mod:dotfiles-palette": {
+    "ctrl-a": "dotfiles-palette.file-actions",
     "ctrl-n": "dotfiles-palette.next",
     "ctrl-p": "dotfiles-palette.prev"
   },

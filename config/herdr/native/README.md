@@ -28,6 +28,11 @@ TUI navigator when both the TUI and native terminal environments are present.
 - `Ctrl+Z`, then `Shift+I`: open a Vellum pane picker for the current tab.
   Enter inserts a command to read the selected pane's recent output at the
   cursor without submitting it.
+- `Ctrl+Z`, then `U`: open the focused checkout's pull request, or its GitHub repository.
+- `Cmd+U`: search web links visible in the current tab's terminal panes. Enter opens the selected link.
+  Domains without a scheme open over HTTPS.
+- `Cmd+Shift+F`: find existing file paths visible in this tab. Enter opens the file in Neovim,
+  including any line or range shown. `Ctrl+A` offers open, copy, and paste actions.
 - `Cmd+Ctrl+S`: show or hide the sidebar, like `Cmd+B`.
 - Click a PR number in Spaces to see its title and state, copy its link, or
   open it on GitHub.

@@ -21,6 +21,11 @@ def location_command(reference):
     return f"normal! {int(start)}G"
 
 
+def edit_command(path, location):
+    command = "execute 'edit ' . fnameescape('" + path.replace("'", "''") + "')"
+    return command + " | " + location if location else command
+
+
 def herdr(*args):
     return subprocess.check_output(
         [os.environ.get("HERDR_BIN_PATH", "herdr"), *args], text=True
@@ -28,10 +33,17 @@ def herdr(*args):
 
 
 def main():
-    path = os.path.abspath(sys.argv[1])
-    location = location_command(sys.argv[2]) if len(sys.argv) > 2 else None
+    commands_only = sys.argv[1:2] == ["--commands"]
+    args = sys.argv[2:] if commands_only else sys.argv[1:]
+    path = os.path.abspath(args[0])
+    location = location_command(args[1]) if len(args) > 1 else None
     if not os.path.isfile(path):
         sys.exit(f"File no longer exists: {path}")
+    if commands_only:
+        if any(ord(char) < 32 or ord(char) == 127 for char in path):
+            sys.exit("Cannot open a path containing terminal control characters.")
+        print(json.dumps({"edit": edit_command(path, location), "location": location, "folder": os.path.dirname(path)}))
+        return
     active = os.environ.get("HERDR_ACTIVE_PANE_ID") or os.environ.get("HERDR_PANE_ID")
     if not active:
         sys.exit("No active Herdr pane")
@@ -41,11 +53,8 @@ def main():
         info = json.loads(herdr("pane", "process-info", "--pane", pane_id))["result"]["process_info"]
         if any(process["name"] in ("nvim", "neovim") for process in info["foreground_processes"]):
             # Send a Vim command, escaping the path as a Vim string and filename.
-            command = "execute 'edit ' . fnameescape('" + path.replace("'", "''") + "')"
-            if location:
-                command += " | " + location
             herdr("pane", "send-keys", pane_id, "esc", ":")
-            herdr("pane", "send-text", pane_id, command)
+            herdr("pane", "send-text", pane_id, edit_command(path, location))
             herdr("pane", "send-keys", pane_id, "enter")
             return
     new = json.loads(herdr("pane", "split", "--pane", active, "--direction", "right", "--cwd", os.path.dirname(path), "--focus"))["result"]["pane"]["pane_id"]

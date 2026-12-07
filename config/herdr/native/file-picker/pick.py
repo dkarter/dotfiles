@@ -42,12 +42,22 @@ def receive(stream):
     return channel, kind, stream.read(size)
 
 
-def insert(address, text):
-    hc = shutil.which("hc") or str(Path.home() / ".local/bin/hc")
+def hc_binary():
+    return shutil.which("hc") or str(Path.home() / ".local/bin/hc")
+
+
+def insert(address, text, editor=False):
+    hc = hc_binary()
     # Reuse the pane's current dimensions so attaching does not reflow it.
     terminal = json.loads(
         subprocess.check_output([hc, "get", "--json", address], timeout=5)
     )
+    if editor:
+        foreground = terminal.get("foreground") or {}
+        if foreground.get("name") not in ("nvim", "neovim"):
+            raise RuntimeError("Neovim is no longer in the foreground.")
+        # Leave any editor mode, including a :terminal buffer, before running the command.
+        text = "\x1c\x0e:" + text + "\r"
     attach = request(
         "terminal.attach", terminal=address, cols=terminal["cols"], rows=terminal["rows"]
     )
@@ -106,6 +116,12 @@ def choose_pane(vlm, target, palette, candidates):
 
 
 def main():
+    if sys.argv[1:2] in (["--insert"], ["--edit"]):
+        _, mode, target, text = sys.argv
+        if any(ord(char) < 32 or ord(char) == 127 for char in text):
+            raise ValueError("Cannot insert text containing terminal control characters.")
+        insert(target, text, editor=mode == "--edit")
+        return
     vlm = shutil.which("vlm") or str(Path.home() / ".local/share/mise/shims/vlm")
     target = sys.argv[1]
     if len(sys.argv) > 2:

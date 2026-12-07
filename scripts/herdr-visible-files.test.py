@@ -60,6 +60,23 @@ class VisibleFilesTest(unittest.TestCase):
             self.assertEqual([entry["path"] for entry in entries], [str(path)] * 3)
             self.assertEqual([entry["reference"] for entry in entries], [f"{path}:12", f"{path}:200", str(path)])
 
+    def test_native_screens_deduplicate_wrapped_references_across_panes(self):
+        with tempfile.TemporaryDirectory() as cwd:
+            path = Path(cwd) / "lib/example.ex"
+            path.parent.mkdir()
+            path.touch()
+            screens = [
+                {"cwd": cwd, "width": 80, "title": "First", "text": "lib/\n  example.ex:12–15"},
+                {"cwd": cwd, "width": 80, "title": "Second", "text": "lib/example.ex:12–15\nlib/example.ex:30"},
+            ]
+            output = io.StringIO()
+            args = ["herdr-visible-files", "--screens", *(json.dumps(screen) for screen in screens)]
+            with patch("sys.argv", args), patch("sys.stdout", output):
+                VISIBLE_FILES["main"]()
+            entries = json.loads(output.getvalue())
+            self.assertEqual([entry["reference"] for entry in entries], [f"{path}:12–15", f"{path}:30"])
+            self.assertEqual([entry["pane_title"] for entry in entries], ["First", "Second"])
+
     def test_line_references(self):
         with tempfile.TemporaryDirectory() as cwd:
             path = Path(cwd) / "lib/connect/sharding/actions/get_sharding_readiness.ex"
@@ -199,6 +216,18 @@ class VisibleFilesTest(unittest.TestCase):
         self.assertEqual(command("lib/example.ex:191–203"), "normal! 191GV203G")
         self.assertEqual(command("lib/example.ex:191-203"), "normal! 191GV203G")
         self.assertIsNone(command("lib/example.ex"))
+
+    def test_native_open_commands_preserve_range_and_escape_path(self):
+        with tempfile.TemporaryDirectory() as cwd:
+            path = Path(cwd) / "a file's name.ex"
+            path.touch()
+            output = io.StringIO()
+            with patch("sys.argv", ["herdr-open-visible-file", "--commands", str(path), "file.ex:12–15"]), patch("sys.stdout", output):
+                OPENER["main"]()
+            commands = json.loads(output.getvalue())
+            self.assertEqual(commands["folder"], cwd)
+            self.assertEqual(commands["location"], "normal! 12GV15G")
+            self.assertIn("a file''s name.ex') | normal! 12GV15G", commands["edit"])
 
     def test_new_pane_opens_at_range(self):
         with tempfile.TemporaryDirectory() as cwd:

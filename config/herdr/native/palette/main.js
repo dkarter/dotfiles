@@ -16,11 +16,15 @@ import {
   window,
 } from 'herdr';
 import { collapseOtherTrees, launchAgent, paletteActions, reviewActions } from './actions.js';
+import { visibleLinks } from './links.js';
+import { fileActions, visibleFileRows } from './visible-files.js';
 
 const modes = {
   commands: 'Command palette',
   spaces: 'Switch workspace',
   agents: 'Switch agent',
+  links: 'Visible URLs',
+  'visible-files': 'Visible Files',
   project: 'Choose a project agent',
   'prompt-agent': 'Choose an agent',
   reviewer: 'Review changes with…',
@@ -56,11 +60,12 @@ export default class Palette extends View {
       this.actionOnly = true;
       if (!checking()) {
         collapseOtherTrees();
-        this.close();
+        this.dismiss();
       }
       return;
     }
     this.mode = props()?.mode || 'commands';
+    this.visibleRows = [];
     this.commandRows = paletteActions();
     this.handle = cx.focus_handle();
     this.scroll = ScrollHandle.new();
@@ -76,6 +81,21 @@ export default class Palette extends View {
     if (checking()) return;
     this.input.focus();
     cx.timer.after(100, () => this.input.focus());
+    if (this.mode === 'links' || this.mode === 'visible-files') {
+      const origin = focused();
+      this.fileOrigin = origin;
+      this.busy = true;
+      cx.spawn(async (cx) => {
+        try {
+          this.visibleRows = this.mode === 'links' ? await visibleLinks() : await visibleFileRows(origin);
+        } catch (error) {
+          this.error = String(error);
+        } finally {
+          this.busy = false;
+          cx.notify();
+        }
+      });
+    }
     this.loadAgents(cx);
     cx.spawn(async (cx) => {
       for (;;) {
@@ -83,11 +103,12 @@ export default class Palette extends View {
         if (command === 'next') this.move(1, cx);
         if (command === 'prev') this.move(-1, cx);
         if (command === 'accept') this.choose(this.rows()[this.at], cx);
+        if (command === 'file-actions') this.showFileActions(cx);
       }
     });
   }
 
-  close() {
+  dismiss() {
     if (props()?.overlay) closeOverlay(props().overlay);
   }
 
@@ -112,7 +133,9 @@ export default class Palette extends View {
     let rows = this.commandRows;
     const allowed = shared('dotfiles.spaces.focus') && shared('dotfiles.spaces.visible');
     const included = (id) => !allowed || allowed.includes(id);
-    if (this.mode === 'spaces') {
+    if (this.fileSelection) rows = fileActions(this.fileSelection, this.fileOrigin);
+    else if (this.mode === 'links' || this.mode === 'visible-files') rows = this.visibleRows;
+    else if (this.mode === 'spaces') {
       rows = spaces()
         .filter((space) => included(space.id))
         .map((space) => ({
@@ -165,6 +188,27 @@ export default class Palette extends View {
     cx.notify();
   }
 
+  showFileActions(cx) {
+    if (this.mode !== 'visible-files' || this.busy || this.fileSelection) return;
+    const row = this.rows()[this.at];
+    if (!row) return;
+    this.fileSelection = row;
+    this.fileQuery = this.input.value();
+    this.at = 0;
+    this.input.set_value('');
+    cx.notify();
+  }
+
+  escape(cx) {
+    if (!this.fileSelection) {
+      this.dismiss();
+      return;
+    }
+    this.fileSelection = null;
+    this.input.set_value(this.fileQuery);
+    cx.notify();
+  }
+
   ask(row, cx) {
     this.input.set_value('');
     this.prompt = row;
@@ -201,8 +245,8 @@ export default class Palette extends View {
     this.busy = true;
     cx.spawn(async (cx) => {
       try {
-        await row.go(value);
-        this.close();
+        await row.go(value, cx);
+        this.dismiss();
       } catch (error) {
         this.error = String(error);
       } finally {
@@ -229,7 +273,7 @@ export default class Palette extends View {
       .bg(t.popover)
       .on_key_down((e, cx) => {
         const { key } = e;
-        if (key === 'escape') this.close();
+        if (key === 'escape') this.escape(cx);
         else if (key === 'down' || (key === 'n' && e.modifiers.control)) this.move(1, cx);
         else if (key === 'up' || (key === 'p' && e.modifiers.control)) this.move(-1, cx);
         else return;
@@ -240,11 +284,17 @@ export default class Palette extends View {
           .text_size(16)
           .font_semibold()
           .text_color(t.foreground)
-          .child(this.prompt?.label || modes[this.mode]),
+          .child(this.prompt?.label || this.fileSelection?.label || modes[this.mode]),
       )
       .child(Input.new(this.input).h(32).border_1().border_color(t.border).rounded(6).px(8).text_color(t.foreground))
       .when(Boolean(this.prompt), (el) => el.child(div().text_size(12).text_color(t.muted).child(this.prompt.input)))
       .when(Boolean(this.error), (el) => el.child(div().text_size(12).text_color(t.blocked).child(this.error)))
+      .when(this.mode === 'links' && !this.busy && !this.error && !this.visibleRows.length, (el) =>
+        el.child(div().text_size(12).text_color(t.muted).child('No links are visible in this tab.')),
+      )
+      .when(this.mode === 'visible-files' && !this.busy && !this.error && !this.visibleRows.length, (el) =>
+        el.child(div().text_size(12).text_color(t.muted).child('No existing file paths are visible in this tab.')),
+      )
       .when(this.busy, (el) => el.child(div().text_size(12).text_color(t.muted).child('Working…')))
       .when(!this.prompt, (el) =>
         el.child(
@@ -325,6 +375,15 @@ export default class Palette extends View {
             ),
         ),
       )
-      .child(div().text_size(11).text_color(t.dim).child('Ctrl-N / Ctrl-P or ↑ / ↓ · Enter select · Esc close'));
+      .child(
+        div()
+          .text_size(11)
+          .text_color(t.dim)
+          .child(
+            this.mode === 'visible-files' && !this.fileSelection
+              ? '↑ / ↓ select · Enter open in Neovim · Ctrl-A file actions · Esc close'
+              : 'Ctrl-N / Ctrl-P or ↑ / ↓ · Enter select · Esc close',
+          ),
+      );
   }
 }

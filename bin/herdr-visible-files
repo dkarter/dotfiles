@@ -16,13 +16,20 @@ MAX_WRAP_ROWS = 8
 
 
 @lru_cache(maxsize=32)
-def project_files(cwd):
-    """Index tracked and non-ignored untracked files once per pane directory."""
+def project_root(cwd):
     try:
-        root = subprocess.check_output(
+        return subprocess.check_output(
             ["git", "-C", cwd, "rev-parse", "--show-toplevel"],
             text=True, stderr=subprocess.DEVNULL,
         ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+@lru_cache(maxsize=32)
+def project_index(root):
+    """Index tracked and non-ignored untracked files once per checkout."""
+    try:
         files = subprocess.check_output(
             ["git", "-C", root, "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
             text=True, stderr=subprocess.DEVNULL,
@@ -34,6 +41,11 @@ def project_files(cwd):
         if relative:
             by_name.setdefault(os.path.basename(relative), []).append(os.path.join(root, relative))
     return by_name
+
+
+def project_files(cwd):
+    root = project_root(cwd)
+    return project_index(root) if root else {}
 
 
 def herdr(*args):
@@ -97,27 +109,42 @@ def paths_on_line(text, cwd):
                     yield found, os.path.relpath(found, os.path.realpath(cwd)) + suffix
 
 
-def main():
+def visible_files(screens):
+    files = []
+    seen = set()
+    for screen in screens:
+        for path, display in paths_in(screen["text"], screen["cwd"], screen["width"]):
+            numbered = LINE_NUMBER.match(display)
+            reference = path + (numbered.group(2) if numbered else "")
+            if reference not in seen:
+                seen.add(reference)
+                files.append({"path": path, "reference": reference, "display_path": display, "pane_title": screen["title"]})
+    return files
+
+
+def tui_screens():
     pane_id = os.environ.get("HERDR_ACTIVE_PANE_ID") or os.environ.get("HERDR_PANE_ID")
     if not pane_id:
         sys.exit("No active Herdr pane")
     layout = json.loads(herdr("pane", "layout", "--pane", pane_id))["result"]["layout"]
     panes = json.loads(herdr("pane", "list", "--workspace", layout["workspace_id"]))["result"]["panes"]
     details = {pane["pane_id"]: pane for pane in panes}
-    files = []
-    seen = set()
     for pane in layout["panes"]:
         if layout["zoomed"] and not pane["focused"]:
             continue
         info = details[pane["pane_id"]]
         text = herdr("pane", "read", pane["pane_id"], "--source", "visible", "--format", "text")
-        for path, display in paths_in(text, info.get("foreground_cwd") or info["cwd"], pane["rect"]["width"]):
-            numbered = LINE_NUMBER.match(display)
-            reference = path + (numbered.group(2) if numbered else "")
-            if reference not in seen:
-                seen.add(reference)
-                files.append({"path": path, "reference": reference, "display_path": display, "pane_title": pane_title(info)})
-    json.dump(files, sys.stdout)
+        yield {
+            "text": text,
+            "cwd": info.get("foreground_cwd") or info["cwd"],
+            "width": pane["rect"]["width"],
+            "title": pane_title(info),
+        }
+
+
+def main():
+    screens = [json.loads(arg) for arg in sys.argv[2:]] if sys.argv[1:2] == ["--screens"] else tui_screens()
+    json.dump(visible_files(screens), sys.stdout)
     print()
 
 

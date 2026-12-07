@@ -47,6 +47,21 @@ function checkoutOptions() {
   return { cwd: focused()?.cwd || space?.folder, on: space?.machine };
 }
 
+export async function pullRequestOrRepoUrl() {
+  const options = checkoutOptions();
+  if (!options.cwd) throw new Error('Focus a checkout first.');
+  const branch = await command('git', ['branch', '--show-current'], options);
+  if (branch) {
+    try {
+      const pr = JSON.parse(await gh(['pr', 'view', '--json', 'url,headRefName'], options));
+      if (pr.headRefName === branch && pr.url) return pr.url;
+    } catch (error) {
+      if (!/no pull requests? found/i.test(String(error))) throw error;
+    }
+  }
+  return gh(['repo', 'view', '--json', 'url', '--jq', '.url'], options);
+}
+
 function openHere(folder, machine, args = {}) {
   const activePanes = panes();
   const existing = spaces().find(
