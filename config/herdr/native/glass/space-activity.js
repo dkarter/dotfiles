@@ -9,6 +9,12 @@ const status = {
   idle: ['Idle', 3],
 };
 
+export function agentGlyph(program, t, size) {
+  if (!program.icon) return div().text_size(10).text_color(t.foreground).child(program.name[0]);
+  if (program.tint) return svg(program.icon).size(size).text_color(t.foreground);
+  return image(program.icon).size(size);
+}
+
 export function spaceAgentIcons(list, t) {
   if (!list?.length) return null;
   const sorted = [...list].sort((a, b) => (status[a.status]?.[1] ?? 4) - (status[b.status]?.[1] ?? 4));
@@ -20,11 +26,6 @@ export function spaceAgentIcons(list, t) {
       sorted.slice(0, 3).map((agent) => {
         const { program } = agent;
         const label = `${agent.pane_name || program.name}: ${status[agent.status]?.[0] ?? 'Unknown'}`;
-        const glyph = !program.icon
-          ? div().text_size(10).child(program.name[0])
-          : program.tint
-            ? svg(program.icon).size(12).text_color(t.foreground)
-            : image(program.icon).size(12);
         return h_flex()
           .id(`space-agent-${agent.address}`)
           .gap(2)
@@ -39,7 +40,7 @@ export function spaceAgentIcons(list, t) {
           .on_mouse_down('left', (_e, cx) => cx.stop_propagation())
           .on_mouse_up('left', (_e, cx) => cx.stop_propagation())
           .on_click(() => run('agent.focus', { terminal: agent.address }))
-          .child(glyph)
+          .child(agentGlyph(program, t, 12))
           .child(
             div()
               .size(5)

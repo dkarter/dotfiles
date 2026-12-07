@@ -33,9 +33,19 @@ TUI navigator when both the TUI and native terminal environments are present.
   open it on GitHub.
 - Agent icons in a space show live status. Click an icon to go to that agent.
 - `Cmd+Shift+K` or **Toggle Agent Board** opens a separate view of agent
-  activity and your open, draft, and landed-today PR counts. It shows the last
-  successful counts while refreshing. Use the same shortcut or **Back to
-  terminals** to return.
+  activity and your open and draft PR counts. It shows opened and landed PRs
+  today, yesterday, and last calendar week, plus a labeled seven-day chart
+  and 28-day sparklines. Separate opened and merged averages count Monday
+  through Thursday over the last 28 days. Press `s` to hide or show the
+  cards. Click a card or press `1`–`9` to open its matching GitHub search.
+  Use `h` / `l` for lanes, `j` / `k` for cards, `o` to open the agent,
+  `p` for its PR, and `t` for its HWT ticket. Lanes show recently active
+  agents first. The PR badge counts matching PRs from the same head branch
+  and repository; `p` opens the highest-priority match (queued, then open).
+  `Esc` returns to terminals.
+  Use `f` to choose GitHub owners: `Space` marks a row, `a` adds an owner
+  by name, and `Enter` applies and saves the selection. The board shows the
+  last successful counts for that selection while refreshing.
 - `Cmd+[` / `Cmd+]` select the previous or next workspace.
   `Cmd+Shift+N` opens a new space.
 - Use the chevron to fold a space's worktree branches. In the command palette,
