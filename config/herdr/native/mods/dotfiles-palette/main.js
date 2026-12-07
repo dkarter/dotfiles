@@ -8,6 +8,7 @@ import {
   keys,
   knownAgents,
   nextCommand,
+  notify,
   props,
   run,
   shared,
@@ -15,7 +16,7 @@ import {
   theme,
   window,
 } from 'herdr';
-import { collapseOtherTrees, launchAgent, paletteActions, reviewActions } from './actions.js';
+import { collapseOtherTrees, launchAgent, paletteActions, pullRequestOrRepoUrl, reviewActions } from './actions.js';
 import { visibleLinks } from './links.js';
 import { fileActions, visibleFileRows } from './visible-files.js';
 
@@ -56,11 +57,24 @@ function shortcut(row, bindings, mac) {
 
 export default class Palette extends View {
   init(_props, cx) {
-    if (props()?.action === 'collapse-other-trees') {
+    const action = props()?.action;
+    if (action === 'collapse-other-trees' || action === 'pr-or-repo') {
       this.actionOnly = true;
-      if (!checking()) {
+      if (checking()) return;
+      if (action === 'collapse-other-trees') {
         collapseOtherTrees();
         this.dismiss();
+      } else {
+        cx.spawn(async (cx) => {
+          try {
+            const url = await pullRequestOrRepoUrl();
+            if (!this.closed) cx.open_url(url);
+          } catch (error) {
+            if (!this.closed) notify({ title: 'Open PR or repository', body: String(error), level: 'error' });
+          } finally {
+            if (!this.closed) this.dismiss();
+          }
+        });
       }
       return;
     }
@@ -110,6 +124,10 @@ export default class Palette extends View {
 
   dismiss() {
     if (props()?.overlay) closeOverlay(props().overlay);
+  }
+
+  close() {
+    this.closed = true;
   }
 
   loadAgents(cx) {
