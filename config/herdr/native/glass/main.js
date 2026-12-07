@@ -243,7 +243,7 @@ async function installSidebar(cx) {
     }
   }
 
-  // Bring existing sidebar clones forward from the row-level focus button.
+  // Bring existing sidebar clones forward and align the space tree gutter.
   styled = styled
     .replace('treeToggle, treeFocus, treeLines', 'treeToggle, treeLines')
     .replace(
@@ -251,14 +251,17 @@ async function installSidebar(cx) {
       '.when(Boolean(icons), el => el.child(div().flex_1()).child(icons)),',
     )
     .replace(
-      'el.pl(22).child(svg("mods/workspace-chrome/branch.svg")',
-      'el.pl(27).child(svg("mods/workspace-chrome/branch.svg")',
+      '.when(Boolean(row.children), el => el.child(treeToggle(row, t)))',
+      '.when(!tree, el => el.child(treeToggle(row, t)))',
     )
     .replace(
-      'el.pl(25).child(svg("mods/workspace-chrome/branch.svg")',
-      'el.pl(27).child(svg("mods/workspace-chrome/branch.svg")',
+      /el\.pl\(\d+\)\.child\(svg\("mods\/workspace-chrome\/branch\.svg"\)/,
+      'el.pl(45).child(svg("mods/workspace-chrome/branch.svg")',
     )
-    .replace(/\.pl\(tree \? (?:44|47) : letters \? 27 : 24\)\.gap\(8\)/, '.pl(tree ? 49 : letters ? 27 : 24).gap(8)');
+    // Align details with the names: 45 + 13 + 9 for worktrees, or 17 + 9 plus the original root offset.
+    .replace(/\.pl\(tree \? (?:44|47|49) : letters \? 27 : 24\)\.gap\(8\)/, '.pl(tree ? 67 : letters ? 53 : 50).gap(8)')
+    // Let Git text truncate before it pushes the row beyond a narrow sidebar.
+    .replace('.min_w(where ? SIDE_MIN : 0)', '.min_w(0)');
 
   for (const name of ['pull-requests.js', 'space-activity.js', 'space-tree.js']) {
     const modulePath = `${folder}/${name}`;

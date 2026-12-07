@@ -1,6 +1,9 @@
 import { div, svg } from 'gpui-kit';
 import { shared, setShared } from 'herdr';
 
+const toggleSize = 17;
+const treeLineWidth = 34;
+
 export const focusKey = 'dotfiles.spaces.focus';
 export const foldKey = 'dotfiles.spaces.folded';
 export const rootsKey = 'dotfiles.spaces.roots';
@@ -35,7 +38,7 @@ export function toggleTree(id) {
 function treeButton(id, title, action, t) {
   return div()
     .id(id)
-    .size(17)
+    .size(toggleSize)
     .flex_none()
     .flex()
     .items_center()
@@ -52,6 +55,7 @@ function treeButton(id, title, action, t) {
 }
 
 export function treeToggle(row, t) {
+  if (!row.children) return div().size(toggleSize).flex_none();
   const id = row.w.id;
   const folded = (shared(foldKey) ?? []).includes(id);
   return treeButton(
@@ -69,7 +73,16 @@ export function treeLines(row, t) {
     .left(16)
     .top(0)
     .bottom(0)
-    .w(8)
+    .w(treeLineWidth)
     .overflow_hidden()
-    .child(svg(`mods/dotfiles-glass/${icon}.svg`).absolute().top(0).left(0).w(8).h(50).text_color(t.dim).opacity(0.55));
+    .child(
+      svg(`mods/dotfiles-glass/${icon}.svg`)
+        .absolute()
+        .top(0)
+        .left(0)
+        .w(treeLineWidth)
+        .h(50)
+        .text_color(t.dim)
+        .opacity(0.55),
+    );
 }
