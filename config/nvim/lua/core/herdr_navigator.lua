@@ -2,7 +2,7 @@ local M = {}
 local handoff_pending = false
 
 function M.in_native_herdr()
-  return not require('core.utils').in_herdr() and vim.env.HC_TERMINAL_ID ~= nil and vim.fn.executable 'herdr-app' == 1
+  return not require('core.utils').in_herdr() and vim.env.HC_TERMINAL_ID ~= nil
 end
 
 function M.in_rex()
@@ -15,6 +15,84 @@ end
 
 function M.enabled()
   return require('core.utils').in_herdr() or M.in_native_herdr() or M.in_rex()
+end
+
+local function native_socket_path()
+  local app_home = vim.env.HERDR_APP_HOME
+  if not app_home or app_home == '' then
+    local config_home = vim.env.XDG_CONFIG_HOME
+    if not config_home or config_home == '' then
+      config_home = vim.uv.os_homedir() .. '/.config'
+    end
+    app_home = config_home .. '/herdr-app'
+  end
+  return app_home .. '/herdr-app.sock'
+end
+
+local function native_request(socket, request, callback)
+  local pipe = assert(vim.uv.new_pipe(false))
+  local timer = assert(vim.uv.new_timer())
+  local chunks = {}
+
+  local function finish(reply)
+    if pipe:is_closing() then
+      return
+    end
+    pipe:close()
+    timer:close()
+    callback(reply)
+  end
+
+  -- Herdr serves one newline-delimited JSON request per connection.
+  timer:start(1000, 0, finish)
+  local connect = pipe:connect(socket, function(connect_error)
+    if connect_error or pipe:is_closing() then
+      finish()
+      return
+    end
+
+    local reading = pipe:read_start(function(read_error, chunk)
+      if read_error or not chunk then
+        finish()
+        return
+      end
+
+      local newline = chunk:find('\n', 1, true)
+      chunks[#chunks + 1] = newline and chunk:sub(1, newline - 1) or chunk
+      if newline then
+        local ok, reply = pcall(vim.json.decode, table.concat(chunks))
+        finish(ok and type(reply) == 'table' and reply.error == nil and reply or nil)
+      end
+    end)
+    if not reading then
+      finish()
+      return
+    end
+
+    local write = pipe:write(vim.json.encode(request) .. '\n', function(write_error)
+      if write_error then
+        finish()
+      end
+    end)
+    if not write then
+      finish()
+    end
+  end)
+  if not connect then
+    finish()
+  end
+end
+
+local function native_pane(layout, address)
+  for _, space in ipairs(layout.spaces or {}) do
+    for _, tab in ipairs(space.tabs or {}) do
+      for _, terminal in ipairs(tab.terminals or {}) do
+        if terminal.terminal == address then
+          return terminal.pane
+        end
+      end
+    end
+  end
 end
 
 local function focus_outer_pane(direction)
@@ -53,37 +131,24 @@ local function focus_outer_pane(direction)
   end
   handoff_pending = true
   local address = vim.env.HC_TERMINAL_ID
-  local options = { text = true, timeout = 1000 }
-  vim.system({ 'herdr-app', 'ls' }, options, function(list)
-    if list.code ~= 0 then
+  local socket = native_socket_path()
+  native_request(socket, { ls = true }, function(layout)
+    local ok, pane = pcall(native_pane, layout or {}, address)
+    if not ok or type(pane) ~= 'string' then
       handoff_pending = false
       return
     end
-    local parsed, layout = pcall(vim.json.decode, list.stdout)
-    if not parsed then
-      handoff_pending = false
-      return
-    end
-    for _, space in ipairs(layout.spaces or {}) do
-      for _, tab in ipairs(space.tabs or {}) do
-        for _, terminal in ipairs(tab.terminals or {}) do
-          if terminal.terminal == address then
-            vim.system({ 'herdr-app', 'status' }, options, function(status)
-              local ok, current = pcall(vim.json.decode, status.stdout)
-              if status.code ~= 0 or not ok or current.focused_pane ~= terminal.pane then
-                handoff_pending = false
-                return
-              end
-              vim.system({ 'herdr-app', 'do', 'pane.go', '--direction', direction }, options, function()
-                handoff_pending = false
-              end)
-            end)
-            return
-          end
-        end
+
+    native_request(socket, { status = true }, function(current)
+      if not current or current.focused_pane ~= pane then
+        handoff_pending = false
+        return
       end
-    end
-    handoff_pending = false
+
+      native_request(socket, { ['do'] = 'pane.go', args = { direction = direction } }, function()
+        handoff_pending = false
+      end)
+    end)
   end)
 end
 

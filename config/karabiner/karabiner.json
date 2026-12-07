@@ -56,14 +56,33 @@
             "description": "Ctrl-N → Down / Ctrl-P → Up (except terminal apps)",
             "manipulators": [
               {
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.cmuxterm\\.app$",
+                      "^com\\.superlogical\\.rex$",
+                      "^dev\\.herdr\\.app$",
+                      "^com\\.termius\\.mac$",
+                      "^com\\.appliedphasor\\.secure-shellfish$",
+                      "^com\\.apple\\.automator\\.TerminalVim$"
+                    ],
+                    "type": "frontmost_application_unless"
+                  }
+                ],
                 "from": {
                   "key_code": "n",
                   "modifiers": { "mandatory": ["control"] }
                 },
                 "to": [{ "key_code": "down_arrow" }],
+                "type": "basic"
+              },
+              {
                 "conditions": [
                   {
-                    "type": "frontmost_application_unless",
                     "bundle_identifiers": [
                       "^com\\.mitchellh\\.ghostty$",
                       "^com\\.apple\\.Terminal$",
@@ -75,34 +94,15 @@
                       "^com\\.termius\\.mac$",
                       "^com\\.appliedphasor\\.secure-shellfish$",
                       "^com\\.apple\\.automator\\.TerminalVim$"
-                    ]
+                    ],
+                    "type": "frontmost_application_unless"
                   }
                 ],
-                "type": "basic"
-              },
-              {
                 "from": {
                   "key_code": "p",
                   "modifiers": { "mandatory": ["control"] }
                 },
                 "to": [{ "key_code": "up_arrow" }],
-                "conditions": [
-                  {
-                    "type": "frontmost_application_unless",
-                    "bundle_identifiers": [
-                      "^com\\.mitchellh\\.ghostty$",
-                      "^com\\.apple\\.Terminal$",
-                      "^com\\.googlecode\\.iterm2$",
-                      "^com\\.github\\.wez\\.wezterm$",
-                      "^com\\.cmuxterm\\.app$",
-                      "^com\\.superlogical\\.rex$",
-                      "^dev\\.herdr\\.app$",
-                      "^com\\.termius\\.mac$",
-                      "^com\\.appliedphasor\\.secure-shellfish$",
-                      "^com\\.apple\\.automator\\.TerminalVim$"
-                    ]
-                  }
-                ],
                 "type": "basic"
               }
             ]
@@ -111,12 +111,20 @@
             "description": "Ctrl-U / Ctrl-D → Scroll Raycast AI Chat",
             "manipulators": [
               {
-                "type": "basic",
+                "conditions": [
+                  {
+                    "bundle_identifiers": ["^com\\.raycast\\.macos$"],
+                    "type": "frontmost_application_if"
+                  },
+                  {
+                    "name": "accessibility.focused_ui_element.window_title_string",
+                    "type": "variable_if",
+                    "value": "AI Chat"
+                  }
+                ],
                 "from": {
                   "key_code": "u",
-                  "modifiers": {
-                    "mandatory": ["control"]
-                  }
+                  "modifiers": { "mandatory": ["control"] }
                 },
                 "to": [
                   {
@@ -124,25 +132,23 @@
                     "modifiers": ["left_command"]
                   }
                 ],
-                "conditions": [
-                  {
-                    "type": "frontmost_application_if",
-                    "bundle_identifiers": ["^com\\.raycast\\.macos$"]
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "accessibility.focused_ui_element.window_title_string",
-                    "value": "AI Chat"
-                  }
-                ]
+                "type": "basic"
               },
               {
-                "type": "basic",
+                "conditions": [
+                  {
+                    "bundle_identifiers": ["^com\\.raycast\\.macos$"],
+                    "type": "frontmost_application_if"
+                  },
+                  {
+                    "name": "accessibility.focused_ui_element.window_title_string",
+                    "type": "variable_if",
+                    "value": "AI Chat"
+                  }
+                ],
                 "from": {
                   "key_code": "d",
-                  "modifiers": {
-                    "mandatory": ["control"]
-                  }
+                  "modifiers": { "mandatory": ["control"] }
                 },
                 "to": [
                   {
@@ -150,17 +156,7 @@
                     "modifiers": ["left_command"]
                   }
                 ],
-                "conditions": [
-                  {
-                    "type": "frontmost_application_if",
-                    "bundle_identifiers": ["^com\\.raycast\\.macos$"]
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "accessibility.focused_ui_element.window_title_string",
-                    "value": "AI Chat"
-                  }
-                ]
+                "type": "basic"
               }
             ]
           },
@@ -168,52 +164,33 @@
             "description": "Ctrl-U → Page Up / Ctrl-D → Page Down (except terminal apps)",
             "manipulators": [
               {
-                "type": "basic",
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^com\\.mitchellh\\.ghostty$",
+                      "^com\\.apple\\.Terminal$",
+                      "^com\\.googlecode\\.iterm2$",
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.cmuxterm\\.app$",
+                      "^com\\.superlogical\\.rex$",
+                      "^dev\\.herdr\\.app$",
+                      "^com\\.termius\\.mac$",
+                      "^com\\.appliedphasor\\.secure-shellfish$",
+                      "^com\\.apple\\.automator\\.TerminalVim$"
+                    ],
+                    "type": "frontmost_application_unless"
+                  }
+                ],
                 "from": {
                   "key_code": "u",
-                  "modifiers": {
-                    "mandatory": ["control"]
-                  }
+                  "modifiers": { "mandatory": ["control"] }
                 },
-                "to": [
-                  {
-                    "key_code": "page_up"
-                  }
-                ],
-                "conditions": [
-                  {
-                    "type": "frontmost_application_unless",
-                    "bundle_identifiers": [
-                      "^com\\.mitchellh\\.ghostty$",
-                      "^com\\.apple\\.Terminal$",
-                      "^com\\.googlecode\\.iterm2$",
-                      "^com\\.github\\.wez\\.wezterm$",
-                      "^com\\.cmuxterm\\.app$",
-                      "^com\\.superlogical\\.rex$",
-                      "^dev\\.herdr\\.app$",
-                      "^com\\.termius\\.mac$",
-                      "^com\\.appliedphasor\\.secure-shellfish$",
-                      "^com\\.apple\\.automator\\.TerminalVim$"
-                    ]
-                  }
-                ]
+                "to": [{ "key_code": "page_up" }],
+                "type": "basic"
               },
               {
-                "type": "basic",
-                "from": {
-                  "key_code": "d",
-                  "modifiers": {
-                    "mandatory": ["control"]
-                  }
-                },
-                "to": [
-                  {
-                    "key_code": "page_down"
-                  }
-                ],
                 "conditions": [
                   {
-                    "type": "frontmost_application_unless",
                     "bundle_identifiers": [
                       "^com\\.mitchellh\\.ghostty$",
                       "^com\\.apple\\.Terminal$",
@@ -225,9 +202,16 @@
                       "^com\\.termius\\.mac$",
                       "^com\\.appliedphasor\\.secure-shellfish$",
                       "^com\\.apple\\.automator\\.TerminalVim$"
-                    ]
+                    ],
+                    "type": "frontmost_application_unless"
                   }
-                ]
+                ],
+                "from": {
+                  "key_code": "d",
+                  "modifiers": { "mandatory": ["control"] }
+                },
+                "to": [{ "key_code": "page_down" }],
+                "type": "basic"
               }
             ]
           },
@@ -235,22 +219,27 @@
             "description": "Ctrl-Cmd-S → Toggle sidebar (ChatGPT and Claude Desktop)",
             "manipulators": [
               {
-                "type": "basic",
-                "from": {
-                  "key_code": "s",
-                  "modifiers": { "mandatory": ["control", "command"] }
-                },
-                "to": [{ "key_code": "b", "modifiers": ["left_command"] }],
                 "conditions": [
                   {
-                    "type": "frontmost_application_if",
                     "bundle_identifiers": [
                       "^com\\.openai\\.codex$",
                       "^com\\.openai\\.chat$",
                       "^com\\.anthropic\\.claudefordesktop$"
-                    ]
+                    ],
+                    "type": "frontmost_application_if"
                   }
-                ]
+                ],
+                "from": {
+                  "key_code": "s",
+                  "modifiers": { "mandatory": ["control", "command"] }
+                },
+                "to": [
+                  {
+                    "key_code": "b",
+                    "modifiers": ["left_command"]
+                  }
+                ],
+                "type": "basic"
               }
             ]
           }
@@ -269,6 +258,12 @@
       ],
       "name": "Default profile",
       "selected": true,
+      "simple_modifications": [
+        {
+          "from": { "key_code": "caps_lock" },
+          "to": [{ "key_code": "escape" }]
+        }
+      ],
       "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
     }
   ]

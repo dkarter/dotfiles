@@ -127,6 +127,12 @@ os = ["linux/x64", "macos/arm64", "windows/x64"]
 version = "latest"
 rename_exe = "github-mcp-proxy"
 
+[tools."github:dkarter/prb"]
+version = "latest"
+minimum_release_age = "0s"
+# Upstream publishes binaries only for these OS/architecture combinations.
+os = ["linux/x64", "linux/arm64", "macos/x64", "macos/arm64"]
+
 # spec driven development tool
 [tools."npm:@fission-ai/openspec"]
 version = "latest"
@@ -178,6 +184,9 @@ python.compile = false
 # using a lockfile helps avoid the need for a GitHub token on first time install
 # activate with `mise lock`
 lockfile = true
+
+# The mise-versions mirror returns 404 for this repository.
+versions_host_exclude = ["dkarter/prb"]
 
 # supply chain security: only allow installing new versions of tools that have
 # been released for at least 24 hours, to avoid 0-day supply chain attacks.

@@ -15,8 +15,8 @@ TUI navigator when both the TUI and native terminal environments are present.
   without copying with Esc or `q`.
 - Navigation: when a Vim editor is in the foreground, the shortcut goes to
   the editor. This repo's Neovim config moves to the next native pane when
-  there is no split in that direction. The app CLI must be reachable from
-  Neovim for that handoff.
+  there is no split in that direction. Neovim uses the app's local socket
+  to check focus and move to the next pane.
 - Resize: moves the nearest weighted divider in the requested direction.
   This resizes native splits, even when Neovim is focused.
 - `Cmd+Shift+O`: toggle the blurred background at 90% terminal opacity.
