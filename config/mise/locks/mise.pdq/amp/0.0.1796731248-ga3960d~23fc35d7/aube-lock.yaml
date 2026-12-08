@@ -1,0 +1,71 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@ampcode/cli':
+        specifier: 0.0.1796731248-ga3960d
+        version: 0.0.1796731248-ga3960d
+
+packages:
+
+  '@ampcode/cli-darwin-arm64@0.0.1796731248-ga3960d':
+    resolution: {integrity: sha512-HKCbTT1qAQvgjGyUkFM9VZEWfAHnDeByfVbM+ktXValfpH16vo8XxRrcIUaRhyGfTfLh9GFLl//6a8GFM/6bZA==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@ampcode/cli-darwin-x64@0.0.1796731248-ga3960d':
+    resolution: {integrity: sha512-MSTZbeuC2V+YRJsiu/XhiQp0sN99kCgrGvnXvhH8e4Mlg7G5h+/KPUCF+Wg9rJXOsCpQqibAl6HStj2x47c6Xg==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@ampcode/cli-linux-arm64@0.0.1796731248-ga3960d':
+    resolution: {integrity: sha512-8QkD0YSd0bZmBoZ+zfWCOHsWodh96PYDpHrIgKClIgeI0FBQvYEfnGfAweXhfqf2kcVnzhD17av8+Ff55pz0DQ==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@ampcode/cli-linux-x64@0.0.1796731248-ga3960d':
+    resolution: {integrity: sha512-WCbH2pgMBoJ3cgkKclun5XS3RvYqgE7DRvvbdRYFfu6GCEEnVnyVwMUwvdYaXTsoQKnwS8SrNv8DpYPeEILSUA==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@ampcode/cli-win32-x64@0.0.1796731248-ga3960d':
+    resolution: {integrity: sha512-MOEXF2CqHFMcaOnzWIAyv85atOMZxzStpIW/tKcsod99aS3VE/HnL/38eqpraTE2GFiNekriO1yMd06TAPCf5g==}
+    cpu: [x64]
+    os: [win32]
+
+  '@ampcode/cli@0.0.1796731248-ga3960d':
+    resolution: {integrity: sha512-tfNjRGpvE2/hL+l5wImzGZudArlrG9MHmzNyBp7T0kVKeLR/R1u1yOYjglrfF5GnoKLEG7s4TPp7iNPJZqZ1Tw==}
+    hasBin: true
+
+snapshots:
+
+  '@ampcode/cli-darwin-arm64@0.0.1796731248-ga3960d':
+    optional: true
+
+  '@ampcode/cli-darwin-x64@0.0.1796731248-ga3960d':
+    optional: true
+
+  '@ampcode/cli-linux-arm64@0.0.1796731248-ga3960d':
+    optional: true
+
+  '@ampcode/cli-linux-x64@0.0.1796731248-ga3960d':
+    optional: true
+
+  '@ampcode/cli-win32-x64@0.0.1796731248-ga3960d':
+    optional: true
+
+  '@ampcode/cli@0.0.1796731248-ga3960d':
+    optionalDependencies:
+      '@ampcode/cli-darwin-arm64': 0.0.1796731248-ga3960d
+      '@ampcode/cli-darwin-x64': 0.0.1796731248-ga3960d
+      '@ampcode/cli-linux-arm64': 0.0.1796731248-ga3960d
+      '@ampcode/cli-linux-x64': 0.0.1796731248-ga3960d
+      '@ampcode/cli-win32-x64': 0.0.1796731248-ga3960d
