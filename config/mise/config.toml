@@ -105,7 +105,7 @@ zoxide = "latest"                           # a modern version of autojump
 # On version bumps, verify the microsoft1es publisher, registry signatures, official
 # source tag, tarball integrity/contents, and aube audit before replacing these exact
 # versions. Remove the exclusions once trusted-publisher or SLSA provenance returns.
-"npm:@playwright/mcp" = { version = "0.0.83", trust_policy_excludes = [
+"npm:@playwright/mcp" = { version = "0.0.87", trust_policy_excludes = [
   "@playwright/mcp@0.0.80",
   "playwright@1.63.0-alpha-2026-08-31",
   "playwright-core@1.63.0-alpha-2026-08-31",
