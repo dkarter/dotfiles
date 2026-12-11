@@ -3,50 +3,50 @@
 lockfile_version = 2
 
 [[tools.argocd]]
-version = "3.6.4"
+version = "3.6.6"
 backend = "aqua:argoproj/argo-cd"
 specifiers = ["latest"]
 
 [tools.argocd."platforms.linux-arm64"]
-checksum = "sha256:805dc42b103d5cd5d065d7740d106c04a0bc1f29b14b3413236068a6107ee7fb"
+checksum = "sha256:00f13d0d5d84b8c9652613573027a19f9034dc6a8fc98c8113df3d4919de7027"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-linux-arm64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820308660"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-linux-arm64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852367"
 
 [tools.argocd."platforms.linux-arm64-musl"]
-checksum = "sha256:805dc42b103d5cd5d065d7740d106c04a0bc1f29b14b3413236068a6107ee7fb"
+checksum = "sha256:00f13d0d5d84b8c9652613573027a19f9034dc6a8fc98c8113df3d4919de7027"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-linux-arm64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820308660"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-linux-arm64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852367"
 
 [tools.argocd."platforms.linux-x64"]
-checksum = "sha256:918edd91b3e2d5444fc0c682336707cf3fd9eca73bb80a95b890a46494ebef7c"
+checksum = "sha256:7d501846c7fadf6e2cd3d077fb522f5464f9000b795c0530a154ed080dba8a51"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-linux-amd64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820309226"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-linux-amd64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852383"
 
 [tools.argocd."platforms.linux-x64-musl"]
-checksum = "sha256:918edd91b3e2d5444fc0c682336707cf3fd9eca73bb80a95b890a46494ebef7c"
+checksum = "sha256:7d501846c7fadf6e2cd3d077fb522f5464f9000b795c0530a154ed080dba8a51"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-linux-amd64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820309226"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-linux-amd64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852383"
 
 [tools.argocd."platforms.macos-arm64"]
-checksum = "sha256:775f85e403a5081f1b78d4e46970d40e61a5566255aba201634a1ad86ce921e0"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-darwin-arm64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820308663"
+checksum = "sha256:b13b5c39a353e522c5d4390cbba6808b4b383c3043b411d7143fe100a2840817"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-darwin-arm64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857853108"
 
 [tools.argocd."platforms.macos-x64"]
-checksum = "sha256:fb3fb88f245b08bb08881fdfe44c94baad2397a671e8812cdb9c5dea119aad2a"
+checksum = "sha256:3d9a97c2ffba4b9064b83811295eee35aa4a2fc80249eb7bf36f61e69dc4c500"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-darwin-amd64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820308667"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-darwin-amd64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852378"
 
 [tools.argocd."platforms.windows-x64"]
-checksum = "sha256:e9d7b1177aae4f15debcebaeb6b0d9f089d8cb2f70fbf3ef63260f6d48bbc30a"
+checksum = "sha256:938f169cbbb128df1346154da2dd65d52e844b07dd48dfcf3afc521f77a1abb0"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-windows-amd64.exe"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820309218"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.6/argocd-windows-amd64.exe"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/857852374"
 
 [[tools."cargo:du-dust"]]
 version = "1.2.8"
@@ -604,37 +604,37 @@ checksum = "sha256:b2cba65f8ec3de4f35ce499a1ea09774568cf8bca1b61569ef52bc67c5b8f
 url = "https://get.helm.sh/helm-v4.3.3-windows-amd64.tar.gz"
 
 [[tools.kubectl]]
-version = "1.37.3"
+version = "1.37.4"
 backend = "aqua:kubernetes/kubernetes/kubectl"
 specifiers = ["latest"]
 
 [tools.kubectl."platforms.linux-arm64"]
-checksum = "sha256:da160b41491cc5c5e575d78bb665810fb900f70fad666d834094b24ec56d304f"
-url = "https://dl.k8s.io/v1.37.3/bin/linux/arm64/kubectl"
+checksum = "sha256:266da77a984d697e61062c7e37ddfee81b95804913ea7e564a9188a04784d871"
+url = "https://dl.k8s.io/v1.37.4/bin/linux/arm64/kubectl"
 
 [tools.kubectl."platforms.linux-arm64-musl"]
-checksum = "sha256:da160b41491cc5c5e575d78bb665810fb900f70fad666d834094b24ec56d304f"
-url = "https://dl.k8s.io/v1.37.3/bin/linux/arm64/kubectl"
+checksum = "sha256:266da77a984d697e61062c7e37ddfee81b95804913ea7e564a9188a04784d871"
+url = "https://dl.k8s.io/v1.37.4/bin/linux/arm64/kubectl"
 
 [tools.kubectl."platforms.linux-x64"]
-checksum = "sha256:9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c"
-url = "https://dl.k8s.io/v1.37.3/bin/linux/amd64/kubectl"
+checksum = "sha256:dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8"
+url = "https://dl.k8s.io/v1.37.4/bin/linux/amd64/kubectl"
 
 [tools.kubectl."platforms.linux-x64-musl"]
-checksum = "sha256:9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c"
-url = "https://dl.k8s.io/v1.37.3/bin/linux/amd64/kubectl"
+checksum = "sha256:dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8"
+url = "https://dl.k8s.io/v1.37.4/bin/linux/amd64/kubectl"
 
 [tools.kubectl."platforms.macos-arm64"]
-checksum = "sha256:7ac1234e7731e902e5ab2153e2ed29bbe7abddd7b0be5ffd94afb7df47da8f27"
-url = "https://dl.k8s.io/v1.37.3/bin/darwin/arm64/kubectl"
+checksum = "sha256:8d1fa50cc2f7d4bce004a0fd91c3e4d25cb4f8af4ba72c0ca2f6087c594b4e70"
+url = "https://dl.k8s.io/v1.37.4/bin/darwin/arm64/kubectl"
 
 [tools.kubectl."platforms.macos-x64"]
-checksum = "sha256:82db1bc2b466e9f46ed36d609d8c10523a425664e6e648a666df252b9502fe9e"
-url = "https://dl.k8s.io/v1.37.3/bin/darwin/amd64/kubectl"
+checksum = "sha256:c05ca5243893c412800aae8f5fbec76408775bc4df5bff20c0d174cc8a51f410"
+url = "https://dl.k8s.io/v1.37.4/bin/darwin/amd64/kubectl"
 
 [tools.kubectl."platforms.windows-x64"]
-checksum = "sha256:98ee2ce86421b2e2ff24b4d3c081883487694371b8ca2e40e125f413677a5337"
-url = "https://dl.k8s.io/v1.37.3/bin/windows/amd64/kubectl.exe"
+checksum = "sha256:f167b827e2592ab050128d6d73c6d369fad6e6092b89c27ef1c48b923688acee"
+url = "https://dl.k8s.io/v1.37.4/bin/windows/amd64/kubectl.exe"
 
 [[tools.lazydocker]]
 version = "0.25.2"
@@ -677,8 +677,8 @@ url = "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.2/laz
 url_api = "https://api.github.com/repos/jesseduffield/lazydocker/releases/assets/399711571"
 
 [[tools."npm:rea-agents"]]
-version = "7.0.0"
-aube = { path = "locks/mise.extra/npm-rea-agents/7.0.0", digest = "sha256:cdd13a25fe58a79b68619eb17793211e5aaa7689efe68428a91ca3641302051e" }
+version = "7.1.0"
+aube = { path = "locks/mise.extra/npm-rea-agents/7.1.0", digest = "sha256:871598312c9bdac778d9808b28c98256c686d13f5041412259a1484b4fd57cd1" }
 backend = "npm:rea-agents"
 specifiers = ["latest"]
 
