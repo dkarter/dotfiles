@@ -359,44 +359,50 @@ url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.2/kdash-windows.
 url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/813082842"
 
 [[tools."github:mr-karan/doggo"]]
-version = "1.4.2"
+version = "1.5.0"
 backend = "github:mr-karan/doggo"
 specifiers = ["latest"]
 
 [tools."github:mr-karan/doggo"."platforms.linux-arm64"]
-checksum = "sha256:87f876e7c7f78282b4ceb5cfef119a82f9bfa54ef7e6ab916e5a6edb5f1cb878"
-url = "https://github.com/mr-karan/doggo/releases/download/v1.4.2/doggo-linux-aarch64.tar.gz"
-url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/664895982"
+checksum = "sha256:d89c906ae017c1eb43da800883c366334ab84c360244cbb76d2d2b3483324891"
+checksum_source = "mise-versions"
+url = "https://github.com/mr-karan/doggo/releases/download/v1.5.0/doggo-linux-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/877977232"
 
 [tools."github:mr-karan/doggo"."platforms.linux-arm64-musl"]
-checksum = "sha256:87f876e7c7f78282b4ceb5cfef119a82f9bfa54ef7e6ab916e5a6edb5f1cb878"
-url = "https://github.com/mr-karan/doggo/releases/download/v1.4.2/doggo-linux-aarch64.tar.gz"
-url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/664895982"
+checksum = "sha256:d89c906ae017c1eb43da800883c366334ab84c360244cbb76d2d2b3483324891"
+checksum_source = "mise-versions"
+url = "https://github.com/mr-karan/doggo/releases/download/v1.5.0/doggo-linux-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/877977232"
 
 [tools."github:mr-karan/doggo"."platforms.linux-x64"]
-checksum = "sha256:634d88c92e1e98a8e5f6bc9758ca39a797f4237e4c542156e48c441be702742c"
-url = "https://github.com/mr-karan/doggo/releases/download/v1.4.2/doggo-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/664895944"
+checksum = "sha256:61e05402b9f00b7e9a655f2c2f78b82a9c5d1465c0080e38998110dc75b07614"
+checksum_source = "mise-versions"
+url = "https://github.com/mr-karan/doggo/releases/download/v1.5.0/doggo-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/877977358"
 
 [tools."github:mr-karan/doggo"."platforms.linux-x64-musl"]
-checksum = "sha256:634d88c92e1e98a8e5f6bc9758ca39a797f4237e4c542156e48c441be702742c"
-url = "https://github.com/mr-karan/doggo/releases/download/v1.4.2/doggo-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/664895944"
+checksum = "sha256:61e05402b9f00b7e9a655f2c2f78b82a9c5d1465c0080e38998110dc75b07614"
+checksum_source = "mise-versions"
+url = "https://github.com/mr-karan/doggo/releases/download/v1.5.0/doggo-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/877977358"
 
 [tools."github:mr-karan/doggo"."platforms.macos-arm64"]
-checksum = "sha256:31c1c765a61fad93f8b616bcafca69f4a9c701ad7911850865760c82bffa6532"
-url = "https://github.com/mr-karan/doggo/releases/download/v1.4.2/doggo-darwin-aarch64.tar.gz"
-url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/664896001"
+checksum = "sha256:4afa152c61c043169de995a01c13a943a435b850d479060c1e516ec371e86758"
+url = "https://github.com/mr-karan/doggo/releases/download/v1.5.0/doggo-darwin-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/877977438"
 
 [tools."github:mr-karan/doggo"."platforms.macos-x64"]
-checksum = "sha256:0e83bfb39d1a8ace355b6f2e49544d19bfd17f738be5f0fe929889df3604ecec"
-url = "https://github.com/mr-karan/doggo/releases/download/v1.4.2/doggo-darwin-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/664895952"
+checksum = "sha256:d21544599a3ca39baa0cee063f586d4a2d8fc73c43667786a0c93fc43d97fd37"
+checksum_source = "mise-versions"
+url = "https://github.com/mr-karan/doggo/releases/download/v1.5.0/doggo-darwin-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/877977315"
 
 [tools."github:mr-karan/doggo"."platforms.windows-x64"]
-checksum = "sha256:d3dcf3e3ff233acca443027f4cf072be6b331f0301f0ac3674d4de8802438791"
-url = "https://github.com/mr-karan/doggo/releases/download/v1.4.2/doggo-windows-x86_64.zip"
-url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/664895985"
+checksum = "sha256:be0131bf37382c3bd2ee66f27d4ae58d70906e8d3724f1bd4533676403e53307"
+checksum_source = "mise-versions"
+url = "https://github.com/mr-karan/doggo/releases/download/v1.5.0/doggo-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/mr-karan/doggo/releases/assets/877977380"
 
 [[tools."github:nushell/nushell"]]
 version = "0.117.0"
