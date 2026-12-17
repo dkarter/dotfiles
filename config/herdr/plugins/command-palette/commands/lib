@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Herdr can retain version-specific Mise paths after a tool upgrade.
-export PATH="$HOME/dotfiles/bin:$HOME/.local/share/mise/shims:$PATH"
+export PATH="${${(%):-%x}:A:h:h:h:h:h:h}/bin:$HOME/dotfiles/bin:$HOME/.local/share/mise/shims:$PATH"
 
 context_value() {
   local query="$1"
