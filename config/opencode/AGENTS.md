@@ -43,6 +43,10 @@ signing works again.
 - Always use `trash` instead of `rm -rf` when deleting files
 - Beware of env var expansion during deletes
 
+## VM testing
+
+- Use a disposable clone for VM testing. Leave base VMs untouched, and clean up the clone and any test assets afterward.
+
 ## Communication
 
 Less is more! don't be overly verbose in your communication - no one wants to
