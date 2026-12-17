@@ -3,8 +3,8 @@
 lockfile_version = 2
 
 [[tools.amp]]
-version = "0.0.1797350443-g96fc4e"
-aube = { path = "locks/mise.pdq/amp/0.0.1797350443-g96fc4e~23fc35d7", digest = "sha256:e5760f5e6dc66ac4e6ad73b313d0c3edade64a2cf317be73b4a30f164e92e680" }
+version = "0.0.1797523251-g6f595b"
+aube = { path = "locks/mise.pdq/amp/0.0.1797523251-g6f595b~23fc35d7", digest = "sha256:35b28f09c8b677a2b67d9950b1b1366d603a4a8454e30ab4b0e111e78f063f91" }
 backend = "npm:@ampcode/cli"
 specifiers = ["latest"]
 
@@ -12,7 +12,7 @@ specifiers = ["latest"]
 allow_builds = '["@ampcode/cli"]'
 
 [[tools.gcloud]]
-version = "595.0.0"
+version = "596.0.0"
 backend = "http:gcloud"
 specifiers = ["latest"]
 
@@ -20,29 +20,29 @@ specifiers = ["latest"]
 strip_components = "1"
 
 [tools.gcloud."platforms.linux-arm64"]
-checksum = "sha256:90843bb83ac9ba724ef8543eaff1eec9a7e46fb8aa53a6ad0fe40d14382c09e1"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-linux-arm.tar.gz"
+checksum = "sha256:6273e030a9a6fad59f5fac7dd9e41c2abf69957bbbd23504f64fd5b1fa3c08b1"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-linux-arm.tar.gz"
 
 [tools.gcloud."platforms.linux-arm64-musl"]
-checksum = "sha256:90843bb83ac9ba724ef8543eaff1eec9a7e46fb8aa53a6ad0fe40d14382c09e1"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-linux-arm.tar.gz"
+checksum = "sha256:6273e030a9a6fad59f5fac7dd9e41c2abf69957bbbd23504f64fd5b1fa3c08b1"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-linux-arm.tar.gz"
 
 [tools.gcloud."platforms.linux-x64"]
-checksum = "sha256:f1e20a5f24164526fca490be51be6314d8281cb812c14e471f8f98c690a09db4"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:aed142da5aad202cd0205c9b6ea6c7b91e1d6c832508401f9784c16564249fce"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.linux-x64-musl"]
-checksum = "sha256:f1e20a5f24164526fca490be51be6314d8281cb812c14e471f8f98c690a09db4"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:aed142da5aad202cd0205c9b6ea6c7b91e1d6c832508401f9784c16564249fce"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.macos-arm64"]
-checksum = "blake3:74efb90ba4dc4118101fd2b54e23330e5841fa5191957ca71ec7dafd7f3fd7b8"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-darwin-arm.tar.gz"
+checksum = "blake3:dea4d355b8c9aa647c4d3b6f83bbc39c2507ba2cd9fa51aa1ca5c3c7d7ee3cd3"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-darwin-arm.tar.gz"
 
 [tools.gcloud."platforms.macos-x64"]
-checksum = "sha256:3f6a381db1c926ed4faa4be996b58f2711a81eab282f3fdd54ef29c36dd80dfd"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-darwin-x86_64.tar.gz"
+checksum = "sha256:2837db2e7f2fdb0ed9c39c747f4256a7412c36a1c7116b968afc0ac6fd3c45d7"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-darwin-x86_64.tar.gz"
 
 [tools.gcloud."platforms.windows-x64"]
-checksum = "sha256:1e01afa1a85cb6da45faa6625cd218dd6de1e2a34509e52e536c431eef144f2f"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-windows-x86_64-bundled-python.zip"
+checksum = "sha256:d3ec9c13944f990fc63069251175f5a431141152255ba3deac224dc1d9019bc7"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-windows-x86_64-bundled-python.zip"
