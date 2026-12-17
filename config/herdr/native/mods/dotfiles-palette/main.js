@@ -16,7 +16,14 @@ import {
   theme,
   window,
 } from 'herdr';
-import { collapseOtherTrees, launchAgent, paletteActions, pullRequestOrRepoUrl, reviewActions } from './actions.js';
+import {
+  collapseOtherTrees,
+  launchAgent,
+  openWorktreeWorkflow,
+  paletteActions,
+  pullRequestOrRepoUrl,
+  reviewActions,
+} from './actions.js';
 import { visibleLinks } from './links.js';
 import { fileActions, visibleFileRows } from './visible-files.js';
 
@@ -28,6 +35,7 @@ const modes = {
   'visible-files': 'Visible Files',
   project: 'Choose a project agent',
   'prompt-agent': 'Choose an agent',
+  'prompt-agent-no-ticket': 'Choose an agent',
   reviewer: 'Review changes with…',
   'review-scope': 'Choose the review scope',
   'review-branch': 'Review branch with…',
@@ -131,8 +139,12 @@ export default class Palette extends View {
   }
 
   loadAgents(cx) {
-    if (!['project', 'prompt-agent'].includes(this.mode) || this.programs) return;
+    if (!['project', 'prompt-agent', 'prompt-agent-no-ticket'].includes(this.mode) || this.programs) return;
     const machine = spaces().find((space) => space.id === focused()?.space)?.machine;
+    if (this.mode === 'prompt-agent' && machine) {
+      this.error = 'Open a local repository to use the HWT worktree workflow.';
+      return;
+    }
     cx.spawn(async (cx) => {
       try {
         this.programs = (await knownAgents({ on: this.mode === 'project' ? null : machine })).filter(
@@ -177,22 +189,32 @@ export default class Palette extends View {
         { label: 'Branch vs PR base or default branch', mode: 'review-branch' },
       ];
     } else if (['reviewer', 'review-branch'].includes(this.mode)) rows = reviewActions(this.mode === 'review-branch');
-    else if (['project', 'prompt-agent'].includes(this.mode)) {
-      rows = (this.programs ?? []).map((agent) => ({
-        label: agent.name,
-        program: agent,
-        input: this.mode === 'project' ? 'Project folder under ~/dev' : 'Worktree branch',
-        go: (branch, cx) =>
-          this.ask(
-            {
-              label: `Start ${agent.name}`,
-              input: 'Prompt to send the agent',
-              go: (task) => launchAgent(agent, branch, task, this.mode === 'project'),
+    else if (['project', 'prompt-agent', 'prompt-agent-no-ticket'].includes(this.mode)) {
+      const project = this.mode === 'project';
+      const remote = spaces().find((space) => space.id === focused()?.space)?.machine;
+      rows = (this.programs ?? []).map((agent) =>
+        project || remote
+          ? {
+              label: agent.name,
+              program: agent,
+              input: project ? 'Project folder under ~/dev' : 'Worktree branch',
+              go: (value, cx) =>
+                this.ask(
+                  {
+                    label: `Start ${agent.name}`,
+                    input: 'Prompt to send the agent',
+                    go: (task) => launchAgent(agent, value, task, project),
+                  },
+                  cx,
+                ),
+              next: true,
+            }
+          : {
+              label: agent.name,
+              program: agent,
+              go: () => openWorktreeWorkflow(this.mode === 'prompt-agent', agent),
             },
-            cx,
-          ),
-        next: true,
-      }));
+      );
     }
     const query = this.input.value().trim().toLowerCase().split(/\s+/);
     return rows.filter((row) => query.every((word) => `${row.label} ${row.hint ?? ''}`.toLowerCase().includes(word)));

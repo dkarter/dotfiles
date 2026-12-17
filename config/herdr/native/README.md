@@ -58,5 +58,9 @@ TUI navigator when both the TUI and native terminal environments are present.
   **Collapse other space trees** (`Cmd+Alt+B`) leaves only the current tree expanded.
 - `Cmd+P` opens the workspace switcher, `Cmd+Alt+P` the agent switcher, and
   `Cmd+Shift+P` the command palette. Use `Ctrl+N` / `Ctrl+P` or the arrow
-  keys in these menus. The palette marks pane moves and HWT ticket actions as
-  unavailable in native Herdr.
+  keys in these menus. From a local checkout, **New worktree** and **New agent
+  with prompt** use the same prompts as the TUI: choose whether to create or
+  use a ticket and fuzzy-find the base branch. The **without ticket** commands
+  skip the ticket choice. HWT opens the new native space, and the agent command
+  starts the selected agent there with the prompt from Neovim.
+  Pane moves are unavailable in native Herdr.

@@ -149,12 +149,13 @@ create_worktree() {
   local input="$2"
   local base_branch="$3"
   local ticket="${4:-}"
+  local backend="${5:-auto}"
   local create_args create_json
 
-  create_args=(create --cwd "$repo_root" --base "$base_branch" --focus --json)
+  create_args=(create --cwd "$repo_root" --base "$base_branch" --backend "$backend" --focus --json)
   case "$ticket" in
     default)
-      create_args+=(--ticket "$input")
+      create_args+=(--ticket -- "$input")
       ;;
     search)
       create_args+=(--ticket=search)

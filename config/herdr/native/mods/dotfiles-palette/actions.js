@@ -88,6 +88,18 @@ async function worktree(action) {
   });
 }
 
+export function openWorktreeWorkflow(allowTicket, agent) {
+  const space = activeSpace();
+  const { cwd, on } = checkoutOptions();
+  if (!space || !cwd) throw new Error('Open a repository first.');
+  if (on) throw new Error('Open a local repository to use the HWT worktree workflow.');
+
+  const app = appHome();
+  const argv = ['zsh', `${app}/mods/dotfiles-palette/worktree-workflow.zsh`, app, String(allowTicket)];
+  if (agent) argv.push(JSON.stringify(agent.run));
+  run('tab.new', { space: space.id, folder: cwd, name: 'New worktree', argv });
+}
+
 function githubRepo(url) {
   return url.match(
     /^(?:https:\/\/github\.com\/|(?:ssh:\/\/)?git@github\.com[/:])([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/i,
@@ -276,8 +288,12 @@ export function paletteActions() {
       input: 'owner/repository to fork and clone',
       go: (value) => openRepository(value, true),
     },
-    unavailable('New worktree with ticket', 'HWT ticket worktree creation still needs a desktop backend.'),
-    { label: 'New worktree without ticket', icon: 'branch', go: () => worktree('new') },
+    { label: 'New worktree', icon: 'branch', go: () => openWorktreeWorkflow(true) },
+    {
+      label: 'New worktree without ticket',
+      icon: 'branch',
+      go: () => (checkoutOptions().on ? worktree('new') : openWorktreeWorkflow(false)),
+    },
     { label: 'Open existing worktree', icon: 'folder', go: () => worktree('open') },
     {
       label: 'Checkout PR or branch',
@@ -292,12 +308,8 @@ export function paletteActions() {
       input: 'PR URL, number, or branch',
       go: (value) => checkoutWorktree(value, true),
     },
-    unavailable(
-      'New agent with prompt and ticket',
-      'HWT ticket worktree creation still needs a desktop backend.',
-      'terminal',
-    ),
-    { label: 'New agent with prompt without ticket', icon: 'terminal', mode: 'prompt-agent' },
+    { label: 'New agent with prompt', icon: 'terminal', mode: 'prompt-agent' },
+    { label: 'New agent with prompt without ticket', icon: 'terminal', mode: 'prompt-agent-no-ticket' },
     { label: 'Delete current worktree', icon: 'x', go: () => worktree('remove') },
     {
       label: 'Focus current space tree',
