@@ -1,8 +1,22 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 
+repo_root_for_cwd() {
+  git -C "$1" rev-parse --show-toplevel 2>/dev/null || true
+}
+
 # Herdr can retain version-specific Mise paths after a tool upgrade.
-export PATH="${${(%):-%x}:A:h:h:h:h:h:h}/bin:$HOME/dotfiles/bin:$HOME/.local/share/mise/shims:$PATH"
+export PATH="$HOME/dotfiles/bin:$HOME/.local/share/mise/shims:$PATH"
+
+# Find the checkout that contains this file, even when Herdr loads it via a symlink.
+palette_repo_root="$(
+  unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_CEILING_DIRECTORIES
+  repo_root_for_cwd "${${(%):-%x}:A:h}"
+)"
+if [[ -n "$palette_repo_root" && -d "$palette_repo_root/bin" && "$palette_repo_root" != "$HOME/dotfiles" ]]; then
+  export PATH="$palette_repo_root/bin:$PATH"
+fi
+unset palette_repo_root
 
 context_value() {
   local query="$1"
@@ -58,10 +72,6 @@ current_pane_cwd() {
   fi
 
   herdr pane current --current | jq -er '.result.pane.foreground_cwd // .result.pane.cwd'
-}
-
-repo_root_for_cwd() {
-  git -C "$1" rev-parse --show-toplevel 2>/dev/null || true
 }
 
 repo_config_for_repo() {
