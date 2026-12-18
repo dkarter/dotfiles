@@ -18,10 +18,10 @@
   secrets to manage.
 - Include Renovate only when the project will use it.
 
-## jactionlint
+## arbitre
 
-Use `--with-jactionlint` only when the project has GitHub Actions workflows. It
-copies `.github/jactionlint.yaml` and pins jactionlint and shellcheck. The
+Use `--with-arbitre` only when the project has GitHub Actions workflows. It
+copies `.github/arbitre.yaml` and pins arbitre and shellcheck. The
 config uses the `default` profile, `online: true`, and the `'*': immutable-release`
 pin policy: a tag passes only when it is an immutable GitHub release; other
 actions must be pinned to a full commit SHA.
@@ -29,8 +29,8 @@ actions must be pinned to a full commit SHA.
 Add this step to the `check` hook (and a `fix` hook, if present) in hk.pkl:
 
 ```pkl
-// Settings live in .github/jactionlint.yaml.
-["jactionlint"] {
+// Settings live in .github/arbitre.yaml.
+["arbitre"] {
   glob = List(
     ".github/workflows/*.yaml",
     ".github/workflows/*.yml",
@@ -40,9 +40,9 @@ Add this step to the `check` hook (and a `fix` hook, if present) in hk.pkl:
   )
   batch = true
   diagnostic_format = "sarif"
-  check = "jactionlint --format sarif {{files}}"
-  check_diff = "hk util sarif-diff -- jactionlint --format sarif {{files}}"
-  fix = "jactionlint --fix {{files}}"
+  check = "arbitre --format sarif {{files}}"
+  check_diff = "hk util sarif-diff -- arbitre --format sarif {{files}}"
+  fix = "arbitre --fix {{files}}"
 }
 ```
 
@@ -54,16 +54,16 @@ that does not invoke the hk check hook, add this task to `mise.toml` and append
 ```toml
 [tasks.actions-lint]
 description = "Lint GitHub Actions workflows"
-run = "jactionlint"
+run = "arbitre"
 ```
 
-Verify that the full check command runs jactionlint once.
+Verify that the full check command runs arbitre once.
 
-- Online checks call the GitHub API. jactionlint reads a token from
+- Online checks call the GitHub API. arbitre reads a token from
   `GITHUB_TOKEN`, `GH_TOKEN`, or `gh auth token`; without one it is rate
   limited. In CI, pass `GITHUB_TOKEN: ${{ github.token }}` to the check step.
-- `jactionlint --online --fix` pins unpinned actions to a commit SHA.
-- Record existing findings once with `jactionlint --baseline-write`.
+- `arbitre --online --fix` pins unpinned actions to a commit SHA.
+- Record existing findings once with `arbitre --baseline-write`.
 - Relax pinning per owner only for trusted repositories, for example
   `my-org/*: ref-pin` under `rules.unpinned-uses.policies`.
 - List internal actions GitHub cannot resolve under `online-options.deny`.

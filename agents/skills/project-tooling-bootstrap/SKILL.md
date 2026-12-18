@@ -36,9 +36,9 @@ Omit `--go` for the minimal language-neutral baseline, then add appropriate
 native checks. Optional flags:
 
 - `--with-fnox`: explicitly opt into secret-backed command configuration.
-- `--with-jactionlint`: lint GitHub Actions workflows with jactionlint and
+- `--with-arbitre`: lint GitHub Actions workflows with arbitre and
   shellcheck. Use only when the project has `.github/workflows`. After install,
-  wire linting into the existing checks using [the jactionlint setup](references/customization.md#jactionlint).
+  wire linting into the existing checks using [the arbitre setup](references/customization.md#arbitre).
 - `--with-renovate`: include Renovate only when the project will use it.
 - `--force`: overwrite differing template files only with authorization.
 

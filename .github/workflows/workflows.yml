@@ -44,10 +44,10 @@ jobs:
       - name: Install lint tools with Mise
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          install_args: jactionlint shellcheck hk task node
+          install_args: arbitre shellcheck hk task node
 
       - name: Lint workflows and actions
         run: task ci:workflows:lint
         env:
-          # .github/jactionlint.yaml turns on the online checks, which query the GitHub API.
+          # .github/arbitre.yaml turns on the online checks, which query the GitHub API.
           GITHUB_TOKEN: ${{ github.token }}
