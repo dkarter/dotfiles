@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [34.0.0](https://github.com/dkarter/dotfiles/compare/v33.0.0...v34.0.0) (2026-12-19)
 
+<!-- pullfrog-summary:start -->
+
+## [v34.0.0](https://github.com/dkarter/dotfiles/compare/v33.0.0...v34.0.0)
+
+This release expands native Herdr support and brings project-agent switching, review threads, and updated tooling to the terminal and editor workflow.
+
+### Notable changes
+
+- **Herdr:** The native app gains an Agent Board with live agent status and GitHub PR stats, plus worktree creation and pickers for panes, files, and links. In the TUI, the new Project picker shows open workspaces by default and focuses or resumes an existing OpenCode Project session when available.
+- **Neovim:** `comment-threads.nvim` adds inline review threads and an agent handoff (`<leader>ch`). Sidekick integrates with the Herdr TUI, and editing plugins no longer load just because you start typing in a picker.
+- **OpenCode and Mise:** OpenCode CLI is pinned to `2.6.3`, with pooled GitHub, Linear, and Context7 MCP connections. The global Mise config moves from Node `24` to `26` and adds Amp and `tui-shot` for Herdr pane captures.
+- **HWT:** Removing a worktree now offers to mark its Linear ticket `Done / Released`, cancel it, or leave it unchanged.
+
+### Upgrade notes
+
+- **Ghostty + Herdr TUI:** `Cmd+P` now opens the Project agent picker. Use `Cmd+Shift+P` for the command palette. In native Herdr, `Cmd+P` opens the workspace switcher instead.
+- **OpenCode overrides:** If you maintain local config overrides, mirror the bundled config’s move from `agent` to `agents` and from `permission` maps to `permissions` lists.
+- **Neovim plugin updates:** Automatic Lazy checks are off. Use `:Lazy check` to check manually.
+- **Raycast:** Remove the `raycast/scripts/pdq` registration if present. The PDQ commands were removed from this repo and are maintained in a separate private extension.
+
+<!-- pullfrog-summary:end -->
+
 
 ### ⚠ BREAKING CHANGES
 
