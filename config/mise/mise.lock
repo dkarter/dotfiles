@@ -2989,17 +2989,17 @@ backend = "npm:@fission-ai/openspec"
 specifiers = ["latest"]
 
 [[tools."npm:@opencode/browse"]]
-version = "0.4.0"
-aube = { path = "locks/npm-opencode-browse/0.4.0~fcb60795", digest = "sha256:4232639c4a5d7ea96490049ece291fc2419a33094a6dab76ee9b8b162c5f62ec" }
+version = "0.5.1"
+aube = { path = "locks/npm-opencode-browse/0.5.1~fcb60795", digest = "sha256:bf54819667b7cd05be04cef481cedfe59ef685ad9fff3fc2b0ab2aac0c9f5320" }
 backend = "npm:@opencode/browse"
-specifiers = ["0.4.0"]
+specifiers = ["0.5.1"]
 
 [tools."npm:@opencode/browse".options]
 allow_low_downloads = "true"
 
 [[tools."npm:@opencode/cli"]]
-version = "2.6.3"
-aube = { path = "locks/npm-opencode-cli/2.6.3~009061c2", digest = "sha256:ef070c805f725b518c4683fbe09bacf90fab9aab1a02f36acbd919804169d122" }
+version = "2.6.4"
+aube = { path = "locks/npm-opencode-cli/2.6.4~009061c2", digest = "sha256:f05930c119421708c4dbd71b9a733a41461727ad97c828081f4e815278d2d38b" }
 backend = "npm:@opencode/cli"
 specifiers = ["latest"]
 
@@ -3007,17 +3007,17 @@ specifiers = ["latest"]
 allow_builds = '["@opencode/cli"]'
 
 [[tools."npm:@playwright/mcp"]]
-version = "0.0.87"
-aube = { path = "locks/npm-playwright-mcp/0.0.87~ce04c85a", digest = "sha256:7a067f4917f8dc1bac629428cedff211c52db3c3d361bf0bd7e5fcd8b72d9245" }
+version = "0.0.88"
+aube = { path = "locks/npm-playwright-mcp/0.0.88~ce04c85a", digest = "sha256:9e69398785a206b9c772eb116105936b3d13ed9a2625db0882e0a0cefffa8235" }
 backend = "npm:@playwright/mcp"
-specifiers = ["0.0.87"]
+specifiers = ["0.0.88"]
 
 [tools."npm:@playwright/mcp".options]
 trust_policy_excludes = '["@playwright/mcp@0.0.80", "playwright-core@1.63.0-alpha-2026-08-31", "playwright@1.63.0-alpha-2026-08-31"]'
 
 [[tools."npm:chrome-devtools-mcp"]]
-version = "1.16.0"
-aube = { path = "locks/npm-chrome-devtools-mcp/1.16.0", digest = "sha256:4296f5e2f87f92a5b2b9d87bfe46c9d48e3f0a9018d809fbe7144a50adb9725a" }
+version = "1.17.0"
+aube = { path = "locks/npm-chrome-devtools-mcp/1.17.0", digest = "sha256:5d610e0aea15483a3ec27cba96b31c9736e335674e8515b55cc81d93c59add57" }
 backend = "npm:chrome-devtools-mcp"
 specifiers = ["latest"]
 
