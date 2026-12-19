@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [34.0.1](https://github.com/dkarter/dotfiles/compare/v34.0.0...v34.0.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @opencode/browse to v0.5.1 ([#541](https://github.com/dkarter/dotfiles/issues/541)) ([41b67be](https://github.com/dkarter/dotfiles/commit/41b67be54dee68a41d648af12022b28fa8740db0))
+* **deps:** update dependency @opencode/cli to v2.6.4 ([#549](https://github.com/dkarter/dotfiles/issues/549)) ([d08e072](https://github.com/dkarter/dotfiles/commit/d08e0728075878c4716bb37dc8994beb1dfba0ab))
+* **deps:** update dependency @opencode/plugin to v2.6.3 ([#542](https://github.com/dkarter/dotfiles/issues/542)) ([4540faf](https://github.com/dkarter/dotfiles/commit/4540faf1ac3679564bcaca40acbfeb39a105b6a9))
+* **deps:** update dependency @opencode/plugin to v2.6.4 ([#550](https://github.com/dkarter/dotfiles/issues/550)) ([29dbe2d](https://github.com/dkarter/dotfiles/commit/29dbe2d82827ea022fe8e7e053f09922d848487a))
+* **deps:** update dependency chrome-devtools-mcp to v1.17.0 ([#543](https://github.com/dkarter/dotfiles/issues/543)) ([86d8e76](https://github.com/dkarter/dotfiles/commit/86d8e765031c7025f122ca87322546816dbdede4))
+* **orb:** migrate the known arbitre signer pin ([#546](https://github.com/dkarter/dotfiles/issues/546)) ([fbefd33](https://github.com/dkarter/dotfiles/commit/fbefd33d4b4937f8d66140b49bb34238ff8b0eec))
+
 ## [34.0.0](https://github.com/dkarter/dotfiles/compare/v33.0.0...v34.0.0) (2026-12-19)
 
 <!-- pullfrog-summary:start -->
