@@ -1,0 +1,134 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@opencode/cli':
+        specifier: 2.6.4
+        version: 2.6.4
+
+packages:
+
+  '@opencode/cli-darwin-arm64@2.6.4':
+    resolution: {integrity: sha512-LahJuTx/WjP/QzUeS5sntvHFksfteJE4Ad82tz4UmdX+B9xx01Lb++q4mDJ/pB6I8LuVhOKGKXIyhWf/0bCrcQ==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@opencode/cli-darwin-x64-baseline@2.6.4':
+    resolution: {integrity: sha512-t0FnrAe7Nw2CA4bTbOrIQ1vc8ht+vrYkwahuor7BDsr13ZmA67uPKWj6n5ytpN7jCqGLj1P7XXBRpUNlFauuOA==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@opencode/cli-darwin-x64@2.6.4':
+    resolution: {integrity: sha512-O41vnJlPEVCdzmqAIKuwFbvEI3lm+azrVApuGv+s+zVYQIz0DzSlkSIGbNM82Vz8SF43mknWqqL9QKiDv5u6/Q==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@opencode/cli-linux-arm64-musl@2.6.4':
+    resolution: {integrity: sha512-+OPtqZNSfeLYExICH0WxGVPU+xIgoMT75fUujUFwX9WwkyQwbDapsWphGl0VhrojAdVGANhHUuEmveubffZJsA==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@opencode/cli-linux-arm64@2.6.4':
+    resolution: {integrity: sha512-gczTqSyEcYVUOcY/GaDTH8p5s7sYrRCyiUMyShKNMKAyRnoWQ0QHGxXM3RG/126NmY6NyKlTtW9aksWbeIQZMA==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@opencode/cli-linux-x64-baseline-musl@2.6.4':
+    resolution: {integrity: sha512-GFGnUKX3Q1os4OOOtHh85n9i91FGxWUFFNr5KD+h9txcnMi0ySt9v1ZPAvMEkztq+GZQLl4NLcGqnB8i0Xsicw==}
+    cpu: [x64]
+    os: [linux]
+
+  '@opencode/cli-linux-x64-baseline@2.6.4':
+    resolution: {integrity: sha512-hyWnzCoX4SX7GqF2SjYr5Wmk1GP9dF7IXTL/gnBTnlkLw+5xIT6R46/QXTdj6kNYVRBL+Bd2aiwrmfBn4F9fjQ==}
+    cpu: [x64]
+    os: [linux]
+
+  '@opencode/cli-linux-x64-musl@2.6.4':
+    resolution: {integrity: sha512-PKTx/QCztMPOLtOKWg5rjE2DF/XZpZzc1eygGTaaxPduUy1xizE2LA0eW5120cuHfADSdBWWscLrinvUYTHZoQ==}
+    cpu: [x64]
+    os: [linux]
+
+  '@opencode/cli-linux-x64@2.6.4':
+    resolution: {integrity: sha512-HN/a2dY8YmULNDTHm13A322DFUSpI8/XmQs2oZeRTiTsiIuJf8fRfhf+tJBq555Ez9YuqMoMBjHUBMIcwUCk+Q==}
+    cpu: [x64]
+    os: [linux]
+
+  '@opencode/cli-windows-arm64@2.6.4':
+    resolution: {integrity: sha512-tcCgKRSBCro/mBi6FQ6M0zGsbgmywY8kBrn7BQvHiNwEvfHBUsfQMkh7tmFBmtdstnaVP6ddTjzGC1oPXc8k+A==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@opencode/cli-windows-x64-baseline@2.6.4':
+    resolution: {integrity: sha512-qdkkFgW5hW5AkTlVlrC89HO2pGKPwMQmLWqhdx3cRH6gEvLU445xoDDzTFjxYjLoTccHgBE66VksGHg+xWS93w==}
+    cpu: [x64]
+    os: [win32]
+
+  '@opencode/cli-windows-x64@2.6.4':
+    resolution: {integrity: sha512-TH9csU9igxKCyGWHHGaF7jL9XtyKtxf5dVTp9s5Ew1Qu/iVro6niPTTt4mMQzZv5ABULdp28lFb8JulNQDVNhg==}
+    cpu: [x64]
+    os: [win32]
+
+  '@opencode/cli@2.6.4':
+    resolution: {integrity: sha512-zuyQKJxcMRX4vh/X5GMmw39x/g7h90qsSidyZzTehuXJCKF7b0o5k+hZ6EaQqP7B7u3XIdBX7G3FmmTP3coYbw==}
+    cpu: [arm64, x64]
+    os: [darwin, linux, win32]
+    hasBin: true
+
+snapshots:
+
+  '@opencode/cli-darwin-arm64@2.6.4':
+    optional: true
+
+  '@opencode/cli-darwin-x64-baseline@2.6.4':
+    optional: true
+
+  '@opencode/cli-darwin-x64@2.6.4':
+    optional: true
+
+  '@opencode/cli-linux-arm64-musl@2.6.4':
+    optional: true
+
+  '@opencode/cli-linux-arm64@2.6.4':
+    optional: true
+
+  '@opencode/cli-linux-x64-baseline-musl@2.6.4':
+    optional: true
+
+  '@opencode/cli-linux-x64-baseline@2.6.4':
+    optional: true
+
+  '@opencode/cli-linux-x64-musl@2.6.4':
+    optional: true
+
+  '@opencode/cli-linux-x64@2.6.4':
+    optional: true
+
+  '@opencode/cli-windows-arm64@2.6.4':
+    optional: true
+
+  '@opencode/cli-windows-x64-baseline@2.6.4':
+    optional: true
+
+  '@opencode/cli-windows-x64@2.6.4':
+    optional: true
+
+  '@opencode/cli@2.6.4':
+    optionalDependencies:
+      '@opencode/cli-darwin-arm64': 2.6.4
+      '@opencode/cli-darwin-x64': 2.6.4
+      '@opencode/cli-darwin-x64-baseline': 2.6.4
+      '@opencode/cli-linux-arm64': 2.6.4
+      '@opencode/cli-linux-arm64-musl': 2.6.4
+      '@opencode/cli-linux-x64': 2.6.4
+      '@opencode/cli-linux-x64-baseline': 2.6.4
+      '@opencode/cli-linux-x64-baseline-musl': 2.6.4
+      '@opencode/cli-linux-x64-musl': 2.6.4
+      '@opencode/cli-windows-arm64': 2.6.4
+      '@opencode/cli-windows-x64': 2.6.4
+      '@opencode/cli-windows-x64-baseline': 2.6.4
