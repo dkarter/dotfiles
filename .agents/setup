@@ -42,6 +42,19 @@ EOF
   fi
 }
 
+migrate_arbitre_pin() {
+  local project=github.com/jdx/jactionlint pins
+  pins=$(mise packslip pins --json)
+  # arbitre v3 kept the GitHub repository ID but moved to release-v3.yaml.
+  # Reset only the known old pin; mise.lock still verifies the new signer.
+  if jq -e --arg project "$project" '.[$project] |
+    .forge.repository_id == "1404951382" and
+    .signer == "https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
+  ' >/dev/null <<<"$pins"; then
+    mise packslip forget "$project"
+  fi
+}
+
 install_global_tools() {
   # The hk lua and herdr steps call nvim and herdr, which the global mise
   # config (config/mise) provides on a workstation. Install the versions its
@@ -82,6 +95,7 @@ step "apt packages" install_apt_packages
 step "mise" install_mise
 step "persist PATH" persist_path
 step "mise trust" mise trust --quiet .
+step "arbitre signer migration" migrate_arbitre_pin
 # --locked installs the versions and checksums of mise.lock and needs no
 # GitHub API token. The postinstall hook installs the hk Git hooks.
 step "mise install" mise install --locked
