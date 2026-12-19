@@ -1,0 +1,43 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@playwright/mcp':
+        specifier: 0.0.88
+        version: 0.0.88
+
+packages:
+
+  '@playwright/mcp@0.0.88':
+    resolution: {integrity: sha512-NvUihuqaANa3zfMz3wS5NmbqfgH+ZPEYOkdydz6fIeQaKXgzIZrxEE9tSjUl3JPeuLVwbo0s5LLPWPEDGjz3qQ==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright-core@1.67.0-alpha-2026-12-17:
+    resolution: {integrity: sha512-LymChEMSLzy078m76/4pJppfkzZvLmxzh/B0HGxWD/c5sKZgFidW+FWrKTZLhgws1l+83xIWSbbBuKeoZ9bzgA==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.67.0-alpha-2026-12-17:
+    resolution: {integrity: sha512-jj00ij7YPDBogv8AoxQwwf88fpXatfeDM/BJ3D7u+9i9/jQzvKJVvdqh7a8O7yQqmS2YpthvQRnwX2NPIKaYng==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+snapshots:
+
+  '@playwright/mcp@0.0.88':
+    dependencies:
+      playwright: 1.67.0-alpha-2026-12-17
+      playwright-core: 1.67.0-alpha-2026-12-17
+
+  playwright-core@1.67.0-alpha-2026-12-17: {}
+
+  playwright@1.67.0-alpha-2026-12-17:
+    dependencies:
+      playwright-core: 1.67.0-alpha-2026-12-17
