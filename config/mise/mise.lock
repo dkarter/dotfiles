@@ -3007,10 +3007,10 @@ specifiers = ["latest"]
 allow_builds = '["@opencode/cli"]'
 
 [[tools."npm:@playwright/mcp"]]
-version = "0.0.87"
-aube = { path = "locks/npm-playwright-mcp/0.0.87~ce04c85a", digest = "sha256:7a067f4917f8dc1bac629428cedff211c52db3c3d361bf0bd7e5fcd8b72d9245" }
+version = "0.0.88"
+aube = { path = "locks/npm-playwright-mcp/0.0.88~ce04c85a", digest = "sha256:9e69398785a206b9c772eb116105936b3d13ed9a2625db0882e0a0cefffa8235" }
 backend = "npm:@playwright/mcp"
-specifiers = ["0.0.87"]
+specifiers = ["0.0.88"]
 
 [tools."npm:@playwright/mcp".options]
 trust_policy_excludes = '["@playwright/mcp@0.0.80", "playwright-core@1.63.0-alpha-2026-08-31", "playwright@1.63.0-alpha-2026-08-31"]'
