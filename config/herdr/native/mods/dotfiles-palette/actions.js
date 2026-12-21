@@ -245,6 +245,32 @@ async function checkoutWorktree(selector, review = false) {
   openHere(folder, options.on, review ? { argv: ['tuicr', '--no-update-check', '-r', `${reviewBaseRef}..HEAD`] } : {});
 }
 
+function movePaneToNewTab() {
+  const origin = focused();
+  const allPanes = panes();
+  const pane = allPanes.find((pane) => pane.pane === origin?.pane);
+  if (!pane?.terminal || pane.terminal !== origin.terminal) throw new Error('Focus a terminal pane first.');
+  if (!allPanes.some((other) => other.tab === pane.tab && other.pane !== pane.pane)) {
+    throw new Error('This pane already has its own tab.');
+  }
+
+  const app = appHome();
+  // The helper must finish reattaching the terminal even if the palette closes.
+  return command(
+    'zsh',
+    [
+      `${app}/mods/dotfiles-palette/move-pane.zsh`,
+      app,
+      origin.space,
+      pane.tab,
+      pane.pane,
+      pane.terminal,
+      pane.name ?? '',
+    ],
+    { cwd: home(), timeout: 20_000 },
+  );
+}
+
 const unavailable = (label, reason, icon = 'branch') => ({ label, icon, unavailable: reason });
 const direct = (label, id, args, icon) => ({
   label,
@@ -281,11 +307,7 @@ export function paletteActions() {
     },
     direct('Split pane right', 'pane.split', { direction: 'right' }, 'panel-right'),
     direct('Split pane below', 'pane.split', { direction: 'down' }, 'panel-bottom'),
-    unavailable(
-      'Move pane to new tab',
-      'Native Herdr has no command to move a live pane into another tab.',
-      'terminal',
-    ),
+    { label: 'Move pane to new tab', icon: 'terminal', go: movePaneToNewTab },
     unavailable(
       'Move pane to workspace',
       'Native Herdr has no command to move a live pane into another space.',

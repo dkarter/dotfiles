@@ -96,4 +96,5 @@ new icons to carry your choices to other machines with the dotfiles.
   use a ticket and fuzzy-find the base branch. The **without ticket** commands
   skip the ticket choice. HWT opens the new native space, and the agent command
   starts the selected agent there with the prompt from Neovim.
-  Pane moves are unavailable in native Herdr.
+- **Move pane to new tab** opens the focused terminal from a split in its own tab
+  in the same workspace. The process keeps running.
