@@ -68,6 +68,7 @@ function badgeFor(row, fill, projects) {
 
 function treeLines(row, t) {
   const midpoint = worktreeHeight / 2;
+  const radius = 5;
   const branchLeft = rowPadding + worktreeIndent + (iconSize - branchSize) / 2;
   return div()
     .absolute()
@@ -75,17 +76,29 @@ function treeLines(row, t) {
     .top(0)
     .bottom(0)
     .w(branchLeft - treeAxis)
+    .when(!row.last, (el) =>
+      el.child(
+        div()
+          .absolute()
+          .left(0)
+          .top(midpoint - radius)
+          .bottom(0)
+          .w(1)
+          .bg(t.border),
+      ),
+    )
     .child(
       div()
         .absolute()
         .left(0)
+        .right(0)
         .top(0)
-        .w(1)
-        .bg(t.border)
-        .when(row.last, (line) => line.h(midpoint + 1))
-        .when(!row.last, (line) => line.bottom(0)),
-    )
-    .child(div().absolute().left(0).right(0).top(midpoint).h(1).bg(t.border));
+        .h(midpoint + 1)
+        .border_l(1)
+        .border_b(1)
+        .border_color(t.border)
+        .rounded_bl(radius),
+    );
 }
 
 function gitTail({ g, tree, w }, name, t) {

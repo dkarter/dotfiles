@@ -10,8 +10,8 @@ TUI navigator when both the TUI and native terminal environments are present.
 
 ### Glass sidebar
 
-Project badges show initials in the sidebar and the workspace switcher
-(`Cmd+P`). Worktrees sit underneath their project in the sidebar, with the
+Project badges show initials in the sidebar and the workspace switcher.
+Worktrees sit underneath their project in the sidebar, with the
 expand/collapse chevron at the right of the project row.
 
 Edit [`project-icons.json`](mods/dotfiles-glass/project-icons.json) to give a
@@ -84,8 +84,8 @@ new icons to carry your choices to other machines with the dotfiles.
 - Use the chevron to fold a space's worktree branches. In the command palette,
   **Focus current space tree** toggles between the current tree and all spaces.
   **Collapse other space trees** (`Cmd+Alt+B`) leaves only the current tree expanded.
-- `Cmd+P` opens the workspace switcher, `Cmd+Alt+P` the agent switcher, and
-  `Cmd+Shift+P` the command palette. Use `Ctrl+N` / `Ctrl+P` or the arrow
+- `Cmd+P` or `Cmd+J` opens the workspace switcher, `Cmd+Alt+P` the agent switcher,
+  and `Cmd+Shift+P` the command palette. Use `Ctrl+N` / `Ctrl+P` or the arrow
   keys in these menus. From a local checkout, **New worktree** and **New agent
   with prompt** use the same prompts as the TUI: choose whether to create or
   use a ticket and fuzzy-find the base branch. The **without ticket** commands
