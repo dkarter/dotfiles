@@ -50,11 +50,13 @@ function styleLayout(node) {
   for (const child of node.children ?? []) styleLayout(child);
 }
 
-async function installTabs() {
+async function installTabs(cx) {
   const path = `${appHome()}/mods/${tabs}/main.js`;
   let source = await readTextFile(path);
   if (source === null) {
     run('mod.clone', { name: 'sheet-tabs', as: tabs });
+    // Commands sent from mods apply on the app's next turn.
+    await cx.sleep(100);
     source = await readTextFile(path);
   }
   const outline = '.when(c.active, el => el.border_1().border_color(t.input).font_medium()';
@@ -117,19 +119,6 @@ async function installSidebar(cx) {
       '    const ps = panes();\n    const due = this.due(now, sp, ps, ms);\n    this.pullRequests.refresh(spaceLocations(sp, ps).locations, this.git, cx);',
     ],
     ['return { w, i, g: this.git[key] ?? null };', 'return { w, i, key, g: this.git[key] ?? null };'],
-    [
-      'row({ w, i, g, tree }, t, fill, fromIndex, sp) {',
-      'row({ w, i, key, g, tree }, t, fill, fromIndex, sp) {\n    const prBadge = this.pullRequests.badge(key, g?.branch, t);',
-    ],
-    ['.h(tree ? 28 : 30)', '.h(prBadge ? 44 : tree ? 28 : 30)'],
-    [
-      '          .child(g ? this.gitTail(g, tree, w.name, t) : div().flex_1()),\n      );',
-      `          .when(!prBadge && Boolean(g), el => el.child(this.gitTail(g, tree, w.name, t))),
-      )
-      .when(Boolean(prBadge), el => el.child(h_flex().pl(tree ? 44 : letters ? 27 : 24).gap(4).items_center()
-        .child(this.gitTail(g, tree, w.name, t).justify_start())
-        .child(prBadge)));`,
-    ],
   ];
   let styled = source;
   if (!source.includes('import { PullRequests }')) {
@@ -138,31 +127,8 @@ async function installSidebar(cx) {
       styled = styled.replace(before, after);
     }
   }
-  styled = styled
-    .replace('gitTail(g, tree, name, t) {', 'gitTail(g, tree, name, t, wide = false) {')
-    .replace(
-      'div().min_w(0).max_w(110).truncate().tooltip(where)',
-      'div().min_w(0).when(!wide, el => el.max_w(110)).truncate().tooltip(where)',
-    )
-    .replace(
-      '.h(prBadge ? 44 : tree ? 28 : 30)',
-      '.h(prBadge ? 50 : tree ? 28 : 30)\n      .when(Boolean(prBadge), el => el.mt(3).mb(3).gap(3))',
-    )
-    .replace(
-      '.pl(tree ? 44 : letters ? 27 : 24).gap(4).items_center()',
-      '.pl(tree ? 44 : letters ? 27 : 24).gap(8).items_center()',
-    )
-    .replace(
-      'this.gitTail(g, tree, w.name, t).justify_start()',
-      'this.gitTail(g, tree, w.name, t, true).justify_start()',
-    );
-
-  if (!styled.includes('import { spaceAgentIcons }')) {
+  if (!styled.includes('const bySpace = new Map();')) {
     const activityPatches = [
-      [
-        'import { PullRequests } from "./pull-requests.js";',
-        '$&\nimport { spaceAgentIcons } from "./space-activity.js";',
-      ],
       ['import { spaces, machines, panes,', 'import { agents, spaces, machines, panes,'],
       [
         'const rows = this.ordered(sp, ms);',
@@ -174,23 +140,6 @@ async function installSidebar(cx) {
     }`,
       ],
       ['this.row(r, t, fill, fromIndex, sp)', 'this.row(r, t, fill, fromIndex, sp, bySpace.get(r.w.id))'],
-      [
-        'row({ w, i, key, g, tree }, t, fill, fromIndex, sp) {',
-        'row({ w, i, key, g, tree }, t, fill, fromIndex, sp, activity) {\n    const icons = spaceAgentIcons(activity, t);',
-      ],
-      [
-        'const prBadge = this.pullRequests.badge(key, g?.branch, t);',
-        '$&\n    const details = prBadge || (g && icons);',
-      ],
-      ['prBadge ? 50 : tree ? 28 : 30', 'details ? 50 : tree ? 28 : 30'],
-      ['.when(Boolean(prBadge), el => el.mt(3).mb(3).gap(3))', '.when(Boolean(details), el => el.mt(3).mb(3).gap(3))'],
-      [
-        '.when(!prBadge && Boolean(g), el => el.child(this.gitTail(g, tree, w.name, t))),',
-        `.when(!details && Boolean(g), el => el.child(this.gitTail(g, tree, w.name, t)))
-          .when(Boolean(icons), el => el.child(div().flex_1()).child(icons)),`,
-      ],
-      ['.when(Boolean(prBadge), el => el.child(h_flex().pl', '.when(Boolean(details), el => el.child(h_flex().pl'],
-      ['.child(prBadge)));', '.when(Boolean(prBadge), row => row.child(prBadge))));'],
     ];
     for (const [before, after] of activityPatches) {
       if (!styled.includes(before)) throw new Error(`Could not add space agent icons: ${before}`);
@@ -201,8 +150,8 @@ async function installSidebar(cx) {
   if (!styled.includes('import { visibleRows,')) {
     const treePatches = [
       [
-        'import { spaceAgentIcons } from "./space-activity.js";',
-        '$&\nimport { visibleRows, treeToggle, treeLines, focusKey } from "./space-tree.js";',
+        'import { PullRequests } from "./pull-requests.js";',
+        '$&\nimport { visibleRows, focusKey } from "./space-tree.js";',
       ],
       [
         `out.push({ ...r, tree: false });
@@ -220,22 +169,6 @@ async function installSidebar(cx) {
         'const machineNames = [null, ...remote];',
         'const machineNames = [null, ...remote].filter(m => !shared(focusKey) || !rows.length || rows.some(r => (r.w.machine ?? null) === m));',
       ],
-      [
-        'row({ w, i, key, g, tree }, t, fill, fromIndex, sp, activity) {',
-        'row(row, t, fill, fromIndex, sp, activity) {\n    const { w, i, key, g, tree } = row;',
-      ],
-      [
-        '.when(Boolean(details), el => el.mt(3).mb(3).gap(3))',
-        '.when(Boolean(details), el => el.gap(3))\n      .when(!tree && Boolean(details), el => el.mt(3).mb(3))',
-      ],
-      [
-        '.on_mouse_down("right", () => this.menu(w))\n      .child(',
-        '.on_mouse_down("right", () => this.menu(w))\n      .when(Boolean(tree), el => el.child(treeLines(row, t)))\n      .child(',
-      ],
-      [
-        '.when(!tree && letters, el => el.child(letterMark',
-        '.when(Boolean(row.children), el => el.child(treeToggle(row, t)))\n          .when(!tree && letters, el => el.child(letterMark',
-      ],
     ];
     for (const [before, after] of treePatches) {
       if (!styled.includes(before)) throw new Error(`Could not add Spaces hierarchy: ${before}`);
@@ -243,32 +176,62 @@ async function installSidebar(cx) {
     }
   }
 
-  // Bring existing sidebar clones forward and align the space tree gutter.
-  styled = styled
-    .replace('treeToggle, treeFocus, treeLines', 'treeToggle, treeLines')
-    .replace(
-      '.when(Boolean(icons) || !tree, el => el.child(div().flex_1()))\n          .when(Boolean(icons), el => el.child(icons))\n          .when(!tree, el => el.child(treeFocus(row, t))),',
-      '.when(Boolean(icons), el => el.child(div().flex_1()).child(icons)),',
-    )
-    .replace(
-      '.when(Boolean(row.children), el => el.child(treeToggle(row, t)))',
-      '.when(!tree, el => el.child(treeToggle(row, t)))',
-    )
-    .replace(
-      /el\.pl\(\d+\)\.child\(svg\("mods\/workspace-chrome\/branch\.svg"\)/,
-      'el.pl(45).child(svg("mods/workspace-chrome/branch.svg")',
-    )
-    // Align details with the names: 45 + 13 + 9 for worktrees, or 17 + 9 plus the original root offset.
-    .replace(/\.pl\(tree \? (?:44|47|49) : letters \? 27 : 24\)\.gap\(8\)/, '.pl(tree ? 67 : letters ? 53 : 50).gap(8)')
-    // Let Git text truncate before it pushes the row beyond a narrow sidebar.
-    .replace('.min_w(where ? SIDE_MIN : 0)', '.min_w(0)');
+  if (!styled.includes('from "./space-row.js"')) {
+    const renderers = /^  row\([^\n]+\) \{[\s\S]*?^  rows\(t, collapsed, sp\) \{/m;
+    const init = '    if (checking()) return;\n    this.refreshMachines(cx);';
+    if (!renderers.test(styled) || !styled.includes(init)) {
+      throw new Error('Could not replace the native Spaces row renderers.');
+    }
+    styled = styled
+      .replace('import { spaceAgentIcons } from "./space-activity.js";\n', '')
+      .replace(', layoutOptions } from "herdr";', ' } from "herdr";')
+      .replace(/\/\/ A space's name and its git tail[^\n]*\n\/\/ [^\n]*\nconst SIDE_MIN = \d+;\n/, '')
+      .replace(
+        init,
+        `    this.projectIcons = new Map();
+    if (checking()) return;
+    watchProjectIcons(cx, (icons) => { this.projectIcons = icons; });
+    this.refreshMachines(cx);`,
+      )
+      .replace(
+        renderers,
+        `  row(row, t, fill, fromIndex, sp, activity) {
+    return renderSpaceRow(this, row, t, fill, fromIndex, sp, activity);
+  }
 
-  for (const name of ['pull-requests.js', 'space-activity.js', 'space-tree.js']) {
+  compact(row, t, fill) {
+    return renderCompactSpace(this, row, t, fill);
+  }
+
+  rows(t, collapsed, sp) {`,
+      );
+  }
+  const badgeModule = 'import { projectBadgeFill as markFill } from "./project-badge.js";';
+  if (!styled.includes(badgeModule)) {
+    const marks =
+      /^\/\/ A colored square[^\n]*\n\/\/ [^\n]*\nconst STRONG = [\s\S]*?(?=^export async function coreMachines\()/m;
+    if (!marks.test(styled)) throw new Error('Could not replace the native Space marks.');
+    styled = styled.replace(marks, 'export { markFill };\n\n');
+  }
+  styled = styled
+    .replace(
+      /import \{ visibleRows, [^}]*\} from "\.\/space-tree\.js";(?:\nimport \{[^}]*\} from "\.\/(?:space-row|project-badge)\.js";)*/,
+      `import { visibleRows, focusKey } from "./space-tree.js";
+import { renderSpaceRow, renderCompactSpace, watchProjectIcons } from "./space-row.js";
+${badgeModule}`,
+    )
+    .replace(/^  \/\/ Only what's unusual,[\s\S]*?(?=^  row\()/m, '');
+
+  const installModule = async (name, from = glass) => {
     const modulePath = `${folder}/${name}`;
-    const moduleSource = await readTextFile(`${home}/mods/${glass}/${name}`);
+    const moduleSource = await readTextFile(`${home}/mods/${from}/${name}`);
     if (!moduleSource) throw new Error(`Could not read ${name}`);
     const installed = await readTextFile(modulePath);
     if (installed !== moduleSource) await writeTextFile(modulePath, moduleSource, installed);
+  };
+  await installModule('project-badge.js', 'dotfiles-palette');
+  for (const name of ['pull-requests.js', 'space-activity.js', 'space-row.js']) {
+    await installModule(name);
   }
   const mainPath = `${folder}/main.js`;
   const main = await readTextFile(mainPath);
@@ -288,6 +251,8 @@ async function installSidebar(cx) {
     .replace('mod: "worktree",', 'mod: "dotfiles-worktree",');
   if (menus && navigation !== menus) await writeTextFile(menusPath, navigation, menus);
   if (styled !== source) await writeTextFile(path, styled, source);
+  // Old Spaces clones still import the earlier tree renderer until spaces.js is replaced.
+  await installModule('space-tree.js');
 }
 
 async function installWorktreePicker(cx) {
@@ -328,7 +293,7 @@ export default class Glass extends View {
         const current = shared('layout');
         const path = `${appHome()}/layouts/${glass}.json`;
         const source = await readTextFile(path);
-        await installTabs();
+        await installTabs(cx);
         await installSidebar(cx);
         await installWorktreePicker(cx);
         const tree =
@@ -345,6 +310,7 @@ export default class Glass extends View {
         tree.terminal_opacity = 0;
         tree.colors = { ...tree.colors, background: transparent, canvas: transparent, chrome: transparent };
         styleLayout(tree);
+        if (tree.options) delete tree.options.space_marks;
         const gaps = tree.options?.pane_gaps;
         if (gaps) {
           gaps.default = '8';

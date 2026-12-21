@@ -128,6 +128,11 @@ git push
   before model processing without tool approval; see its README for syntax,
   limits, adapters, and installation. Test with `task ci:inline-command:test`.
 
+- **Herdr native project icons:** When asked to customize a Glass sidebar badge,
+  edit `config/herdr/native/mods/dotfiles-glass/project-icons.json`. Put PNG or
+  SVG logos in its sibling `project-icons/` folder. Use the main checkout's
+  folder name as the key. See `config/herdr/native/README.md` for examples.
+
 - **Pi MCP servers:** Synced servers live in `config/pi/agent/mcp.shared.json`;
   native `mcp.json`, OAuth credentials, and logs are machine-local and ignored.
   See `config/pi/README.md` for precedence and CLI limitations.

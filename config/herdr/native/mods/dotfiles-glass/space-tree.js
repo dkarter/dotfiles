@@ -1,9 +1,6 @@
 import { div, svg } from 'gpui-kit';
 import { shared, setShared } from 'herdr';
 
-const toggleSize = 17;
-const treeLineWidth = 34;
-
 export const focusKey = 'dotfiles.spaces.focus';
 export const foldKey = 'dotfiles.spaces.folded';
 export const rootsKey = 'dotfiles.spaces.roots';
@@ -19,7 +16,9 @@ export function visibleRows(rows) {
   const root = roots[focused];
   const folded = new Set(shared(foldKey) ?? []);
   const inScope = rows.filter(({ w }) => !root || roots[w.id] === root);
-  const visible = inScope.filter(({ parent }) => !parent || !folded.has(parent));
+  const visible = inScope
+    .filter(({ parent }) => !parent || !folded.has(parent))
+    .map((row) => (row.children ? { ...row, folded: folded.has(row.w.id) } : row));
   publish(rootsKey, roots);
   publish(
     visibleKey,
@@ -38,7 +37,7 @@ export function toggleTree(id) {
 function treeButton(id, title, action, t) {
   return div()
     .id(id)
-    .size(toggleSize)
+    .size(18)
     .flex_none()
     .flex()
     .items_center()
@@ -55,34 +54,11 @@ function treeButton(id, title, action, t) {
 }
 
 export function treeToggle(row, t) {
-  if (!row.children) return div().size(toggleSize).flex_none();
   const id = row.w.id;
-  const folded = (shared(foldKey) ?? []).includes(id);
   return treeButton(
     `space-tree-${id}`,
-    folded ? 'Expand worktrees' : 'Collapse worktrees',
+    row.folded ? 'Expand worktrees' : 'Collapse worktrees',
     () => toggleTree(id),
     t,
-  ).child(svg(`mods/workspace-chrome/chevron-${folded ? 'right' : 'down'}.svg`).size(11));
-}
-
-export function treeLines(row, t) {
-  const icon = row.last ? 'tree-end' : 'tree-branch';
-  return div()
-    .absolute()
-    .left(16)
-    .top(0)
-    .bottom(0)
-    .w(treeLineWidth)
-    .overflow_hidden()
-    .child(
-      svg(`mods/dotfiles-glass/${icon}.svg`)
-        .absolute()
-        .top(0)
-        .left(0)
-        .w(treeLineWidth)
-        .h(50)
-        .text_color(t.dim)
-        .opacity(0.55),
-    );
+  ).child(svg(`mods/workspace-chrome/chevron-${row.folded ? 'right' : 'down'}.svg`).size(11));
 }

@@ -10,6 +10,7 @@ import {
   nextCommand,
   notify,
   props,
+  readTextFile,
   run,
   shared,
   spaces,
@@ -26,6 +27,7 @@ import {
   reviewActions,
 } from './actions.js';
 import { visibleLinks } from './links.js';
+import { parseProjectIcons, projectBadge, projectBadgeFill, projectIconsPath } from './project-badge.js';
 import { fileActions, visibleFileRows } from './visible-files.js';
 
 const modes = {
@@ -162,6 +164,18 @@ export default class Palette extends View {
   }
 
   loadVisibleRows(cx) {
+    if (this.mode === 'spaces') {
+      // The picker needs one local read per opening, even when Glass isn't the active layout.
+      cx.spawn(async (cx) => {
+        try {
+          this.projectIcons = parseProjectIcons(await readTextFile(projectIconsPath()));
+          if (!this.closed) cx.notify();
+        } catch (error) {
+          console.warn(`Herdr project icons: ${error}`);
+        }
+      });
+      return;
+    }
     const sources = {
       'dev-directories': devDirectoryRows,
       links: visibleLinks,
@@ -199,13 +213,27 @@ export default class Palette extends View {
     if (this.fileSelection) rows = fileActions(this.fileSelection, this.fileOrigin);
     else if (this.mode === 'links' || this.mode === 'visible-files') rows = this.visibleRows;
     else if (this.mode === 'spaces') {
-      rows = spaces()
+      const workspaces = spaces();
+      const byId = new Map(workspaces.map((space) => [space.id, space]));
+      const roots = shared('dotfiles.spaces.roots');
+      const colors = shared('space.colors');
+      rows = workspaces
         .filter((space) => included(space.id))
-        .map((space) => ({
-          label: space.name,
-          hint: space.branch || space.machine || '',
-          go: () => run('space.select', { id: space.id }),
-        }));
+        .map((space) => {
+          const root = byId.get(roots?.[space.id]) ?? space;
+          const folder = root.folder
+            ?.split(/[\\/]+/)
+            .filter(Boolean)
+            .at(-1);
+          const icons = this.projectIcons;
+          const override = icons?.get(folder?.toLowerCase()) ?? icons?.get(root.name.toLowerCase());
+          return {
+            label: space.name,
+            hint: space.branch || space.machine || '',
+            projectBadge: { project: root.name, override, color: colors?.[root.id] },
+            go: () => run('space.select', { id: space.id }),
+          };
+        });
     } else if (this.mode === 'agents') {
       rows = agents()
         .filter((agent) => included(agent.space))
@@ -402,14 +430,17 @@ export default class Palette extends View {
                   .when(index === selected, (el) => el.bg(t.selected))
                   .hover((el) => el.bg(t.hover))
                   .on_click((_e, cx) => this.choose(row, cx))
-                  .when(Boolean(row.program?.icon), (el) =>
+                  .when(Boolean(row.projectBadge), (el) =>
+                    el.child(projectBadge({ ...row.projectBadge, fill: projectBadgeFill(t, row.projectBadge.color) })),
+                  )
+                  .when(!row.projectBadge && Boolean(row.program?.icon), (el) =>
                     el.child(
                       row.program.tint
                         ? svg(row.program.icon).size(13).text_color(t.foreground)
                         : image(row.program.icon).size(13),
                     ),
                   )
-                  .when(!row.program?.icon, (el) =>
+                  .when(!row.projectBadge && !row.program?.icon, (el) =>
                     el.child(
                       svg(`mods/workspace-chrome/${row.icon || 'terminal'}.svg`)
                         .size(13)

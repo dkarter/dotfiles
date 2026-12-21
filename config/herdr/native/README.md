@@ -8,6 +8,32 @@ for the cyan active-pane border.
 Nothing is installed into the TUI's config or plugins. Neovim prefers the
 TUI navigator when both the TUI and native terminal environments are present.
 
+### Glass sidebar
+
+Project badges show initials in the sidebar and the workspace switcher
+(`Cmd+P`). Worktrees sit underneath their project in the sidebar, with the
+expand/collapse chevron at the right of the project row.
+
+Edit [`project-icons.json`](mods/dotfiles-glass/project-icons.json) to give a
+project a one- or two-character `label` (or an emoji), an `icon`, or a
+`#rrggbb` `color` for the tile. Keys match the main Git checkout folder name,
+ignoring case. For spaces outside Git, use the space name.
+
+For a logo, save a transparent PNG or SVG in
+[`project-icons/`](mods/dotfiles-glass/project-icons/) and set `icon` to its
+filename. It replaces the initials and keeps the colored tile:
+
+```json
+{
+  "whittle": { "icon": "whittle-snail.png", "color": "#1f3b2e" }
+}
+```
+
+The open sidebar reloads the JSON when it changes. Commit the JSON and any
+new icons to carry your choices to other machines with the dotfiles.
+
+### Shortcuts
+
 - Copy mode: move with `hjkl`, arrows, `w`/`b`/`e`, `W`/`B`/`E`, `g`/`G`,
   or `0`/`$`. Scroll half a page with `Ctrl+U`/`Ctrl+D` and a full page with
   Page Up/Down or `Ctrl+B`/`Ctrl+F`.
