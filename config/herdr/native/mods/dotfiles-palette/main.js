@@ -9,6 +9,7 @@ import {
   knownAgents,
   nextCommand,
   notify,
+  panes,
   props,
   readTextFile,
   run,
@@ -214,23 +215,33 @@ export default class Palette extends View {
     else if (this.mode === 'links' || this.mode === 'visible-files') rows = this.visibleRows;
     else if (this.mode === 'spaces') {
       const workspaces = spaces();
-      const byId = new Map(workspaces.map((space) => [space.id, space]));
+      const spaceByTab = new Map(workspaces.flatMap((space) => space.tabs.map(({ id }) => [id, space.id])));
+      const foldersBySpace = new Map();
+      for (const { tab, cwd } of panes()) {
+        const space = spaceByTab.get(tab);
+        if (space && cwd && !foldersBySpace.has(space)) foldersBySpace.set(space, cwd);
+      }
       const roots = shared('dotfiles.spaces.roots');
+      const projects = shared('dotfiles.spaces.projects');
       const colors = shared('space.colors');
       rows = workspaces
         .filter((space) => included(space.id))
         .map((space) => {
-          const root = byId.get(roots?.[space.id]) ?? space;
-          const folder = root.folder
+          const cwd = foldersBySpace.get(space.id);
+          const repo = cwd ? projects?.[JSON.stringify([space.machine ?? null, cwd])] : undefined;
+          const project = repo ?? space.name;
+          const iconFolder = space.named && !repo ? cwd : undefined;
+          const folderName = iconFolder
             ?.split(/[\\/]+/)
             .filter(Boolean)
             .at(-1);
           const icons = this.projectIcons;
-          const override = icons?.get(folder?.toLowerCase()) ?? icons?.get(root.name.toLowerCase());
+          const override = icons?.get(folderName?.toLowerCase()) ?? icons?.get(project.toLowerCase());
+          const root = repo ? roots?.[space.id] : undefined;
           return {
             label: space.name,
             hint: space.branch || space.machine || '',
-            projectBadge: { project: root.name, override, color: colors?.[root.id] },
+            projectBadge: { project, name: space.name, override, color: colors?.[root] ?? colors?.[space.id] },
             go: () => run('space.select', { id: space.id }),
           };
         });

@@ -11,7 +11,12 @@ function publish(key, value) {
 }
 
 export function visibleRows(rows) {
-  const roots = Object.fromEntries(rows.map(({ w, parent }) => [w.id, parent ?? w.id]));
+  const roots = {};
+  const projects = {};
+  for (const { w, parent, key, g } of rows) {
+    roots[w.id] = parent ?? w.id;
+    if (g) projects[key] = g.name;
+  }
   const focused = shared(focusKey);
   const root = roots[focused];
   const folded = new Set(shared(foldKey) ?? []);
@@ -20,6 +25,7 @@ export function visibleRows(rows) {
     .filter(({ parent }) => !parent || !folded.has(parent))
     .map((row) => (row.children ? { ...row, folded: folded.has(row.w.id) } : row));
   publish(rootsKey, roots);
+  publish('dotfiles.spaces.projects', projects);
   publish(
     visibleKey,
     visible.map(({ w }) => w.id),

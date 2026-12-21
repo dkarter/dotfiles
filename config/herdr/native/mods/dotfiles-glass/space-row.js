@@ -126,7 +126,8 @@ export function renderSpaceRow(list, row, t, fill, fromIndex, allSpaces, activit
   const hasWorktrees = Boolean(row.children);
   const expanded = hasWorktrees && !row.folded;
   const tail = gitTail(row, title, t);
-  const details = Boolean(tail || pr || agents);
+  const inlineAgent = activity?.length === 1 && !tail && !pr;
+  const details = Boolean(tail || pr || (agents && !inlineAgent));
   const indent = tree ? worktreeIndent : 0;
 
   return v_flex()
@@ -212,6 +213,7 @@ export function renderSpaceRow(list, row, t, fill, fromIndex, allSpaces, activit
             .when(!tree, (text) => text.font_medium())
             .child(name),
         )
+        .when(inlineAgent, (el) => el.child(agents))
         .when(hasWorktrees, (el) => el.child(treeToggle(row, t))),
     )
     .when(details, (el) =>
