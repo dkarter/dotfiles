@@ -156,6 +156,34 @@ allow_builds = false
 version = "0.5.1"
 allow_low_downloads = true
 
+# Debian already installs op from 1Password's signed APT repository.
+# The cask API publishes ZIP checksums; the downloads come from AgileBits.
+# this is intentionally not using the aqua backend to reduce supply chain risk, since the 1Password CLI is a security-sensitive tool.
+[tools."http:1password-cli"]
+version = "latest"
+os = ["macos/x64", "macos/arm64"]
+url = 'https://cache.agilebits.com/dist/1P/op2/pkg/v{{ version }}/op_darwin_{{ arch(x64="amd64") }}_v{{ version }}.zip'
+version_list_url = "https://formulae.brew.sh/api/cask/1password-cli.json"
+version_json_path = ".version"
+# Use the publisher's release date for Mise's release-age policy.
+version_date_url = "https://releases.1password.com/developers/cli/index.xml"
+version_date_expr = '''
+let release = split(body, "<title>1Password CLI " + versions[0] + "</title>", 2)[1];
+let published = split(split(release, "<pubDate>", 2)[1], "</pubDate>", 2)[0];
+[[versions[0], date(published, "Mon, 02 Jan 2006 15:04:05 -0700").Format("2006-01-02T15:04:05Z07:00")]]
+'''
+checksum_url = "https://formulae.brew.sh/api/cask/1password-cli.json"
+checksum_expr = '''
+let cask = fromJSON(body);
+"sha256:" + (cask.url == url ? cask.sha256 : filter(values(cask.variations), { #.url == url })[0].sha256)
+'''
+postinstall = '''
+# The standalone binary has no stapled notarization ticket; check with Apple.
+/usr/bin/codesign --verify --strict --all-architectures --check-notarization \
+  -R='notarized and anchor apple generic and certificate leaf[subject.OU] = "2BUA8C4S2C"' \
+  "$MISE_TOOL_INSTALL_PATH/op"
+'''
+
 # allow specific asdf plugins when there's no other option
 # docs: https://mise.jdx.dev/dev-tools/aliases.html
 # list of asdf plugins that would normally be supported https://mise.jdx.dev/registry.html#tools

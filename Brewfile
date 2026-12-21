@@ -21,9 +21,6 @@ cask 'raycast'
 # a terminal emulator (used primarily for wrapping terminal apps)
 cask 'iterm2'
 
-# allow accessing passwords from a CLI
-cask '1password-cli'
-
 # run open source LLM models locally
 cask 'ollama-app'
 
