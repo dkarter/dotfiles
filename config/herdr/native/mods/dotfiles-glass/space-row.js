@@ -67,37 +67,28 @@ function badgeFor(row, fill, projects) {
 }
 
 function treeLines(row, t) {
-  const midpoint = worktreeHeight / 2;
-  const radius = 5;
+  // Match the SVG view boxes so the one-pixel stems line up.
+  const jointHeight = worktreeHeight / 2 + 1;
+  // Meet the previous row's stem without a gap from fractional pixel rounding.
+  const jointTop = -0.5;
   const branchLeft = rowPadding + worktreeIndent + (iconSize - branchSize) / 2;
+  const width = branchLeft - treeAxis;
+  const joint = row.last ? 'tree-elbow' : 'tree-junction';
   return div()
     .absolute()
     .left(treeAxis)
     .top(0)
     .bottom(0)
-    .w(branchLeft - treeAxis)
-    .when(!row.last, (el) =>
-      el.child(
-        div()
-          .absolute()
-          .left(0)
-          .top(midpoint - radius)
-          .bottom(0)
-          .w(1)
-          .bg(t.border),
-      ),
-    )
+    .w(width)
+    .when(!row.last, (el) => el.child(div().absolute().left(0).top(jointHeight).bottom(0).w(1).bg(t.border)))
     .child(
-      div()
+      svg(`mods/dotfiles-glass/${joint}.svg`)
         .absolute()
         .left(0)
-        .right(0)
-        .top(0)
-        .h(midpoint + 1)
-        .border_l(1)
-        .border_b(1)
-        .border_color(t.border)
-        .rounded_bl(radius),
+        .top(jointTop)
+        .w(width)
+        .h(row.last ? jointHeight : jointHeight - jointTop)
+        .text_color(t.border),
     );
 }
 
