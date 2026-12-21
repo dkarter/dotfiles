@@ -2,5 +2,6 @@
   "id": "agent-board",
   "title": "Agent Board",
   "type": "block",
+  "floating": [{ "id": "last-workspace", "content": { "mod": "dotfiles-last-workspace" }, "edge": "bottom" }],
   "content": { "mod": "dotfiles-glass", "props": { "agentBoard": true } }
 }

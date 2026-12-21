@@ -273,6 +273,7 @@ export function paletteActions() {
   return [
     { label: 'Open Project agent', mode: 'project', icon: 'terminal' },
     { ...direct('New workspace', 'space.new', undefined, 'folder-plus'), preferredKey: 'cmd-shift-n' },
+    { ...direct('Rename space', 'space.rename', undefined, 'square-pen'), preferredKey: 'ctrl-z r' },
     {
       label: 'Reload Herdr config',
       icon: 'settings',

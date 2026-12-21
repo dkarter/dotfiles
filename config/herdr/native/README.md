@@ -81,6 +81,11 @@ new icons to carry your choices to other machines with the dotfiles.
   last successful counts for that selection while refreshing.
 - `Cmd+[` / `Cmd+]` select the previous or next workspace.
   `Cmd+Shift+N` opens a new space.
+- `Cmd+L` toggles between the two most recently focused workspaces in Glass,
+  `terminals-focus`, and the Agent Board. To refresh an existing Glass layout
+  after installing this shortcut, toggle `Cmd+Shift+O` twice.
+- `Ctrl+Z`, then `R` or **Rename space** in the command palette opens the
+  rename dialog for the current space. `Shift+F2` also opens it.
 - Use the chevron to fold a space's worktree branches. In the command palette,
   **Focus current space tree** toggles between the current tree and all spaces.
   **Collapse other space trees** (`Cmd+Alt+B`) leaves only the current tree expanded.

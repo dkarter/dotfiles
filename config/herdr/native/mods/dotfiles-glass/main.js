@@ -310,6 +310,10 @@ export default class Glass extends View {
         tree.terminal_opacity = 0;
         tree.colors = { ...tree.colors, background: transparent, canvas: transparent, chrome: transparent };
         styleLayout(tree);
+        tree.floating ??= [];
+        if (!tree.floating.some(({ id }) => id === 'last-workspace')) {
+          tree.floating.push({ id: 'last-workspace', content: { mod: 'dotfiles-last-workspace' }, edge: 'bottom' });
+        }
         if (tree.options) delete tree.options.space_marks;
         const gaps = tree.options?.pane_gaps;
         if (gaps) {
