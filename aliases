@@ -160,6 +160,8 @@ alias gsp='git stash pop'
 alias gsa='git stash --all'
 # resume commit with previous message
 alias gcr='git commit --verbose --edit --file=.git/COMMIT_EDITMSG'
+alias gd='hunk diff'
+alias hd='hunk diff'
 
 # create a branch from an issue title using lnr's quick branch naming
 gcbq() {
