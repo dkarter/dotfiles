@@ -31,6 +31,8 @@ TUI navigator when both the TUI and native terminal environments are present.
 - `Ctrl+Z`, then `U`: open the focused checkout's pull request, or its GitHub repository.
 - `Cmd+U`: search web links visible in the current tab's terminal panes. Enter opens the selected link.
   Domains without a scheme open over HTTPS.
+- `Cmd+O` or **Open dev directory**: fuzzy-find a folder in `~/dev`, `~/dev/forks`,
+  or `~/dev/learning`. Enter opens it in a space or focuses its existing space.
 - `Cmd+Shift+F`: find existing file paths visible in this tab. Enter opens the file in Neovim,
   including any line or range shown. `Ctrl+A` offers open, copy, and paste actions.
 - `Cmd+Ctrl+S`: show or hide the sidebar, like `Cmd+B`.

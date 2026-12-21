@@ -75,6 +75,45 @@ function openHere(folder, machine, args = {}) {
   else run('space.new', { ...args, folder, machine: machine ?? '' });
 }
 
+export async function devDirectoryRows() {
+  const root = `${home()}/dev`;
+  // Use the same depth and search roots as the Television dev-dirs channel.
+  const output = await command(
+    'sh',
+    [
+      '-c',
+      'PATH="$PATH:$HOME/.local/share/mise/shims"; export PATH; exec fd "$@"',
+      'fd',
+      '-t',
+      'd',
+      '--max-depth',
+      '1',
+      '-0',
+      '.',
+      root,
+      `${root}/forks`,
+      `${root}/learning`,
+    ],
+    { cwd: home() },
+  );
+  return output
+    .split('\0')
+    .filter(Boolean)
+    .map((path) => {
+      const folder = path.replace(/\/$/, '');
+      return {
+        label: folder.slice(root.length + 1),
+        icon: 'folder',
+        go: async () => {
+          const result = await exec('pwd', ['-P'], { cwd: folder });
+          if (result.code !== 0) throw new Error(result.stderr.trim() || `Could not open ${folder}.`);
+          openHere(result.stdout.replace(/\n$/, ''), null);
+        },
+      };
+    })
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
 async function worktree(action) {
   const space = activeSpace();
   if (!space) throw new Error('Select a space first.');
@@ -266,14 +305,8 @@ export function paletteActions() {
     {
       label: 'Open dev directory',
       icon: 'folder',
-      input: 'Project folder under ~/dev',
-      go: async (value) => {
-        if (!/^[\w.-]+$/.test(value) || value === '.' || value === '..')
-          throw new Error('Enter a project folder name.');
-        const folder = `${home()}/dev/${value}`;
-        await command('pwd', [], { cwd: folder });
-        openHere(folder, null);
-      },
+      mode: 'dev-directories',
+      binding: 'mod.open:dotfiles-dev-directory-picker',
     },
     { label: 'Open workspace repo', icon: 'folder', go: () => gh(['browse'], checkoutOptions()) },
     {
