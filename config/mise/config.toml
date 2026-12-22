@@ -112,9 +112,13 @@ zoxide = "latest"                           # a modern version of autojump
 ] }
 "npm:chrome-devtools-mcp" = "latest"
 "github:dkarter/ink" = "latest"
-"npm:@opencode/cli" = { version = "latest", allow_builds = ["@opencode/cli"] }
 "packslip:github.com/dkarter/tui-shot" = "latest"
 amp = "latest"
+
+[tools."npm:@opencode/cli"]
+version = "latest"
+allow_builds = ["@opencode/cli"]
+auto_update = true
 
 # Like lolcat, but written in Rust and with more features.
 # Upstream only publishes binaries for these OS/architecture combinations.
