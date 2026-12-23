@@ -33,6 +33,9 @@ postinstall = 'if command -v hk >/dev/null && git rev-parse --git-dir >/dev/null
 [env]
 HK_HIDE_WHEN_DONE = "1"
 
+[shell_alias]
+task = 'mise run'
+
 [settings]
 experimental = true
 task.quiet = true
