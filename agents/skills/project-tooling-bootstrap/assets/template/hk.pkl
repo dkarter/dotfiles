@@ -5,7 +5,7 @@ hooks {
     steps {
       ["betterleaks"] {
         check = new CommandSpec {
-          command = "betterleaks dir --redact --no-banner --validation=false ."
+          command = "betterleaks fs . --config betterleaks.toml --redact --no-banner"
           effect = "read"
         }
       }
@@ -16,7 +16,7 @@ hooks {
     steps {
       ["betterleaks"] {
         check = new CommandSpec {
-          command = "betterleaks git --pre-commit --staged --redact --verbose --no-banner --validation=false"
+          command = "set -o pipefail; git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --config betterleaks.toml --redact --no-banner"
           effect = "read"
         }
       }

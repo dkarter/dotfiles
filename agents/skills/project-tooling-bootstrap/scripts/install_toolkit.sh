@@ -91,6 +91,7 @@ copy_template() {
 
 copy_template "mise.toml"
 copy_template "hk.pkl"
+copy_template "betterleaks.toml"
 
 if [[ $WITH_FNOX == "true" ]]; then
   copy_template "fnox.toml"

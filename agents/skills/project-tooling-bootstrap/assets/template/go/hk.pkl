@@ -21,7 +21,7 @@ hooks {
       ["go-fmt"] = Builtins.go_fmt
       ["betterleaks"] {
         check = new CommandSpec {
-          command = "betterleaks git --pre-commit --staged --redact --no-banner --validation=false"
+          command = "set -o pipefail; git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --config betterleaks.toml --redact --no-banner"
           effect = "read"
         }
       }

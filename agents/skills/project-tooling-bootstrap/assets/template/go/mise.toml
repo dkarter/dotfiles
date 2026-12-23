@@ -3,7 +3,7 @@
 [tools]
 go = "latest"
 hk = "2.12.0"
-betterleaks = "1.9.0"
+betterleaks = "2.0.3"
 
 [hooks]
 postinstall = "hk install --mise"
@@ -30,7 +30,7 @@ run = "go build ./..."
 
 [tasks.secrets]
 description = "Scan project files for secrets without live validation"
-run = "betterleaks dir --redact --no-banner --validation=false ."
+run = "betterleaks fs . --config betterleaks.toml --redact --no-banner"
 
 [tasks.check]
 description = "Run formatting, static checks, tests, and secret scanning"

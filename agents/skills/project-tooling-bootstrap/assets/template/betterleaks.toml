@@ -1,0 +1,8 @@
+# Betterleaks v2 does not auto-load configs; tasks and hooks pass this file.
+# Filesystem scans include .git by default; history belongs to `betterleaks git`.
+prefilter = '''
+matchesAny(attributes["path"], [`(^|/)\.git/`])
+'''
+
+[extend]
+useDefault = true
