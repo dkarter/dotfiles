@@ -91,12 +91,7 @@ function archivePaths(repo: string) {
   const localNames =
     /^(?:\.git|\.ssh|\.gnupg|\.aws|\.kube|\.netrc|\.npmrc|\.pypirc|\.?pgpass|\.?git-credentials|auth\.json|mcp-auth\.json|id_(?:rsa|dsa|ecdsa|ed25519)(?:_sk)?)$/i;
   const localPatterns = /^(?:\.env|\.?credentials|\.?secrets?)(?:\..*)?$|\.(?:local(?:\..*)?|pem|key|p12|pfx)$/i;
-  const excluded = new Set([
-    'betterleaks-report.json',
-    'gitleaks-report.json',
-    'config/opencode/service.json',
-    'config/pi/agent/mcp.json',
-  ]);
+  const excluded = new Set(['betterleaks-report.json', 'config/opencode/service.json', 'config/pi/agent/mcp.json']);
 
   return [...new Set(paths)].filter((path) => {
     const parts = path.split('/');
