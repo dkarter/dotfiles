@@ -1,4 +1,5 @@
 #!/bin/bash
+set -eo pipefail
 
 if [ "$(hidutil property --get 'UserKeyMapping')" == '(null)' ]; then
   echo 'Remapping macOS modifiers...'
@@ -10,15 +11,16 @@ if [ "$(hidutil property --get 'UserKeyMapping')" == '(null)' ]; then
   PLIST_TARGET="$HOME/Library/LaunchAgents/com.local.KeyRemapping.plist"
 
   if [ ! -f "$PLIST_TARGET" ]; then
-    sudo cp ./macos/com.local.KeyRemapping.plist "$PLIST_TARGET"
+    mkdir -p "$HOME/Library/LaunchAgents"
+    cp ./macos/com.local.KeyRemapping.plist "$PLIST_TARGET"
   fi
 fi
 
 # install homebrew
 if ! command -v brew &>/dev/null; then
   echo 'Homebrew not installed, installing...'
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  eval "$(/opt/homebrew/bin/brew shellenv)"
+  installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
+  /bin/bash -c "$installer"
 fi
 
 echo 'Setting up App Shortcuts...'
@@ -44,49 +46,41 @@ brew bundle
 
 # NOTE: check this page if getting an error from xcodebuild:
 # https://stackoverflow.com/questions/17980759/xcode-select-active-developer-directory-error
-if ! command -v unicornleap &>/dev/null; then
-  echo 'Installing unicornleap... (requires XCode)'
-  # install full xcode (required for unicorn)
-  mas install 497799835
-
-  # accept license
-  sudo xcodebuild -license
-
-  # finish Xcode setup
-  xcodebuild -runFirstLaunch
-
-  mkdir -p ~/dev/forks
-
-  # clone unicornleap
-  rm -rf ~/dev/forks/unicornleap
-  git clone --depth=1 git@github.com:jgdavey/unicornleap.git ~/dev/forks/unicornleap
-
-  # create install dir
-  mkdir ~/.bin
-
-  # Install
-  # shellcheck disable=2164
-  pushd ~/dev/forks/unicornleap \
-    && make \
-    && make images \
-    && cp build/unicornleap ~/.bin/ \
-    && popd || exit
+if [[ ! -x $HOME/.bin/unicornleap ]]; then
+  if [[ $(xcode-select -p) == *.app/Contents/Developer ]]; then
+    mkdir -p ~/dev/forks ~/.bin
+    if [[ ! -d ~/dev/forks/unicornleap ]]; then
+      git clone --depth=1 https://github.com/jgdavey/unicornleap.git ~/dev/forks/unicornleap
+    fi
+    (cd ~/dev/forks/unicornleap && make && make images && cp build/unicornleap ~/.bin/)
+  else
+    echo 'Optional: install and select full Xcode, then rerun installer/mac-setup.sh for unicornleap.'
+  fi
 fi
 
 # Install TerminalVim
-if [[ ! -f "/Applications/TerminalVim.app" ]]; then
+if [[ ! -d "/Applications/TerminalVim.app" ]]; then
   echo 'Installing TerminalVim app'
   cp -r ./iterm/TerminalVim.app /Applications/TerminalVim.app
 fi
 
-if [[ ! -f "/Applications/BTop.app" ]]; then
+if [[ ! -d "/Applications/BTop.app" ]]; then
   echo 'Installing BTop app'
   cp -r ./iterm/BTop.app /Applications/BTop.app
 fi
 
-# setup file handlers for TerminalVim
-terminal_vim_id="$(osascript -e 'id of app "TerminalVim"')"
+# A new copy is not yet discoverable by name in Launch Services.
+lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+"$lsregister" /Applications/TerminalVim.app
+terminal_vim_id=$(plutil -extract CFBundleIdentifier raw /Applications/TerminalVim.app/Contents/Info.plist)
 for ext in md txt js jsx ts tsx json lua rb ex exs eex heex yaml yml plist; do
   echo "Setting TerminalVim as handler for .$ext"
-  duti -s "$terminal_vim_id" ".$ext" editor
+  # Launch Services rejects some dynamically generated types (e.g. .jsx).
+  if ! message=$(duti -s "$terminal_vim_id" ".$ext" editor 2>&1); then
+    echo "$message" >&2
+    case "$message" in
+      *"handler for dyn."*"(error -50)"*) echo "Leaving .$ext unchanged." >&2 ;;
+      *) exit 1 ;;
+    esac
+  fi
 done

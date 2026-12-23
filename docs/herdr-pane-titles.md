@@ -83,7 +83,7 @@ Only directly mapped executables trigger a title update.
 ## Agent icons
 
 Agent titles use custom glyphs from `Agent Mono Nerd Font`, which
-Ghostty selects in `config/ghostty/config`. `task install` and `task sync`
+Ghostty selects in `config/ghostty/config`. `mise run install` and `mise run sync`
 install the four committed font faces from
 `assets/fonts/AgentMonoNerdFont/`.
 
@@ -107,6 +107,6 @@ The stable private-use codepoints are:
 | Pi          |      | `U+E10D`  |
 | Qoder CLI   |      | `U+E10E`  |
 
-Run `task fonts:update` to refresh the committed font from the latest Nerd
+Run `mise run fonts:update` to refresh the committed font from the latest Nerd
 Fonts and Lobe Icons releases. The updater enforces a 30-day minimum interval;
 see `assets/fonts/README.md` for details.

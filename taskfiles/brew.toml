@@ -1,0 +1,5 @@
+["brew:sync"]
+description = "Synchronize Homebrew packages"
+alias = "b:sync"
+run = 'if [ "$(uname -s)" = Darwin ]; then brew bundle; fi'
+run_windows = []

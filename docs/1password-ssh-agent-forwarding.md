@@ -38,8 +38,8 @@ Host *
 
 On macOS the 1Password socket path is
 `~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock`. The dotfiles
-use the symlink at `~/.1password/agent.sock` which the taskfile at
-`./taskfiles/1password.yaml` creates automatically on `task install`.
+use the symlink at `~/.1password/agent.sock` which `mise run install`
+creates through the `op:install:ssh:agent` task.
 
 For the machine you're connecting _from_, make sure the target host has forwarding
 enabled:

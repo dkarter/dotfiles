@@ -1,0 +1,141 @@
+["dot:install"]
+description = "Install tools and link dotfiles"
+alias = "dots:install"
+run = [
+  { task = "debian:sync" },
+  { task = "arch:sync" },
+  { task = "shell:zsh:default" },
+  { task = "dot:create:dirs" },
+  { task = "dot:symlink" },
+  { task = "1password:install:ssh:agent" },
+  { task = "zinit:install" },
+  { task = "mac:set:defaults" },
+  { task = "mise:tools:profiles:prompt" },
+  # Reload the newly linked global config and the tools installed by the picker.
+  "mise run dot:install:finish",
+]
+
+["dot:install:finish"]
+hide = true
+run = [
+  # Both hook installers require jq from the global toolset.
+  { task = "dot:agent-guard:install" },
+  { task = "dot:inline-command:install" },
+  { task = "zinit:plugins:update" },
+  { task = "pitchfork:sync" },
+  { task = "opencode:plugins:install" },
+  { task = "dot:skills:sync" },
+  { task = "herdr:sync" },
+  { task = "fonts:sync" },
+  { task = "brew:sync" },
+  { task = "bat:sync" },
+  { task = "gh:plugins:install" },
+  { task = "yazi:install" },
+  { task = "comp:sync" },
+  { task = "dot:print:done" },
+  "glow docs/post_install.md",
+]
+
+["dot:install:devpod"]
+description = "Install shell and editor tools in a dev container"
+alias = "dots:install:devpod"
+run = [
+  { task = "debian:tools:install:devcontainer" },
+  { task = "shell:zsh:default" },
+  { task = "dot:create:dirs" },
+  { task = "dot:symlink" },
+  { task = "1password:install:ssh:agent" },
+  { task = "zinit:install" },
+  { task = "mise:tools:install:devcontainer" },
+  { task = "dot:skills:sync" },
+  { task = "zinit:plugins:warm" },
+  { task = "nvim:install" },
+  { task = "dot:print:done" },
+]
+
+["dot:sync"]
+description = "Synchronize tools and dotfiles after pulling changes"
+alias = "dots:sync"
+run = [
+  { task = "debian:sync" },
+  { task = "arch:sync" },
+  { task = "dot:create:dirs" },
+  { task = "dot:symlink" },
+  { task = "mise:sync:prepare" },
+  # Resolve executables again after upgrading tools.
+  "mise run dot:sync:finish",
+]
+
+["dot:sync:finish"]
+hide = true
+run = [
+  { task = "pitchfork:sync" },
+  { task = "dot:agent-guard:install" },
+  { task = "dot:inline-command:install" },
+  { task = "opencode:plugins:install" },
+  { task = "dot:skills:sync" },
+  { task = "herdr:sync" },
+  { task = "brew:sync" },
+  { task = "bat:sync" },
+  { task = "zinit:sync" },
+  { task = "gh:sync" },
+  { task = "fonts:sync" },
+  { task = "mac:sync" },
+  { task = "yazi:sync" },
+  # Generate completions after installing tools, then collect all lock sidecars.
+  { task = "comp:sync" },
+  { task = "mise:commit" },
+  { task = "dot:print:done" },
+]
+
+["dot:create:dirs"]
+description = "Create configuration and cache directories"
+alias = "dots:create:dirs"
+run = "mkdir -p ~/.cache/zsh/completions ~/.config ~/.local/share/psql"
+
+["dot:symlink"]
+description = "Link dotfiles into the home directory"
+alias = "dots:symlink"
+run = "mise bootstrap dotfiles apply --yes"
+
+["dot:agent-guard:install"]
+description = "Install credential redaction hooks for local coding agents"
+alias = "dots:agent-guard:install"
+run = "./config/agent-guard/install.sh"
+
+["dot:inline-command:install"]
+description = "Install inline command hooks for Claude and Codex"
+alias = "dots:inline-command:install"
+run = "sh ./config/inline-command/install.sh"
+
+["dot:leaks"]
+description = "Scan Git history for secrets"
+alias = "dots:leaks"
+run = "betterleaks git -v --redact --validation=false --report-format json --report-path betterleaks-report.json"
+
+["dot:fmt"]
+description = "Format project files"
+alias = ["fmt", "format", "dot:format", "dots:fmt", "dots:format"]
+run = "dprint fmt"
+
+["dot:fmt:check:precommit"]
+description = "Check formatting of staged files"
+shell = "bash -eo pipefail -c"
+alias = [
+  "fmt:check:precommit",
+  "format:check:precommit",
+  "dot:format:check:precommit",
+  "dots:fmt:check:precommit",
+  "dots:format:check:precommit",
+]
+run = "git diff --cached --name-only --diff-filter=d -z | xargs -0 -r dprint check --allow-no-files --"
+
+["dot:print:done"]
+alias = "dots:print:done"
+hide = true
+run = '''
+if command -v figlet >/dev/null && command -v lolcrab >/dev/null; then
+  echo DONE | figlet | lolcrab -a --speed 1 --duration 1 --gradient warm && exit 0
+fi
+echo DONE
+'''

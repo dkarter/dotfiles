@@ -1,0 +1,60 @@
+["ci:agent-guard:test"]
+description = "Run credential guard tests"
+run = "bun test config/agent-guard"
+
+["ci:inline-command:test"]
+description = "Run shared inline command and harness adapter tests"
+run = "bun test config/inline-command config/opencode/inline-command"
+
+["ci:fmt:check"]
+description = "Check formatting"
+alias = "ci:format:check"
+run = "hk check --all --step dprint"
+
+["ci:ghostty:validate"]
+description = "Validate Ghostty config"
+run = "hk check --all --step ghostty"
+
+["ci:herdr:validate"]
+description = "Validate Herdr config"
+run = "hk check --all --step herdr"
+
+["ci:lua:lint"]
+description = "Check for Lua diagnostic warnings and errors"
+run = "hk check --all --step lua"
+
+["ci:shell:lint"]
+description = "Lint shell scripts"
+run = "hk check --all --step shellcheck"
+
+["ci:toml:lint"]
+description = "Validate all tracked TOML files against their schemas"
+run = "hk check --all --step taplo"
+
+["ci:television:lint"]
+description = "Validate Television cable channels against their schema"
+run = "hk check --all --step taplo"
+
+["ci:spelling:lint"]
+description = "Check for code spelling errors"
+run = "hk check --all --step typos"
+
+["ci:scripts:test"]
+description = "Run script tests"
+run = "hk check --all --step script-tests"
+
+["ci:yaml:lint"]
+description = "Lint YAML files"
+run = "hk check --all --step yamllint"
+
+["ci:workflows:lint"]
+description = "Lint GitHub Actions workflows and local actions"
+run = "hk check --all --step arbitre"
+
+["ci:run"]
+description = "Run all lint and test checks"
+run = [
+  "mise tasks validate",
+  "hk check --all --no-fail-fast",
+  { task = "dot:print:done" },
+]

@@ -6,8 +6,8 @@ JetBrains Mono but use the distinct `Agent Mono Nerd Font` family name, so they
 do not replace or alias an installed JetBrains Mono family. The files are
 committed so installation is offline and does not require font build tools.
 
-Run `task fonts:update` to refresh the cache. The updater does nothing until the
-checked-in build is at least 30 days old; use `task fonts:update:force` only when
+Run `mise run fonts:update` to refresh the cache. The updater does nothing until the
+checked-in build is at least 30 days old; use `mise run fonts:update:force` only when
 an immediate rebuild is required. Commit all changed font files and
 `metadata.json` together.
 

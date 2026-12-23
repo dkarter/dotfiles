@@ -1,0 +1,34 @@
+["shell:zsh:default"]
+description = "Set zsh as the default shell"
+alias = "sh:zsh:default"
+interactive = true
+skip_if = '''
+current_user="${USER:-$(id -un)}"
+if [ "$(uname -s)" = Darwin ]; then
+  login_shell=$(dscl . -read "/Users/$current_user" UserShell | awk '{print $2}')
+else
+  login_shell=$(awk -F: -v user="$current_user" '$1 == user { print $7 }' /etc/passwd)
+fi
+[ "${login_shell##*/}" = zsh ]
+'''
+run = [{ task = "shell:zsh:add-to-shells" }, '''
+  zsh_path=$(command -v zsh)
+  if [ "$(uname -s)" = Darwin ]; then
+    chsh -s "$zsh_path"
+  else
+    sudo chsh -s "$zsh_path" "${USER:-$(id -un)}"
+  fi
+  ''']
+run_windows = []
+
+["shell:zsh:add-to-shells"]
+description = "Add zsh to /etc/shells if not already present"
+alias = "sh:zsh:add-to-shells"
+run_windows = []
+run = '''
+[ "$(uname -s)" = Darwin ] || exit 0
+zsh_path=$(command -v zsh)
+if ! grep -qxF "$zsh_path" /etc/shells; then
+  printf '%s\n' "$zsh_path" | sudo tee -a /etc/shells
+fi
+'''

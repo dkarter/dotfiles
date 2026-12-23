@@ -1,0 +1,25 @@
+["comp:generate"]
+description = "Generates completions for some CLI tools"
+alias = [
+  "comp:gen",
+  "c:generate",
+  "c:gen",
+  "completions:generate",
+  "completions:gen",
+]
+run = [{ task = "comp:generate-files" }, { task = "comp:cache:reload" }]
+
+["comp:cache:clear"]
+description = "Clears mix completion candidates cache"
+alias = ["c:cache:clear", "completions:cache:clear"]
+shell = "sh -e -c"
+run = """
+printf 'Clearing mix completion cache...'
+rm -f "$HOME/.cache/zsh/mix-candidates-cache.json"
+echo "DONE"
+"""
+
+["comp:sync"]
+description = "Generates and updates completions"
+alias = ["c:sync", "completions:sync"]
+run = [{ task = "comp:generate" }]

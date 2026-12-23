@@ -15,10 +15,9 @@ on:
       - 'aube-lock.yaml'
       - 'aube-workspace.yaml'
       - 'package.json'
-      - 'Taskfile.dist.yml'
       - 'mise.toml'
       - 'mise.lock'
-      - 'taskfiles/ci.yml'
+      - 'taskfiles/ci.toml'
 
   pull_request:
     paths:
@@ -31,10 +30,9 @@ on:
       - 'aube-lock.yaml'
       - 'aube-workspace.yaml'
       - 'package.json'
-      - 'Taskfile.dist.yml'
       - 'mise.toml'
       - 'mise.lock'
-      - 'taskfiles/ci.yml'
+      - 'taskfiles/ci.toml'
 
 permissions:
   contents: read
@@ -58,10 +56,10 @@ jobs:
       - name: Install test tools with Mise
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          install_args: bun task aube betterleaks node
+          install_args: bun aube betterleaks node
 
       - name: Install plugin dependencies
         run: aube install --frozen-lockfile --filter ./config/opencode/plugins
 
       - name: Run credential guard tests
-        run: task ci:agent-guard:test
+        run: mise run ci:agent-guard:test

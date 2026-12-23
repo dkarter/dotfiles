@@ -37,7 +37,7 @@ Apply config links with `mise bootstrap dotfiles apply --yes`, then run
 `sh config/inline-command/install.sh`. The installer merges the hook into
 `~/.claude/settings.json` and `~/.codex/hooks.json`, preserving other hooks.
 It also registers the Claude mod and removes obsolete workmux status hooks.
-`task install` and `task sync` also install these hooks. Start fresh Claude/Pi
+`mise run install` and `mise run sync` also install these hooks. Start fresh Claude/Pi
 sessions after installation. In Codex, review and trust the new hook in `/hooks`.
 
 Herdr reads require real context in the process executing the command. A shared

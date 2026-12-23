@@ -1,0 +1,7 @@
+["herdr:sync"]
+description = "Configures Herdr integrations and plugins"
+run = [{ task = "herdr:raycast:symlink" }, { task = "herdr:plugins:sync" }]
+
+["herdr:plugins:sync"]
+description = "Installs Herdr plugins and registers repo-managed plugins"
+run = [{ task = "herdr:plugins:install" }, { task = "herdr:plugins:link" }]

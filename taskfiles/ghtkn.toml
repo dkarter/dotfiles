@@ -1,0 +1,19 @@
+["ghtkn:git:configure"]
+description = "Opt this machine in to ghtkn for Git and gh"
+usage = 'flag "--remove" help="Remove the Git and gh opt-in"'
+shell = "sh -ec"
+run = 'bash ./scripts/configure-ghtkn-git-credential.sh ${usage_remove:+--remove}'
+
+["ghtkn:git:remove"]
+description = "Remove this machine's ghtkn Git and gh opt-in"
+run = [{ task = "ghtkn:git:configure", args = ["--remove"] }]
+
+["ghtkn:auth"]
+description = "Authorize this machine for the dkarter/write GitHub App"
+depends = ["ghtkn:unlock"]
+run = "mise exec -- ghtkn auth -p dkarter/write"
+
+["ghtkn:unlock"]
+description = "Unlock the ghtkn agent from 1Password and enable silent token refresh"
+shell = "bash -o pipefail -c"
+run = "op read --no-newline 'op://Private/ghtkn passphrase/password' | mise exec -- ghtkn agent unlock --enable-refresh --passphrase-stdin"

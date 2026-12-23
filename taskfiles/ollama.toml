@@ -1,0 +1,10 @@
+["ollama:install"]
+description = "Install Ollama on macOS and pull llama3.3, codellama, and mistral"
+run = '''
+[ "$(uname -s)" = Darwin ] || exit 0
+brew install --cask ollama-app
+ollama pull llama3.3
+ollama pull codellama
+ollama pull mistral
+'''
+run_windows = []

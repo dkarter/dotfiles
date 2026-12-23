@@ -83,13 +83,11 @@ node = "26"                                 # node javascript runtime
 pi = "latest"                               # customizable ai agent
 "aqua:jdx/pitchfork" = "latest"             # run multiple commands in parallel, with a nice UI
 python = "3.14"                             # Python programming language (3.15 blocked: pyyaml has no cp315 wheels)
-resvg = "latest"                            # svg rendering library and CLI tool (used by yazi)
 ripgrep = "latest"                          # modern `grep`
 rust = "1"                                  # Rust programming language
 slsa-verifier = "latest"                    # security: verify SLSA provenance
 starship = "latest"                         # command prompt styling
 stylua = "latest"                           # formatter for lua
-task = "latest"                             # run tasks (modern make alternative)
 television = "latest"                       # fancy fuzzy finder with shell integration and "channels"
 tree-sitter = "latest"                      # parser generator required by nvim-treesitter
 typos = "latest"                            # type checker alternative to codespell
@@ -114,6 +112,11 @@ zoxide = "latest"                           # a modern version of autojump
 "github:dkarter/ink" = "latest"
 "packslip:github.com/dkarter/tui-shot" = "latest"
 amp = "latest"
+
+# Yazi SVG previews; upstream has no Linux ARM build.
+[tools.resvg]
+version = "latest"
+os = ["linux/x64", "macos"]
 
 [tools."npm:@opencode/cli"]
 version = "latest"
@@ -202,6 +205,8 @@ npx = "aubx"
 postinstall = 'bash "$HOME/.config/nvim/mason-reinstall-python-packages.sh"'
 
 [settings]
+# Use the same Linux OTP build as the cross-platform lockfile.
+erlang.precompiled_os = "ubuntu-24.04"
 # needed to enable ruby gems install
 experimental = true
 # use aube instead of npm when using npm:<package>

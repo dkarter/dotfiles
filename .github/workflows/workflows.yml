@@ -12,7 +12,7 @@ on:
       - 'hk.pkl'
       - 'mise.toml'
       - 'mise.lock'
-      - 'taskfiles/ci.yml'
+      - 'taskfiles/ci.toml'
   pull_request:
     paths:
       - '.github/workflows/**'
@@ -21,7 +21,7 @@ on:
       - 'hk.pkl'
       - 'mise.toml'
       - 'mise.lock'
-      - 'taskfiles/ci.yml'
+      - 'taskfiles/ci.toml'
 
 permissions:
   contents: read
@@ -44,10 +44,10 @@ jobs:
       - name: Install lint tools with Mise
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          install_args: arbitre shellcheck hk task node
+          install_args: arbitre shellcheck hk node
 
       - name: Lint workflows and actions
-        run: task ci:workflows:lint
+        run: mise run ci:workflows:lint
         env:
           # .github/arbitre.yaml turns on the online checks, which query the GitHub API.
           GITHUB_TOKEN: ${{ github.token }}

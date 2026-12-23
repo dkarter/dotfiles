@@ -1,0 +1,46 @@
+["mise:commit"]
+description = "Commit mise lockfiles and dependency sidecars"
+run = [{ task = "dot:commit", args = ["mise"] }]
+
+["mise:install"]
+description = "Prepare mise and Bun for the dotfiles tasks"
+run = "./installer/mise-setup.sh"
+
+["mise:lock"]
+description = "Updates all mise lockfiles (globally and locally)"
+run = [
+  "mise lock",
+  "MISE_ENV= mise lock -g",
+  "MISE_ENV=extra mise lock -g",
+  "MISE_ENV=pdq mise lock -g",
+]
+
+["mise:sync"]
+description = "Updates mise tools (runtimes), mise itself and installs packages for this project"
+run = [{ task = "mise:sync:prepare" }, { task = "mise:commit" }]
+
+["mise:sync:prepare"]
+hide = true
+run = [
+  { task = "mise:migrate:standalone" },
+  { task = "mise:self:update" },
+  { task = "mise:tools:install" },
+  { task = "mise:tools:update" },
+]
+
+["mise:self:update"]
+description = "Updates mise itself"
+run = "~/.local/bin/mise self-update --yes --no-plugins"
+
+["mise:tools:install"]
+description = "Installs/updates all mise based tools"
+# The lockfile avoids resolving the latest GitHub-backed tools on first install.
+run = ["mise trust --yes --silent", "mise install --locked"]
+
+["mise:tools:update"]
+description = "Updates all mise based tools"
+run = "mise up"
+
+["mise:tools:outdated"]
+description = "List all outdated tools, including major bumps"
+run = "mise outdated -l"

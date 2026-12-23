@@ -152,7 +152,7 @@ After changes, run the original command and relevant repo checks:
 
 ```bash
 mise install --locked
-task ci:run
+mise run ci:run
 ```
 
 Use the repository's actual check commands when different.

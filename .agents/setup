@@ -16,7 +16,7 @@ step() {
 }
 
 install_apt_packages() {
-  # figlet prints the banner at the end of `task ci:run`.
+  # figlet prints the banner at the end of `mise run ci:run`.
   if ! dpkg -s figlet >/dev/null 2>&1; then
     sudo apt-get update -qq
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq figlet
@@ -83,7 +83,7 @@ write_agent_guidance() {
 # dotfiles orb notes
 
 - `.agents/setup` installed the mise toolchain from `mise.lock`, plus `nvim` and `herdr` from `config/mise/mise.lock`. The dotfiles are not applied to `$HOME`.
-- Ghostty is a GUI app with no Linux build here, so skip its step: `hk check --all --skip-step ghostty`. `task ci:run` fails on that step.
+- Ghostty is a GUI app with no Linux build here, so skip its step: `hk check --all --skip-step ghostty`. `mise run ci:run` fails on that step.
 EOF
   fi
 }

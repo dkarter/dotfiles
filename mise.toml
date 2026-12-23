@@ -23,19 +23,21 @@ shellcheck = "0.11"
 shfmt = "latest"
 stylua = "2"
 taplo = "latest"
-task = "latest"
 typos = "latest"
 uv = "latest"
 yamllint = "1.38"
 
 [hooks]
-postinstall = "hk install --mise"
+postinstall = 'if command -v hk >/dev/null && git rev-parse --git-dir >/dev/null 2>&1; then hk install --mise; fi'
 
 [env]
 HK_HIDE_WHEN_DONE = "1"
 
 [settings]
 experimental = true
+task.quiet = true
+# Bootstrap and CI install only the tools they need.
+task.run_auto_install = false
 # using a lockfile helps avoid the need for a GitHub token on first time install
 # activate with `mise lock`
 lockfile = true
@@ -92,14 +94,21 @@ press_and_hold = false
 "~/.config/herdr-app/helpers/herdr-visible-files" = "bin/herdr-visible-files"
 "~/.config/herdr-app/helpers/herdr-open-visible-file" = "bin/herdr-open-visible-file"
 
-[tasks."tart:fresh-install"]
-description = "Run a fresh-install test in an ephemeral Tart macOS VM"
-file = "scripts/tart-fresh-install-test.sh"
+[task_config]
+includes = ["taskfiles/*.toml", "mise-tasks"]
 
-[tasks."tart:guest:install-core"]
-description = "Run a dotfiles install flow inside a Tart macOS guest"
-file = "scripts/tart-guest-install-core.sh"
+[tasks.default]
+description = "List available tasks"
+run = "mise tasks"
 
-[tasks."linux:fresh-install"]
-description = "Run fresh-install tests in disposable Linux containers"
-file = "scripts/linux-fresh-install-test.sh"
+[tasks.install]
+description = "Install dotfiles"
+run = [{ task = "banner" }, { task = "dot:install" }]
+
+[tasks.sync]
+description = "Update tools and synchronize dotfiles"
+run = [{ task = "banner" }, { task = "dot:sync" }]
+
+[tasks.banner]
+hide = true
+run = 'if [ -t 1 ]; then clear && ./scripts/banner.sh && echo; fi'

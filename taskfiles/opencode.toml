@@ -1,0 +1,11 @@
+["opencode:plugins:install"]
+description = "Install dependencies for local OpenCode plugins"
+run = """
+aube install --fix-lockfile \
+  --filter ./config/opencode/plugins \
+  --filter ./config/opencode/tui-plugin
+"""
+
+["opencode:plugins:check"]
+description = "Check that local OpenCode plugin dependencies match the lockfile"
+run = "hk check --all --step opencode-dependencies"

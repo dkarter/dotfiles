@@ -1,0 +1,39 @@
+["debian:sync"]
+description = "Installs and updates Debian tools"
+run = [{ task = "debian:tools:install" }]
+
+["debian:tools:install"]
+description = "Installs all apt packages"
+run = [
+  { task = "debian:tools:op:pkg" },
+  { task = "debian:tools:apt:install" },
+  { task = "debian:tools:wxgtk:install" },
+  { task = "debian:tools:wslu:install" },
+]
+run_windows = []
+
+["debian:tools:install:devcontainer"]
+description = "Installs minimal apt packages for devcontainer images"
+run_windows = []
+run = '''
+if [ "$(uname -s)" = Linux ] && [ -f /etc/debian_version ] && command -v apt >/dev/null 2>&1; then
+  sudo apt update
+  sudo apt -y install ca-certificates curl git less openssh-client sudo unzip zsh
+fi
+'''
+
+["debian:tools:wslu:install"]
+description = "Installs WSL utilities on Windows Subsystem for Linux"
+hide = true
+run_windows = []
+run = '''
+[ "$(uname -s)" = Linux ] && [ -f /etc/debian_version ] || exit 0
+case "$(uname -r)" in
+  *microsoft*) ;;
+  *) exit 0 ;;
+esac
+if command -v apt >/dev/null 2>&1; then
+  sudo apt update
+  sudo apt -y install wslu
+fi
+'''

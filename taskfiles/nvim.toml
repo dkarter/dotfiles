@@ -1,0 +1,11 @@
+["nvim:install"]
+description = "Install Neovim plugins and Mason packages"
+run = "bash ./scripts/nvim-install.sh"
+
+["nvim:commit"]
+description = "Commit the Neovim plugin lockfile if it changed"
+run = [{ task = "dot:commit", args = ["nvim"] }]
+
+["nvim:sync"]
+description = "Update Neovim plugins, CLI tools, and Tree-sitter parsers and commit lockfile changes"
+run = ["./scripts/nvim-update.sh", { task = "nvim:commit" }]

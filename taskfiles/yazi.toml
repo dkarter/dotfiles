@@ -1,0 +1,23 @@
+["yazi:commit"]
+description = "Commit the Yazi plugin manifest if it changed"
+alias = "y:commit"
+run = [{ task = "dot:commit", args = ["yazi"] }]
+
+["yazi:install"]
+description = "Install all Yazi plugins"
+alias = "y:install"
+run = "ya pkg install --discard"
+
+["yazi:update"]
+description = "Update all Yazi plugins"
+alias = "y:update"
+run = "ya pkg upgrade --discard"
+
+["yazi:sync"]
+description = "Install and update all Yazi plugins and commit manifest changes"
+alias = "y:sync"
+run = [
+  { task = "yazi:install" },
+  { task = "yazi:update" },
+  { task = "yazi:commit" },
+]

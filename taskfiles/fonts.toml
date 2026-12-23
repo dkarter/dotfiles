@@ -1,0 +1,9 @@
+["fonts:update"]
+description = "Refreshes the committed custom Nerd Font (at most once every 30 days)"
+usage = 'flag "--force" help="Ignore the 30-day refresh limit"'
+shell = "sh -ec"
+run = 'uv run scripts/update-agent-font.py ${usage_force:+--force}'
+
+["fonts:update:force"]
+description = "Refreshes the committed custom Nerd Font regardless of its age"
+run = [{ task = "fonts:update", args = ["--force"] }]

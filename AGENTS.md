@@ -6,8 +6,7 @@ This document provides context and guidance for Claude Code when working with th
 
 This is Dorian's personal dotfiles repository, a comprehensive development
 environment configuration for macOS, Linux and Windows WSL. The repository
-follows a modern, structured approach using Task automation and Mise for
-dependency management.
+uses mise for task automation and dependency management.
 
 ### Architecture & Organization
 
@@ -28,7 +27,8 @@ dependency management.
 │   ├── zsh/               # Z shell configurations
 │   ├── wezterm/           # Terminal emulator config
 │   └── [various tools]/   # Tool-specific configurations
-├── taskfiles/             # Task automation definitions
+├── taskfiles/             # Grouped mise tasks and workflows
+├── mise-tasks/            # Executable mise tasks, grouped by directory
 ├── installer/             # Platform-specific setup scripts
 ├── scripts/               # Utility scripts
 └── [dotfiles]             # Home directory dotfiles (no dot prefix)
@@ -55,7 +55,7 @@ dependency management.
 
 ### Automation & Build
 
-- **Task:** Modern Makefile alternative for automation
+- **mise tasks:** Project automation
 - **hk:** Git hooks and file-aware check orchestration
 - **Conventional Commits:** Standardized commit messages checked with `committed` CLI
 - **Release Please:** Automated semantic versioning through GitHub Actions
@@ -74,8 +74,8 @@ cd dotfiles
 
 ```bash
 git pull
-task sync  # Updates tools and configurations
-task nvim:commit # synchronizes neovim plugin manager lockfile (lazy-lock.json)
+mise run sync  # Updates tools and configurations
+mise run nvim:commit # synchronizes neovim plugin manager lockfile (lazy-lock.json)
 ```
 
 ### Platform Detection
@@ -90,11 +90,19 @@ The setup script automatically detects:
 ### Task Commands
 
 ```bash
-task -l         # List all available tasks
-task install    # Full installation
-task sync       # Synchronize/update everything
-task ci:run     # Run all linting/checks
+mise tasks           # List available tasks
+mise run install     # Full installation after bootstrap
+mise run sync        # Synchronize/update everything
+mise run ci:run      # Run lint and test checks
 ```
+
+Use `taskfiles/*.toml` for short commands and ordered `run` arrays. These
+files omit the `tasks.` prefix. For scripts, prefer executable TypeScript
+under `mise-tasks/` with `#!/usr/bin/env bun`, `//MISE` metadata and `//USAGE`
+flags and completions. Paths supply namespaces. Pass flags directly.
+
+Validate installations with `mise run vmpal:fresh-install --target all`.
+See [VMPal notes](docs/vmpal.md) before testing. Use disposable clones only.
 
 ### Development Workflow
 
@@ -126,7 +134,7 @@ git push
 - **Inline agent commands:** `config/inline-command/` shares prompt preprocessing
   across OpenCode, Claude Code, Codex, and Pi. Explicit inline shell commands run
   before model processing without tool approval; see its README for syntax,
-  limits, adapters, and installation. Test with `task ci:inline-command:test`.
+  limits, adapters, and installation. Test with `mise run ci:inline-command:test`.
 
 - **Herdr native project icons:** When asked to customize a Glass sidebar badge,
   edit `config/herdr/native/mods/dotfiles-glass/project-icons.json`. Put PNG or
@@ -154,7 +162,7 @@ git push
 
 - **Raycast:** Spotlight alternative
 - **HyperKey:** Modifier key setup
-- **System Preferences:** Automated via Task scripts
+- **System Preferences:** Automated via mise tasks
 
 ## Development Guidelines
 
@@ -168,7 +176,7 @@ git push
 
 ### Testing & CI
 
-The CI pipeline (`task ci:run`) includes:
+The CI pipeline (`mise run ci:run`) includes:
 
 - Lua linting and formatting checks
 - Shell script linting
@@ -211,22 +219,21 @@ The CI pipeline (`task ci:run`) includes:
 ### Common Issues
 
 1. **Neovim LSP Issues:** Run `:Mason` to check tool installation
-2. **Missing Dependencies:** Run `task sync` to update all tools
+2. **Missing Dependencies:** Run `mise run sync` to update all tools
 3. **Git Hook Failures:** Ensure conventional commit format
 4. **Permission Issues:** Some setup steps require sudo access
 
 ### Debugging
 
-- Use `task -v` for verbose output
-- Check individual taskfiles for specific component issues
+- Inspect individual tasks with `mise tasks info <name>`
 - Neovim: `:checkhealth` for diagnostic information
-- Shell: Use `task shell:lint` for script validation
+- Shell: Use `mise run ci:shell:lint` for script validation
 
 ## Maintenance
 
 ### Regular Updates
 
-- Daily: `git pull && task sync`
+- Daily: `git pull && mise run sync`
 - Monthly: Review and update tool versions in `mise.toml`
 - As needed: Update Brewfile for new applications
 
@@ -242,7 +249,7 @@ The CI pipeline (`task ci:run`) includes:
 ### Best Practices
 
 1. **Respect existing patterns:** Follow the modular configuration approach
-2. **Test changes:** Use `task ci:run` before committing
+2. **Test changes:** Use `mise run ci:run` before committing
 3. **Document changes:** Update this file when adding new major components
 4. **Platform awareness:** Consider macOS/Linux compatibility
 5. **Performance focus:** This setup prioritizes speed and efficiency

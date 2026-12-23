@@ -1,0 +1,13 @@
+["dc:refresh"]
+description = "Pull the latest dev container image and recreate the container"
+alias = "devcontainer:refresh"
+run = [
+  "docker pull ghcr.io/dkarter/dotfiles-devcontainer:latest",
+  "devcontainer up --workspace-folder . --remove-existing-container",
+]
+
+["dc:run"]
+description = "Open a Zsh shell in the dev container"
+alias = "devcontainer:run"
+interactive = true
+run = "devcontainer exec --workspace-folder . zsh"

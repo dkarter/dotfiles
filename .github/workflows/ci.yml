@@ -36,6 +36,9 @@ jobs:
       - name: Install Runtimes w/ MISE (and cache)
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
+      - name: Validate mise tasks
+        run: mise tasks validate
+
   yaml-lint:
     name: 'Lint: Yaml'
 
@@ -54,7 +57,7 @@ jobs:
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
       - name: Run yamllint
-        run: task ci:yaml:lint
+        run: mise run ci:yaml:lint
 
   audit-deps:
     name: 'Audit: Deps'
@@ -94,7 +97,7 @@ jobs:
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
       - name: Format check
-        run: task ci:format:check
+        run: mise run ci:format:check
 
   lua-diagnostics:
     name: 'Diagnostics: Lua'
@@ -116,7 +119,7 @@ jobs:
           reshim: true
 
       - name: Run Diagnostics Check
-        run: task ci:lua:lint
+        run: mise run ci:lua:lint
 
   shell-lint:
     name: 'Lint: Shell'
@@ -136,7 +139,7 @@ jobs:
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
       - name: Run Diagnostics Check
-        run: task ci:shell:lint
+        run: mise run ci:shell:lint
 
   spelling:
     name: 'Lint: Spelling'
@@ -156,4 +159,4 @@ jobs:
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
       - name: Run Diagnostics Check
-        run: task ci:spelling:lint
+        run: mise run ci:spelling:lint

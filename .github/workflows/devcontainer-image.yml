@@ -76,11 +76,11 @@ jobs:
           setup_layer_hash="$(git ls-files -s -- \
             .devcontainer/Dockerfile.prebuilt \
             .dockerignore \
-            Taskfile.dist.yml \
             aliases ctags gemrc gitconfig gitignore gitmessage ignore pgpass prettierrc pryrc psqlrc stylelintrc zinitrc zshenv zshrc \
             config \
             installer \
             mise.lock mise.toml \
+            mise-tasks \
             scripts \
             setup.sh \
             taskfiles \

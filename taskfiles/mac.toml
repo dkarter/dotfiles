@@ -1,0 +1,23 @@
+["mac:set:defaults"]
+description = "Set macOS defaults and disable annoyances"
+run = '''
+[ "$(uname -s)" = Darwin ] || exit 0
+mise bootstrap macos defaults apply --yes
+# Host-scoped defaults need the native command.
+defaults -currentHost write com.apple.controlcenter.plist BatteryShowPercentage -bool true
+'''
+run_windows = []
+
+["mac:op:setup"]
+description = "Link the macOS 1Password SSH agent socket at the Linux-compatible path"
+run = 'if [ "$(uname -s)" = Darwin ]; then mise run op:install:ssh:agent; fi'
+run_windows = []
+
+["mac:install:rosetta"]
+description = "Install Rosetta to allow running x86 executables"
+run = 'if [ "$(uname -s)" = Darwin ]; then softwareupdate --install-rosetta --agree-to-license; fi'
+run_windows = []
+
+["mac:sync"]
+description = "Update macOS defaults"
+run = [{ task = "mac:set:defaults" }]

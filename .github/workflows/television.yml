@@ -10,7 +10,9 @@ on:
       - '.taplo.toml'
       - 'config/nvim/schemas/television-channel.schema.json'
       - 'config/television/cable/**'
-      - 'taskfiles/ci.yml'
+      - 'mise.toml'
+      - 'mise.lock'
+      - 'taskfiles/ci.toml'
 
   pull_request:
     paths:
@@ -18,7 +20,9 @@ on:
       - '.taplo.toml'
       - 'config/nvim/schemas/television-channel.schema.json'
       - 'config/television/cable/**'
-      - 'taskfiles/ci.yml'
+      - 'mise.toml'
+      - 'mise.lock'
+      - 'taskfiles/ci.toml'
 
 permissions:
   contents: read
@@ -43,4 +47,4 @@ jobs:
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
       - name: Validate channel schemas
-        run: task ci:television:lint
+        run: mise run ci:television:lint

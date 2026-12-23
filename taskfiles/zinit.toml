@@ -1,0 +1,47 @@
+["zinit:compile"]
+description = "Compiles zinit"
+hide = true
+run_windows = []
+run = '''
+zsh -fc 'zcompile -R -- "${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git/zinit.zsh"'
+'''
+
+["zinit:plugins:update"]
+description = "Updates all zinit plugins"
+run_windows = []
+run = [
+  '''
+  zsh -c 'source "${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git/zinit.zsh" && zinit update --all --parallel'
+  ''',
+  { task = "zinit:compile" },
+  { task = "zinit:plugins:cleanup-stale-completions" },
+]
+
+["zinit:plugins:warm"]
+description = "Installs zinit plugins by loading the interactive shell once"
+run_windows = []
+run = [
+  '''
+  TERM="${TERM:-xterm-256color}" zsh -lic 'zinit update --all --parallel && starship --version >/dev/null'
+  ''',
+  { task = "zinit:plugins:cleanup-stale-completions" },
+]
+
+["zinit:sync"]
+description = "Installs and updates plugins"
+usage = 'flag "-f --force" help="Ignore the one-hour update interval"'
+run_windows = []
+# Skip only if the last successful update was within the hour and zinitrc is unchanged.
+skip_if = '''
+stamp=.task/zinit-sync.timestamp
+test "$usage_force" != true &&
+test -f "$stamp" &&
+  test -n "$(find "$stamp" -mmin -60)" &&
+  test -f zinitrc &&
+  test "$(cksum < zinitrc)" = "$(cat "$stamp")"
+'''
+run = [
+  "mkdir -p .task",
+  { task = "zinit:plugins:update" },
+  "cksum < zinitrc > .task/zinit-sync.timestamp",
+]

@@ -1,0 +1,32 @@
+["pitchfork:boot:enable"]
+description = "Enable Pitchfork at boot"
+hide = true
+run = '''
+case "$(uname -s)" in Darwin|Linux) ;; *) exit 0 ;; esac
+# Status exits zero for both states. Preserve existing user and system registrations.
+status=$(pitchfork boot status 2>&1) || { echo "$status" >&2; exit 1; }
+case "$status" in
+  *"Boot start is disabled"*) pitchfork boot enable ;;
+  *"Boot start is enabled"*|*"Boot start is registered at the other privilege level"*) ;;
+  *) echo "Unexpected Pitchfork boot status: $status" >&2; exit 1 ;;
+esac
+'''
+run_windows = []
+
+["pitchfork:restart"]
+description = "Restart the supervisor and start global daemons"
+run = '''
+case "$(uname -s)" in Darwin|Linux) ;; *) exit 0 ;; esac
+pitchfork sup stop
+pitchfork sup start
+pitchfork start --all-global
+'''
+run_windows = []
+
+["pitchfork:sync"]
+description = "Enable Pitchfork at boot and start global daemons"
+run = [
+  { task = "pitchfork:boot:enable" },
+  'case "$(uname -s)" in Darwin|Linux) pitchfork start --all-global --quiet ;; esac',
+]
+run_windows = []
