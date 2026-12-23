@@ -111,7 +111,7 @@ run = "sh ./config/inline-command/install.sh"
 ["dot:leaks"]
 description = "Scan Git history for secrets"
 alias = "dots:leaks"
-run = "betterleaks git -v --redact --validation=false --report-format json --report-path betterleaks-report.json"
+run = "betterleaks git . --config betterleaks.toml --redact -o betterleaks-report.json"
 
 ["dot:fmt"]
 description = "Format project files"

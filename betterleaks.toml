@@ -1,6 +1,28 @@
 # Generated aube lockfiles contain dependency metadata, not credentials.
 prefilter = '''
-filter.matchesAny(attributes["path"], [`(^|/)aube-lock\.yaml$`])
+matchesAny(attributes["path"], [`(^|/)aube-lock\.yaml$`])
+'''
+
+# Placeholder values in Git history, ignored by exact value (SHA-256 of the match).
+filter = '''
+crypto.sha256(finding["secret"]) in [
+  // "password" in vendored Hammerspoon API doc examples
+  "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+  // "postgres" in the Zed localhost database_url
+  "a942b37ccfaf5a813b1432caa209a43b9d144e47ad0de1549c289c253e556cd5",
+  // iTerm NeverWarnAboutShortLivedSessions_<profile UUID> preference keys
+  "651de010fc8f7d0743212e80c3fceb98d9e75e378c30987e53b24bfb15b1d8e1",
+  "d075f490cdc32df0bb9ea3bf7d2842cb07eb0d547b16feedc68125829806c363",
+  // rails.vim $PGPASSWORD assigned from a Vim buffer variable
+  "cf5c6a809099ccec4a19fcbc1607f1a9cce262348cdc3d3761c85abf25ad620e",
+  // "1password:update" task name
+  "752e3b99323aade0939f6ea006e968eae140d5df80d3215d68be6a8be9067005",
+  // synthetic password in agent-guard hook-protocol tests
+  "47f2c0c02f15a0f513eb20d0d53a1d8d81430f506551f8642552aff1c6521dfb",
+  // Revoked DigitalOcean tokens in the deleted zshrc-dorian (commit 233658f0)
+  "faece717d132c4a477ab9f2de24135502dfb8ff3464bfc9e6729d6c47cd09c3a",
+  "69fd31c0304bd8f8561607008791e33c87d889ab1bc3a281e488c83e49342f68",
+]
 '''
 
 [extend]

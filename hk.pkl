@@ -185,9 +185,9 @@ hooks {
     steps {
       ["dprint"] = checks["dprint"]
       ["betterleaks"] {
-        // silence INF chatter on stderr; findings log at warn so leaks still surface
+        // v2 scans staged changes from a piped patch; silence INF chatter on stderr
         check = new CommandSpec {
-          command = "betterleaks git --config betterleaks.toml --pre-commit --redact --staged --verbose --no-banner --log-level warn --validation=false"
+          command = "set -o pipefail; git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --config betterleaks.toml --redact --no-banner --log-level warn"
           effect = "read"
         }
       }

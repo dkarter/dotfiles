@@ -12,7 +12,6 @@ const completions: Record<string, string[]> = {
   'ast-grep': ['completions', 'zsh'],
   aube: ['completion', 'zsh'],
   bat: ['--completion=zsh'],
-  betterleaks: ['completion', 'zsh'],
   bun: [
     '--print',
     'await (await fetch("https://raw.githubusercontent.com/oven-sh/bun/refs/heads/main/completions/bun.zsh")).text()',

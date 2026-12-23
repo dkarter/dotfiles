@@ -3,7 +3,7 @@
 Shared redaction for agent tool output. The guard first masks credential fields,
 authorization headers, cookies, private keys, and common token formats without
 entropy or confidence thresholds. It then scans remaining text with Betterleaks
-1.9 (installed globally and for this repository through mise).
+v2 (installed globally and for this repository through mise).
 
 Betterleaks' `--redact` redacts its report, **not its input**. The guard uses the
 redacted report's line ranges to mask entire affected lines, including multipart

@@ -38,18 +38,16 @@ export const redactWithBetterleaks = (value: string): string => {
         'stdin',
         '--config',
         config,
-        '--report-format',
-        'json',
-        '--report-path',
+        '--output',
         '-',
         '--redact',
         '--no-banner',
         '--log-level',
         'error',
-        '--validation=false',
-        '--ignore-gitleaks-allow',
-        '--gitleaks-ignore-path',
-        directory,
+        // Never send credentials to providers, even if v2 defaults change.
+        '--validate=false',
+        '--analyze=false',
+        '--no-allow-signatures',
         '--exit-code',
         '0',
       ],
@@ -65,11 +63,16 @@ export const redactWithBetterleaks = (value: string): string => {
       },
     );
     if (result.error || result.status !== 0) return SCAN_FAILED;
-    const findings: unknown = JSON.parse(result.stdout);
+    const report = JSON.parse(result.stdout);
+    const findings: unknown = report?.findings;
     if (
+      report?.scan?.state !== 'complete' ||
       !Array.isArray(findings) ||
       !findings.some(
-        (finding) => finding?.RuleID === 'agent-guard-sentinel' && finding.StartLine === 1 && finding.EndLine === 1,
+        (finding) =>
+          finding?.rule_id === 'agent-guard-sentinel' &&
+          finding.location?.start_line === 1 &&
+          finding.location?.end_line === 1,
       )
     )
       return SCAN_FAILED;
@@ -87,23 +90,22 @@ export const redactFindingLines = (value: string, findings: unknown): string => 
   const lines = value.split('\n');
   const affected = new Set<number>();
   const addFinding = (finding: any): boolean => {
-    if (
-      !finding ||
-      !Number.isInteger(finding.StartLine) ||
-      !Number.isInteger(finding.EndLine) ||
-      finding.StartLine < 1 ||
-      finding.EndLine < finding.StartLine ||
-      finding.EndLine > lines.length
-    )
+    const start = finding?.location?.start_line;
+    const end = finding?.location?.end_line;
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end < start || end > lines.length)
       return false;
-    for (let line = finding.StartLine; line <= finding.EndLine; line++) affected.add(line - 1);
-    if (finding.ComponentSets !== undefined) {
-      if (!Array.isArray(finding.ComponentSets)) return false;
-      for (const set of finding.ComponentSets) {
-        if (!Array.isArray(set?.components) || !set.components.every(addFinding)) return false;
-      }
-    }
-    return true;
+    for (let line = start; line <= end; line++) affected.add(line - 1);
+    // Truncated combinations may hide component lines we cannot mask.
+    if (finding.component_sets_truncated) return false;
+    if (finding.component_sets == null) return true;
+    if (!Array.isArray(finding.component_sets)) return false;
+    // The v2 schema serializes empty component lists and entries as null.
+    return finding.component_sets.every(
+      (set: any) =>
+        set?.components === null ||
+        (Array.isArray(set?.components) &&
+          set.components.every((component: unknown) => component === null || addFinding(component))),
+    );
   };
   if (!findings.every(addFinding)) return SCAN_FAILED;
   return lines.map((line, index) => (affected.has(index) ? '[REDACTED]' : line)).join('\n');

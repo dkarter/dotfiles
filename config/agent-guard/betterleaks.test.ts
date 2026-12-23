@@ -61,16 +61,24 @@ describe('Betterleaks redaction', () => {
     expect(
       redactFindingLines('before\nfirst\nsecond\ncomponent\nafter', [
         {
-          StartLine: 2,
-          EndLine: 3,
-          ComponentSets: [{ components: [{ StartLine: 4, EndLine: 4 }] }],
+          location: { start_line: 2, end_line: 3 },
+          component_sets: [{ components: [{ location: { start_line: 4, end_line: 4 } }] }],
         },
       ]),
     ).toBe('before\n[REDACTED]\n[REDACTED]\n[REDACTED]\nafter');
   });
 
   test('fails closed on malformed or out-of-range findings', () => {
-    for (const findings of [null, {}, [null], [{}], [{ StartLine: 0, EndLine: 1 }], [{ StartLine: 1, EndLine: 2 }]]) {
+    const at = (start_line: number, end_line: number) => ({ location: { start_line, end_line } });
+    for (const findings of [
+      null,
+      {},
+      [null],
+      [{}],
+      [at(0, 1)],
+      [at(1, 2)],
+      [{ ...at(1, 1), component_sets_truncated: true }],
+    ]) {
       expect(redactFindingLines('unsafe output', findings)).toBe('[REDACTED: secret scan unavailable]');
     }
   });
