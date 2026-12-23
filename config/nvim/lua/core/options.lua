@@ -1,5 +1,5 @@
 -- configure general vim settings here
-local opt = vim.opt
+local opt = vim.o
 
 opt.hidden = true --  enable hidden unsaved buffers
 opt.termguicolors = true --  enable true colors
@@ -32,7 +32,7 @@ opt.shiftround = true -- Round indent to multiple of 'shiftwidth'
 opt.smartindent = false
 
 -- automatically insert a comment leader if the previous line was a comment
-opt.formatoptions:append 'r'
+vim.opt.formatoptions:append 'r'
 
 -- text appearance
 -- set row width size in characters (will be overwritten by vim-sleuth)
@@ -57,7 +57,7 @@ opt.splitbelow = true
 opt.splitright = true
 
 -- synchronize horizontal scrolling in scrollbound windows (useful for diffing)
-opt.scrollopt:append 'hor'
+vim.opt.scrollopt:append 'hor'
 
 -- should make scrolling faster
 opt.ttyfast = true
@@ -77,12 +77,12 @@ opt.redrawtime = 5000 -- prevent vim from disabling highlighting if the code is 
 -- https://vimways.org/2018/the-power-of-diff/
 ----------------------------------------------
 -- Always use vertical diffs
-opt.diffopt:append 'vertical'
-opt.diffopt:append 'filler'
+vim.opt.diffopt:append 'vertical'
+vim.opt.diffopt:append 'filler'
 -- ignore whitespace
-opt.diffopt:append 'iwhite'
-opt.diffopt:append 'algorithm:patience'
-opt.diffopt:append 'indent-heuristic'
+vim.opt.diffopt:append 'iwhite'
+vim.opt.diffopt:append 'algorithm:patience'
+vim.opt.diffopt:append 'indent-heuristic'
 ----------------------------------------------
 
 -- Set spellfile to location that is guaranteed to exist, can be symlinked to
@@ -102,13 +102,13 @@ if vim.fn.has 'persistent_undo' then
 end
 
 -- Autocomplete with dictionary words when spell check is on
-opt.complete:append 'kspell'
+vim.opt.complete:append 'kspell'
 
 -- for nvim-cmp
-opt.completeopt = { 'menu', 'menuone', 'noselect' }
+vim.opt.completeopt = { 'menu', 'menuone', 'noselect' }
 
 opt.foldcolumn = '1'
-opt.fillchars = {
+vim.opt.fillchars = {
   eob = '~',
   fold = ' ',
   foldopen = '',
@@ -121,10 +121,10 @@ opt.fillchars = {
 -- hide vertical split
 vim.cmd 'highlight vertsplit guifg=fg guibg=bg'
 
-opt.viewoptions:remove 'options'
+vim.opt.viewoptions:remove 'options'
 
 -- treat dash separated words as a word text object
-opt.iskeyword:append '-'
+vim.opt.iskeyword:append '-'
 
 -- set pum background visibility to 20 percent
 opt.pumblend = 20
@@ -157,7 +157,9 @@ vim.diagnostic.config {
     },
   },
   jump = {
-    float = true,
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor', focus = false }
+    end,
   },
   underline = true,
   update_in_insert = false,

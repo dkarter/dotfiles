@@ -64,7 +64,7 @@ local packages = {
 local uv = vim.uv or vim.loop
 local uname = uv.os_uname()
 
-if uname.sysname == 'Linux' and (uname.machine == 'aarch64' or uname.machine == 'arm64') then
+if uname and uname.sysname == 'Linux' and (uname.machine == 'aarch64' or uname.machine == 'arm64') then
   local unsupported = {
     clangd = true,
     typos = true,
