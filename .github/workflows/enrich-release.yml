@@ -214,8 +214,8 @@ jobs:
               -f ref="refs/heads/$branch" -f sha="$commit_sha" >/dev/null
           fi
 
-          if ! gh pr list --head "$branch" --state open --json number \
-            --jq '.[0].number' | grep -q .; then
+          if [[ -z "$(gh pr list --head "$branch" --state open --json number \
+            --jq '.[0].number')" ]]; then
             gh pr create \
               --base "$DEFAULT_BRANCH" \
               --head "$branch" \
