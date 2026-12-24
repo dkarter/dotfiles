@@ -57,7 +57,7 @@ check_tuicr() {
 
 check_tuicr_stdout_support() {
   # Check if tuicr supports --stdout flag
-  tuicr --help 2>&1 | grep -q -- '--stdout'
+  grep -q -- '--stdout' <<<"$(tuicr --help 2>&1)"
 }
 
 check_git_repo() {

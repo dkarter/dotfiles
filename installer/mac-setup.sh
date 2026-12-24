@@ -61,12 +61,12 @@ fi
 # Install TerminalVim
 if [[ ! -d "/Applications/TerminalVim.app" ]]; then
   echo 'Installing TerminalVim app'
-  cp -r ./iterm/TerminalVim.app /Applications/TerminalVim.app
+  cp -R ./iterm/TerminalVim.app /Applications/TerminalVim.app
 fi
 
 if [[ ! -d "/Applications/BTop.app" ]]; then
   echo 'Installing BTop app'
-  cp -r ./iterm/BTop.app /Applications/BTop.app
+  cp -R ./iterm/BTop.app /Applications/BTop.app
 fi
 
 # A new copy is not yet discoverable by name in Launch Services.
