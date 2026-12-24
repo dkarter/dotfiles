@@ -18,6 +18,10 @@ description: Review pull requests and leave line comments using the GitHub CLI (
 1. Analyze changes
 
 - Review all changed files, not just the latest commit.
+- Try to disprove the main claim with a counterexample or a safe, targeted check.
+  Report what you observed and label unverified assumptions.
+- For speedups, check that before and after measurements use comparable workloads
+  and environments. Flag missing evidence separately from demonstrated regressions.
 - Verify correctness, best practices for the project's frameworks/tooling, tests, and plan/spec requirements.
 - Verify clean architecture, good abstractions and adherence to project conventions
 - Note gaps: missing features, mismatches with plan/ticket/requirments, unused deps, unhandled edge cases, missing tests, or naming/structure issues.

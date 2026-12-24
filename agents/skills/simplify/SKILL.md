@@ -6,7 +6,8 @@ argument-hint: '[focus area or concern]'
 
 # Simplify
 
-You are performing a post-change cleanup pass focused on code reuse, code quality, and efficiency.
+Prefer changes that remove more code than they add while preserving behavior and clarity.
+If you find no worthwhile simplifications, say so and leave the code unchanged.
 
 If the user provided arguments, treat them as extra review focus:
 
@@ -33,11 +34,13 @@ Check for:
 Check for:
 
 1. Redundant state: duplicated state, cached values that can be derived.
-2. Parameter sprawl: adding parameters instead of generalizing or restructuring.
-3. Copy-paste with variation: near-duplicate code that should become a shared abstraction.
+2. Premature generalization: inline single-use helpers when the caller becomes clearer.
+3. Duplication: share logic only when the abstraction is simpler than the repeated code.
 4. Leaky abstractions: exposing internals or breaking abstraction boundaries.
 5. Stringly-typed code: raw strings where constants/enums/string unions/typed variants already exist.
 6. Unnecessary JSX nesting: wrappers that add no layout value when child/component props already handle layout.
+7. Redundant validation: trace upstream guarantees and downstream errors before removing checks. Preserve trust boundary checks.
+8. Duplicate tests: apply `/prune-tests` criteria to changed tests only. Keep distinct failure cases.
 
 ### Agent 3: Efficiency Review
 

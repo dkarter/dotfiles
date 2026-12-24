@@ -6,7 +6,8 @@ argument-hint: 'What will the next session be used for?'
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to ./.plans/ in the current workspace which is an untracked directory.
 
-Include a "suggested skills" section in the document, which suggests skills that the agent should invoke.
+Lead with the next task, what counts as done, and how to verify it. Give a trusted
+agent the real constraints and leave implementation choices open. Include a "suggested skills" section.
 
 Do not duplicate content already captured in other artifacts (PRDs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
 
