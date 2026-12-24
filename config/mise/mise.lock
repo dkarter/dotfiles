@@ -1379,6 +1379,77 @@ checksum_source = "mise-versions"
 url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_amd64.zip"
 url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720970"
 
+[[tools."github:anomalyco/blood"]]
+version = "0.0.21"
+backend = "github:anomalyco/blood"
+specifiers = ["0.0.21"]
+
+[tools."github:anomalyco/blood"."platforms.linux-arm64"]
+checksum = "sha256:6b64e1616218c160e4d42788cf559bff881f454b457e60e7df96f60ffa298870"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/blood-0.0.21-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724264"
+provenance = "github-attestations"
+
+[tools."github:anomalyco/blood"."platforms.linux-arm64-musl"]
+checksum = "sha256:6b64e1616218c160e4d42788cf559bff881f454b457e60e7df96f60ffa298870"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/blood-0.0.21-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724264"
+provenance = "github-attestations"
+
+[tools."github:anomalyco/blood"."platforms.linux-x64"]
+checksum = "sha256:d04da5052614a835d88a8b8f8e6a49d1a0351bdb8d20b0428f71d397247ab53c"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/blood-0.0.21-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724268"
+provenance = "github-attestations"
+
+[tools."github:anomalyco/blood"."platforms.linux-x64-baseline"]
+checksum = "sha256:d04da5052614a835d88a8b8f8e6a49d1a0351bdb8d20b0428f71d397247ab53c"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/blood-0.0.21-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724268"
+provenance = "github-attestations"
+
+[tools."github:anomalyco/blood"."platforms.linux-x64-musl"]
+checksum = "sha256:d04da5052614a835d88a8b8f8e6a49d1a0351bdb8d20b0428f71d397247ab53c"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/blood-0.0.21-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724268"
+provenance = "github-attestations"
+
+[tools."github:anomalyco/blood"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:d04da5052614a835d88a8b8f8e6a49d1a0351bdb8d20b0428f71d397247ab53c"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/blood-0.0.21-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724268"
+provenance = "github-attestations"
+
+[tools."github:anomalyco/blood"."platforms.macos-arm64"]
+checksum = "sha256:6e9ab48ee402bbec2d22ac5fcf414ab01d2fe5faec5a52c6204df1d299245f5a"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/blood-0.0.21-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724267"
+provenance = "github-attestations"
+
+[tools."github:anomalyco/blood"."platforms.macos-x64"]
+checksum = "sha256:5f9ace251d3e32431a12f1feed1962970a4181c5c5344717313da9fdc17a8b1d"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/api-sigs.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724418"
+provenance = "github-attestations"
+
+[tools."github:anomalyco/blood"."platforms.macos-x64-baseline"]
+checksum = "sha256:5f9ace251d3e32431a12f1feed1962970a4181c5c5344717313da9fdc17a8b1d"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/api-sigs.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724418"
+provenance = "github-attestations"
+
+[tools."github:anomalyco/blood"."platforms.windows-x64"]
+checksum = "sha256:14a9f40f751ad9c623b910f37febeb1b6077b25432b237b0650890751e27f664"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/blood-0.0.21-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724261"
+provenance = "github-attestations"
+
+[tools."github:anomalyco/blood"."platforms.windows-x64-baseline"]
+checksum = "sha256:14a9f40f751ad9c623b910f37febeb1b6077b25432b237b0650890751e27f664"
+url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/blood-0.0.21-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724261"
+provenance = "github-attestations"
+
 [[tools."github:ast-grep/ast-grep"]]
 version = "0.51.4"
 backend = "github:ast-grep/ast-grep"
