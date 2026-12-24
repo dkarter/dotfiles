@@ -1,8 +1,10 @@
 -- automatic bulleted lists
+local filetypes = { 'markdown', 'text', 'gitcommit', 'scratch' }
+
 ---@type LazySpec
 return {
   'bullets-vim/bullets.nvim',
-  ft = { 'markdown', 'text', 'gitcommit', 'scratch' },
+  ft = filetypes,
   event = 'User BulletsUntypedBuffer',
   init = function()
     vim.api.nvim_create_autocmd('BufWinEnter', {
@@ -17,12 +19,7 @@ return {
     })
   end,
   opts = {
-    enabled_file_types = {
-      'markdown',
-      'text',
-      'gitcommit',
-      'scratch',
-    },
+    enabled_file_types = filetypes,
     outline_levels = {},
     nested_checkboxes = false,
     enable_in_empty_buffers = true,
