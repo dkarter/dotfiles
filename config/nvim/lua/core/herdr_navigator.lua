@@ -6,8 +6,8 @@ function M.in_native_herdr()
 end
 
 function M.in_rex()
-  return vim.env.REX_SESSION ~= nil
-    and vim.env.REX_BLOCK ~= nil
+  return vim.env.REX_BLOCK ~= nil
+    and vim.env.REX_BLOCK ~= ''
     and not require('core.utils').in_herdr()
     and not M.in_native_herdr()
     and vim.fn.executable 'rex' == 1
@@ -107,7 +107,7 @@ local function focus_outer_pane(direction)
       '1s',
       'do',
       '-s',
-      vim.env.REX_SESSION,
+      vim.env.REX_BLOCK,
       '-b',
       vim.env.REX_BLOCK,
       'seamless_navigate',
