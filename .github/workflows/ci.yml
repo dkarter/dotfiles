@@ -118,6 +118,14 @@ jobs:
         with:
           reshim: true
 
+      - name: Install locked Neovim runtime
+        env:
+          MISE_GLOBAL_CONFIG_FILE: ${{ github.workspace }}/config/mise/config.toml
+        run: |
+          mise --no-hooks install --locked aqua:neovim
+          nvim_path=$(mise which nvim)
+          dirname "$nvim_path" >> "$GITHUB_PATH"
+
       - name: Run Diagnostics Check
         run: mise run ci:lua:lint
 
