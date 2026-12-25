@@ -1,0 +1,71 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@ampcode/cli':
+        specifier: 0.0.1798156857-g9662e6
+        version: 0.0.1798156857-g9662e6
+
+packages:
+
+  '@ampcode/cli-darwin-arm64@0.0.1798156857-g9662e6':
+    resolution: {integrity: sha512-EoczbgH0EV+R4Ui2Suve38fZgHbB8YbGKCFEkKw7plVIHh1EezIM4T9JbkHIckuxK+CkxOiAaAiJp0/6IlVj8A==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@ampcode/cli-darwin-x64@0.0.1798156857-g9662e6':
+    resolution: {integrity: sha512-7MIBn99cHEfa/k1r8aKSDLBLaspy8TOfkM1A5SrYitmiBi3YvSy3BIuBYt5Kgiclt1A9KtFfXMxrQKVirkSGkw==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@ampcode/cli-linux-arm64@0.0.1798156857-g9662e6':
+    resolution: {integrity: sha512-8S3s/Sw3LU3NV7vdTIh0zfXEHuCGd6ux0vV5cOGAFq0LPnWi50QKKtglEQaxz5p14YNnie/0dURm4P6XUSNKYg==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@ampcode/cli-linux-x64@0.0.1798156857-g9662e6':
+    resolution: {integrity: sha512-TzHSzhhJi9X09d3NirTniW51dkEQtF/J01crokaw4r8k3Qx6OEcN89oyEQ7SQogIu4EgE5VJjse8QCJdGGBmEA==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@ampcode/cli-win32-x64@0.0.1798156857-g9662e6':
+    resolution: {integrity: sha512-n1Qxm6XmMVLHy8te3T+wgeyK/Z+wB36wZQxTm81ih4twsUSc1DM+5KbXgiNhlEU94duUK+Xj6AyaVSlM3Y+z0A==}
+    cpu: [x64]
+    os: [win32]
+
+  '@ampcode/cli@0.0.1798156857-g9662e6':
+    resolution: {integrity: sha512-1/1bpC49hKXau0ruKw5E5ZrErgVt/H7yoocFJ5lNp2ZDxkGutWfMh8v5xBrdskITHA4LvjHTYKP79f2aH4Xg2Q==}
+    hasBin: true
+
+snapshots:
+
+  '@ampcode/cli-darwin-arm64@0.0.1798156857-g9662e6':
+    optional: true
+
+  '@ampcode/cli-darwin-x64@0.0.1798156857-g9662e6':
+    optional: true
+
+  '@ampcode/cli-linux-arm64@0.0.1798156857-g9662e6':
+    optional: true
+
+  '@ampcode/cli-linux-x64@0.0.1798156857-g9662e6':
+    optional: true
+
+  '@ampcode/cli-win32-x64@0.0.1798156857-g9662e6':
+    optional: true
+
+  '@ampcode/cli@0.0.1798156857-g9662e6':
+    optionalDependencies:
+      '@ampcode/cli-darwin-arm64': 0.0.1798156857-g9662e6
+      '@ampcode/cli-darwin-x64': 0.0.1798156857-g9662e6
+      '@ampcode/cli-linux-arm64': 0.0.1798156857-g9662e6
+      '@ampcode/cli-linux-x64': 0.0.1798156857-g9662e6
+      '@ampcode/cli-win32-x64': 0.0.1798156857-g9662e6
