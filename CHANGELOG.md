@@ -2,6 +2,55 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [35.0.0](https://github.com/dkarter/dotfiles/compare/v34.0.0...v35.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* **agent-guard:** betterleaks 2.0.3 replaces 1.9.0; v1 flags and the betterleaks completion command are gone.
+* **tasks:** The Go Task taskfiles are removed. Replace `task <name>` with `mise run <name>` and pass flags directly without a `--` separator. Use `mise run vmpal:fresh-install --target all --mode setup` in place of the Tart and Docker fresh-install scripts.
+
+### Features
+
+* **agent-guard:** migrate to betterleaks v2 ([c584c8c](https://github.com/dkarter/dotfiles/commit/c584c8c2e55656df93cea2964a52b02029ba4405))
+* **herdr:** add a workspace shortcut and round worktree branches ([0c8c4cc](https://github.com/dkarter/dotfiles/commit/0c8c4ccbf98f6a0a6343afb7be9704627faa2460))
+* **herdr:** add fuzzy dev directory picker ([bfe6def](https://github.com/dkarter/dotfiles/commit/bfe6defaec5bec84e1a89c0bf180fb8bd2e378b7))
+* **herdr:** add native workspace rename and toggle actions ([3177862](https://github.com/dkarter/dotfiles/commit/3177862b48180d731f41f6aa80d1f445d239eeda))
+* **herdr:** add project badges to the sidebar and switcher ([254843f](https://github.com/dkarter/dotfiles/commit/254843f6b20732f60352c4ad7e464b90ac80588a))
+* **herdr:** add StompRelay project icon ([978ce71](https://github.com/dkarter/dotfiles/commit/978ce71f280a1ce6661f4136b917a7ad5705d625))
+* **herdr:** move live panes to new tabs ([2339bcb](https://github.com/dkarter/dotfiles/commit/2339bcbfa0e1a0a9d5a550d147ba9bd3a68eff32))
+* **skills:** add API review, bug reproduction and incremental commits ([c002f89](https://github.com/dkarter/dotfiles/commit/c002f89bd1901ed32669b834de8817670dab7618))
+* **skills:** migrate bootstrap templates to betterleaks v2 ([b7bf1da](https://github.com/dkarter/dotfiles/commit/b7bf1da5e0efadd089035e1bdd823dfd05aeef4b))
+* **tasks:** replace Go Task with mise ([64171be](https://github.com/dkarter/dotfiles/commit/64171bef5c5116adc2ee18a29bcc2ecd1d682fd6))
+* **zsh:** add alias for hunk diff ([d071660](https://github.com/dkarter/dotfiles/commit/d07166023df348bdea99cf8ae318c811a42082bc))
+
+
+### Bug Fixes
+
+* **deps:** update dependency @fission-ai/openspec to v2.4.2 ([#568](https://github.com/dkarter/dotfiles/issues/568)) ([7ba779e](https://github.com/dkarter/dotfiles/commit/7ba779e6a08b4af45799731e044ac5efbd2a6b94))
+* **deps:** update dependency @opencode/browse to v0.5.1 ([#541](https://github.com/dkarter/dotfiles/issues/541)) ([41b67be](https://github.com/dkarter/dotfiles/commit/41b67be54dee68a41d648af12022b28fa8740db0))
+* **deps:** update dependency @opencode/browse to v0.5.2 ([#574](https://github.com/dkarter/dotfiles/issues/574)) ([dfa8be3](https://github.com/dkarter/dotfiles/commit/dfa8be3d46c5673c3cbb3e263985b5a397338bbf))
+* **deps:** update dependency @opencode/cli to v2.6.4 ([#549](https://github.com/dkarter/dotfiles/issues/549)) ([d08e072](https://github.com/dkarter/dotfiles/commit/d08e0728075878c4716bb37dc8994beb1dfba0ab))
+* **deps:** update dependency @opencode/cli to v2.6.5 ([#560](https://github.com/dkarter/dotfiles/issues/560)) ([13fd0b3](https://github.com/dkarter/dotfiles/commit/13fd0b3e128251b12eb2b1fa60863e5763bd64e1))
+* **deps:** update dependency @opencode/cli to v2.6.6 ([#563](https://github.com/dkarter/dotfiles/issues/563)) ([3039a4c](https://github.com/dkarter/dotfiles/commit/3039a4c31313be10b180223f68d4f015f4308941))
+* **deps:** update dependency @opencode/plugin to v2.6.3 ([#542](https://github.com/dkarter/dotfiles/issues/542)) ([4540faf](https://github.com/dkarter/dotfiles/commit/4540faf1ac3679564bcaca40acbfeb39a105b6a9))
+* **deps:** update dependency @opencode/plugin to v2.6.4 ([#550](https://github.com/dkarter/dotfiles/issues/550)) ([29dbe2d](https://github.com/dkarter/dotfiles/commit/29dbe2d82827ea022fe8e7e053f09922d848487a))
+* **deps:** update dependency @opencode/plugin to v2.6.5 ([#561](https://github.com/dkarter/dotfiles/issues/561)) ([1989bda](https://github.com/dkarter/dotfiles/commit/1989bda670dea95cbba931cd9e84d1a4ec2d98a6))
+* **deps:** update dependency @opencode/plugin to v2.6.6 ([#564](https://github.com/dkarter/dotfiles/issues/564)) ([22a6bf6](https://github.com/dkarter/dotfiles/commit/22a6bf6789fc9c4c17896f4d0f855d904f9a2dd4))
+* **deps:** update dependency @opencode/plugin to v2.6.7 ([#570](https://github.com/dkarter/dotfiles/issues/570)) ([88c9176](https://github.com/dkarter/dotfiles/commit/88c91766740b0dabe77979fc5f5b047760770912))
+* **deps:** update dependency chrome-devtools-mcp to v1.17.0 ([#543](https://github.com/dkarter/dotfiles/issues/543)) ([86d8e76](https://github.com/dkarter/dotfiles/commit/86d8e765031c7025f122ca87322546816dbdede4))
+* **herdr:** smooth worktree joins and add a dotfiles badge ([0bb3fea](https://github.com/dkarter/dotfiles/commit/0bb3feac774bce2b2b801809f2cd4226a407ab6b))
+* **herdr:** use live project icons and compact agent rows ([0767155](https://github.com/dkarter/dotfiles/commit/07671556d062391d7c74253432129bb8de89fb4d))
+* **mise:** add project local shell alias task = mise run ([8174267](https://github.com/dkarter/dotfiles/commit/81742674caed97d2b0c38cf98ac35fe8474adae0))
+* **mise:** install notarized 1Password CLI ([999fb0d](https://github.com/dkarter/dotfiles/commit/999fb0d37902ee9f1cdcc9496445dbc0cd5fa0d1))
+* **mise:** refresh PyYAML for yq and yamllint on Python 3.15 ([9681764](https://github.com/dkarter/dotfiles/commit/9681764134c7d8555747fce477d274e41157a0b8))
+* **mise:** update tools ([a6f751e](https://github.com/dkarter/dotfiles/commit/a6f751ea275bf2f34aba823e1b41f78123674267))
+* **nvim:** fix seamless nav in rex ([504cc86](https://github.com/dkarter/dotfiles/commit/504cc866447121f64e4b2ded24f9fe467243e51c))
+* **nvim:** resolve Lua diagnostics and update the diagnostic jump callback ([d523e44](https://github.com/dkarter/dotfiles/commit/d523e44519286b86c0029d8a655e164bdff9f8c9))
+* **nvim:** temporary fix for bullets.nvim for empty bufs ([079e12f](https://github.com/dkarter/dotfiles/commit/079e12f4f64a7f0b85561ae73e867a76b8c39276))
+* **opencode:** remove vmpal from committed mcps ([a62992b](https://github.com/dkarter/dotfiles/commit/a62992b7def45215aaf247888a616eabf3467c7c))
+* **orb:** migrate the known arbitre signer pin ([#546](https://github.com/dkarter/dotfiles/issues/546)) ([fbefd33](https://github.com/dkarter/dotfiles/commit/fbefd33d4b4937f8d66140b49bb34238ff8b0eec))
+
 ## [34.0.0](https://github.com/dkarter/dotfiles/compare/v33.0.0...v34.0.0) (2026-12-19)
 
 <!-- pullfrog-summary:start -->
