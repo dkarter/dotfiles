@@ -1460,6 +1460,40 @@ url = "https://github.com/anomalyco/blood/releases/download/v0.0.21/blood-0.0.21
 url_api = "https://api.github.com/repos/anomalyco/blood/releases/assets/930724261"
 provenance = "github-attestations"
 
+[[tools."github:anomalyco/bloodshot"]]
+version = "0.1.1"
+backend = "github:anomalyco/bloodshot"
+specifiers = ["latest"]
+
+[tools."github:anomalyco/bloodshot"."platforms.linux-x64"]
+checksum = "sha256:81e318b5fcd81b150e132d4a982801979933cabb27cb2b17d537fe5045decb1f"
+checksum_source = "mise-versions"
+url = "https://github.com/anomalyco/bloodshot/releases/download/v0.1.1/bloodshot-0.1.1-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/bloodshot/releases/assets/943430495"
+
+[tools."github:anomalyco/bloodshot"."platforms.linux-x64-baseline"]
+checksum = "sha256:81e318b5fcd81b150e132d4a982801979933cabb27cb2b17d537fe5045decb1f"
+checksum_source = "mise-versions"
+url = "https://github.com/anomalyco/bloodshot/releases/download/v0.1.1/bloodshot-0.1.1-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/bloodshot/releases/assets/943430495"
+
+[tools."github:anomalyco/bloodshot"."platforms.linux-x64-musl"]
+checksum = "sha256:81e318b5fcd81b150e132d4a982801979933cabb27cb2b17d537fe5045decb1f"
+checksum_source = "mise-versions"
+url = "https://github.com/anomalyco/bloodshot/releases/download/v0.1.1/bloodshot-0.1.1-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/bloodshot/releases/assets/943430495"
+
+[tools."github:anomalyco/bloodshot"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:81e318b5fcd81b150e132d4a982801979933cabb27cb2b17d537fe5045decb1f"
+checksum_source = "mise-versions"
+url = "https://github.com/anomalyco/bloodshot/releases/download/v0.1.1/bloodshot-0.1.1-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/bloodshot/releases/assets/943430495"
+
+[tools."github:anomalyco/bloodshot"."platforms.macos-arm64"]
+checksum = "sha256:e75da3d380bf8b440f13800d7ad7148d3d218822aa512d0309d42650c94c9486"
+url = "https://github.com/anomalyco/bloodshot/releases/download/v0.1.1/bloodshot-0.1.1-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/bloodshot/releases/assets/943430846"
+
 [[tools."github:ast-grep/ast-grep"]]
 version = "0.51.4"
 backend = "github:ast-grep/ast-grep"
