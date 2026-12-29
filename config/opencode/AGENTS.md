@@ -20,6 +20,13 @@ headers, without the user's explicit permission. Commands that render resolved
 configuration or environment variables must be treated as credential access
 when they can expand secret references.
 
+## Browser tasks
+
+When I say “browse” for a browser task, check `command -v browse` first.
+If available, use the `browse` CLI (`@opencode/browse`). Run `browse --help`
+for the agent guide. Ask before switching tools unless I request another tool.
+If `browse` is missing, use the available browser tools without asking.
+
 ## Git Commit Signing
 
 Never bypass Git commit signing. Do not use `commit.gpgsign=false`,
