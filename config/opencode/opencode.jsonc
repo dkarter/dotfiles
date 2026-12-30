@@ -140,6 +140,11 @@
           "effect": "ask"
         },
         {
+          "action": "opencode_api",
+          "resource": "*",
+          "effect": "ask"
+        },
+        {
           "action": "shell",
           "resource": "bun run *",
           "effect": "allow"
