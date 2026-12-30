@@ -53,6 +53,7 @@ signing works again.
 ## VM testing
 
 - Use a disposable clone for VM testing. Leave base VMs untouched, and clean up the clone and any test assets afterward.
+- When VMPal is available, validate Herdr desktop (native) changes in a disposable VMPal clone so the user's live workspace stays undisturbed.
 
 ## Communication
 
