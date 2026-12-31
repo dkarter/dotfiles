@@ -123,8 +123,7 @@ augroup('LSP Stuff', {
   },
 })
 
--- insert debugger statements quickly - in reality I don't use this much anymore
--- now that I have DAP
+-- Insert debugger statements quickly
 augroup('DebuggerBrevs', {
   {
     event = { 'FileType' },

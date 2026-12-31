@@ -350,21 +350,6 @@ M.trouble_mappings = {
 
 -- stylua: ignore
 ---@type LazyKeysSpec[]
-M.nvim_dap_mappings = {
-  { '<leader>dd', function() require('dap').continue() end, desc = '[D]ebug: Start/Continue' },
-  { '<leader>dc', function() require('dap').continue() end, desc = '[D]ebug: Continue' },
-  { '<leader>di', function() require('dap').step_into() end , desc = '[D]ebug: Step [I]nto' },
-  { '<leader>do', function() require('dap').step_over() end, desc = '[D]ebug: Step [o]ver' },
-  { '<leader>dO', function() require('dap').step_out() end, desc = '[D]ebug: Step [O]ut' },
-  { '<leader>db', function() require('dap').toggle_breakpoint() end, desc = '[D]ebug: Toggle [B]reakpoint' },
-  { '<leader>dB', function() require('dap').set_breakpoint(vim.fn.input 'Breakpoint condition: ') end, desc = '[D]ebug: Toggle (Conditional) [B]reakpoint' },
-  { '<leader>?',  function() require('dapui').eval(nil, { enter = true }) end, desc = 'Debug: Show Value' },
-    -- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
-  { '<leader>dt', function() require('dapui').toggle() end, desc = '[D]ebug [T]oggle' },
-}
-
--- stylua: ignore
----@type LazyKeysSpec[]
 M.todo_comments_mappings = {
   { "]t",         function() require("todo-comments").jump_next() end, desc = "Next todo comment" },
   { "[t",         function() require("todo-comments").jump_prev() end, desc = "Previous todo comment" },
@@ -505,13 +490,6 @@ M.opencode_mappings = {
   { "<leader>oa", function() require("opencode").prompt("@this ") end, mode = { "n", "x" }, desc = "OpenCode Add @this (no submit)"},
   { "<leader>os", function() require("opencode").select() end, mode = { "n", "x" }, desc = "OpenCode select action"},
   { "<leader>oc", function() require("opencode.config").opts.server.toggle() end, desc = "OpenCode (Toggle)"},
-}
-
----@type LazyKeysSpec[]
-M.claudecode_mappings = {
-  -- Diff management
-  { '<leader>ay', '<cmd>ClaudeCodeDiffAccept<cr>', desc = 'Accept diff (y)' },
-  { '<leader>an', '<cmd>ClaudeCodeDiffDeny<cr>', desc = 'Deny diff (n)' },
 }
 
 M.fugitive_mappings = function()

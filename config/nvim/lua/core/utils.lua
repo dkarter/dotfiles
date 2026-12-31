@@ -18,13 +18,6 @@ function M.load_local_vimrc()
 end
 
 M.icons = {
-  dap = {
-    Stopped = { '󰁕 ', 'DiagnosticWarn', 'DapStoppedLine' },
-    Breakpoint = ' ',
-    BreakpointCondition = ' ',
-    BreakpointRejected = { ' ', 'DiagnosticError' },
-    LogPoint = '.>',
-  },
   diagnostics = {
     Error = ' ',
     Warn = ' ',

@@ -25,7 +25,6 @@ local packages = {
   'elm-language-server',
   'eslint-lsp',
   'gopls',
-  'go-debug-adapter',
   'goimports',
   'golangci-lint',
   'golangci-lint-langserver',
@@ -51,11 +50,6 @@ local packages = {
   'vim-language-server',
   'yaml-language-server',
   'zls',
-
-  -- DAP
-  'bash-debug-adapter',
-  'delve',
-  'js-debug-adapter',
 
   -- Other utils
   'tree-sitter-cli',
