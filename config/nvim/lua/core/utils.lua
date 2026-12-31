@@ -4,19 +4,6 @@ function M.in_herdr()
   return vim.env.HERDR_SESSION ~= nil or vim.env.HERDR_PANE_ID ~= nil or vim.env.HERDR_ENV ~= nil
 end
 
--- Load project specific vimrc
-function M.load_local_vimrc()
-  local cwd = vim.fn.getcwd()
-  local home_dir = vim.fn.expand '~'
-  local local_vimrc = vim.fn.glob(cwd .. '/.vimrc')
-
-  if cwd ~= home_dir and vim.fn.empty(local_vimrc) == 0 then
-    vim.notify '------> loading local vimrc for project'
-    vim.opt.exrc = true
-    vim.cmd('source ' .. local_vimrc)
-  end
-end
-
 M.icons = {
   diagnostics = {
     Error = ' ',

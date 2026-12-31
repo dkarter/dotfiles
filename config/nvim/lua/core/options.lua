@@ -5,6 +5,7 @@ opt.hidden = true --  enable hidden unsaved buffers
 opt.termguicolors = true --  enable true colors
 opt.cursorline = true -- highlight the current line
 opt.confirm = true -- confirm to save changes before exiting modified buffer
+opt.exrc = true -- Ask before running new or changed project configs (.nvim.lua, .nvimrc, .exrc).
 
 -- automatrically reload files changed outside of vim
 opt.autoread = true

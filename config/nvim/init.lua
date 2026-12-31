@@ -108,6 +108,3 @@ require('lazy').setup({
     },
   },
 })
-
--- Load project specific vimrc
-require('core.utils').load_local_vimrc()
