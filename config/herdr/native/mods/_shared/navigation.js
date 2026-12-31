@@ -1,5 +1,5 @@
 import { View, div } from 'gpui-kit';
-import { checking, closeOverlay, focused, hc, notify, props, run, terminals } from 'herdr';
+import { checking, closeOverlay, focused, props, run, terminals } from 'herdr';
 
 export default class Navigate extends View {
   init() {
@@ -12,11 +12,7 @@ export default class Navigate extends View {
 
     if (/^(nvim(?:-.*)?|vim|view|lvim|vi)$/.test(program ?? '')) {
       // The editor handles the key and only moves Herdr focus at a split edge.
-      hc(['keys', address, `ctrl+${key}`])
-        .then(({ code, stderr }) => {
-          if (code !== 0) throw new Error(stderr.trim() || 'Could not send the key to the editor');
-        })
-        .catch((error) => notify({ title: 'Pane navigation', body: String(error), level: 'warning' }));
+      run('terminal.send_key', { terminal: address, keys: `ctrl-${key}` });
     } else if (pane?.pane) {
       run('pane.go', { direction });
     }
