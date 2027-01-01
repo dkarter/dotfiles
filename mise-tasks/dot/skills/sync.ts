@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-//MISE description="Synchronizes repo and local skills into global skill directories"
+//MISE description="Synchronizes repo, local, and upstream skills into global skill directories"
 //MISE alias="dots:skills:sync"
 //USAGE flag "--generate-cli-skills <enabled>" help="Generate skills from installed CLIs" env="GENERATE_CLI_SKILLS" default="true" {
 //USAGE   choices "true" "false"
@@ -10,6 +10,7 @@ import {
   lstatSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   readdirSync,
   readlinkSync,
   realpathSync,
@@ -21,7 +22,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join, sep } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 
 const home = homedir();
 const repoAgents = realpathSync('./agents');
@@ -149,6 +150,38 @@ function needsLink(path: string, target: string): boolean {
   return true;
 }
 
+function syncBloodSkill() {
+  const source = 'anomalyco/blood';
+  const lock = join(home, '.agents', '.skill-lock.json');
+  const installed = stat(lock) && JSON.parse(readFileSync(lock, 'utf8')).skills?.blood;
+  if (installed && installed.source !== source) {
+    throw new Error(`Refusing to replace blood from ${installed.source}`);
+  }
+
+  const [skill, link] = destinations.map((dir) => join(dir, 'blood'));
+  const entry = lstat(skill);
+  const alias = lstat(link);
+  if (
+    (entry && (!installed || !entry.isDirectory())) ||
+    (alias && (!installed || !alias.isSymbolicLink() || resolve(dirname(link), readlinkSync(link)) !== skill))
+  ) {
+    throw new Error('Refusing to replace an unmanaged blood skill');
+  }
+  const complete = alias && stat(join(skill, 'SKILL.md'))?.isFile();
+  const args = complete
+    ? ['update', 'blood']
+    : ['add', source, '--skill', 'blood', '--agent', 'opencode', 'claude-code'];
+  const result = Bun.spawnSync(['aubx', 'skills', ...args, '-g', '-y'], {
+    env: { ...process.env, SKILLS_NO_TELEMETRY: '1' },
+    stdout: 'inherit',
+    stderr: 'inherit',
+  });
+  if (!result.success) {
+    if (!complete) throw new Error('Failed to install the Blood skill');
+    console.error('Failed to update the Blood skill; keeping the installed version');
+  }
+}
+
 function syncSkills() {
   mkdirSync(localSkills, { recursive: true });
   mkdirSync(join(home, '.claude'), { recursive: true });
@@ -204,6 +237,8 @@ function syncSkills() {
       }
     }
   }
+
+  if (!activeNames.has('blood')) syncBloodSkill();
 }
 
 try {
