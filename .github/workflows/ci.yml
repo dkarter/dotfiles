@@ -34,7 +34,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libreadline-dev
 
       - name: Install Runtimes w/ MISE (and cache)
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
 
       - name: Validate mise tasks
         run: mise tasks validate
@@ -54,7 +54,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Runtimes w/ MISE
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
 
       - name: Run yamllint
         run: mise run ci:yaml:lint
@@ -74,7 +74,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Runtimes w/ MISE
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
 
       - name: Run aube audit
         run: aube audit
@@ -94,7 +94,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Runtimes w/ MISE
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
 
       - name: Format check
         run: mise run ci:format:check
@@ -114,7 +114,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Runtimes w/ MISE
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
         with:
           reshim: true
 
@@ -136,7 +136,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Runtimes w/ MISE
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
 
       - name: Run Diagnostics Check
         run: mise run ci:shell:lint
@@ -156,7 +156,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Runtimes w/ MISE
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
 
       - name: Run Diagnostics Check
         run: mise run ci:spelling:lint

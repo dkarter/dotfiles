@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Runtimes w/ MISE
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
 
       - name: Validate channel schemas
         run: mise run ci:television:lint
