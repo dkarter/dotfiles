@@ -79,7 +79,9 @@ local checks = new Mapping<String, Step> {
     check = new CommandSpec {
       effect = "write"
       command = """
-      VIMRUNTIME="$(NVIM_LOG_FILE="${TMPDIR:-/tmp}/nvim-lua-lint.log" nvim --headless --clean --cmd 'lua io.stdout:write(vim.env.VIMRUNTIME)' --cmd qa)" \
+      VIMRUNTIME="$(NVIM_LOG_FILE="${TMPDIR:-/tmp}/nvim-lua-lint.log" nvim --headless --clean --cmd 'lua io.stdout:write(vim.env.VIMRUNTIME)' --cmd qa)" &&
+      test -d "$VIMRUNTIME" &&
+      export VIMRUNTIME &&
         lua-language-server \
           --check config/nvim/lua \
           --checklevel=Warning \
