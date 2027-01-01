@@ -268,3 +268,9 @@ auto_prune = true
 
 [settings.self_update]
 auto = true
+
+[settings.skills]
+global_dirs = [".agents/skills", ".claude/skills"]
+
+[skills.blood]
+source = "github:anomalyco/blood"

@@ -39,7 +39,11 @@ run = ["mise trust --yes --silent", "mise install --locked"]
 
 ["mise:tools:update"]
 description = "Updates all mise based tools"
-run = "mise up"
+run = [
+  "mise up",
+  # Follow Blood's default branch without changing the compiler's release delay.
+  "mise skills upgrade -g blood --minimum-release-age 0s",
+]
 
 ["mise:tools:outdated"]
 description = "List all outdated tools, including major bumps"
