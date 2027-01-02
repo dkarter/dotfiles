@@ -129,7 +129,14 @@ return {
             local main_branch = vim.trim(
               vim.fn.system '{ gh pr view --json baseRefName --jq .baseRefName 2>/dev/null; } || gh repo view --json defaultBranchRef --jq .defaultBranchRef.name'
             )
-            local output = vim.fn.systemlist('git diff --name-only ' .. main_branch)
+            if vim.v.shell_error ~= 0 or main_branch == '' then
+              return {}
+            end
+            local output = vim.fn.systemlist { 'git', 'diff', '--name-only', '--end-of-options', main_branch, '--' }
+            if vim.v.shell_error ~= 0 then
+              vim.notify(table.concat(output, '\n'), vim.log.levels.ERROR)
+              return {}
+            end
             return vim.tbl_map(function(file)
               return {
                 text = file,

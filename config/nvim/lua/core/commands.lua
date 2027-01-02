@@ -16,29 +16,22 @@ cmd('ReloadModules', utils.reload_modules, {})
 --- Powers :Cfd
 ---@param input table command input
 local function search_with_fd(input)
-  local args = { '--regex', '--hidden', '--type file' }
+  local args = { 'fd', '--regex', '--hidden', '--type', 'file' }
 
   -- search on the full path if the command was banged
   if input.bang then
     table.insert(args, '--full-path')
   end
 
-  local cmd = 'fd ' .. table.concat(args, ' ') .. ' ' .. input.args
-
-  -- Run the fd command
-  local handle = io.popen(cmd)
-
-  -- a nil check for handle (linter told me to, not sure how this happens)
-  if not handle then
+  vim.list_extend(args, { '--', input.args })
+  local result = vim.fn.systemlist(args)
+  if vim.v.shell_error ~= 0 then
+    vim.notify(table.concat(result, '\n'), vim.log.levels.ERROR)
     return
   end
 
-  local result = handle:read '*a'
-  handle:close()
-
-  -- Split the result into lines
   local lines = {}
-  for line in result:gmatch '[^\r\n]+' do
+  for _, line in ipairs(result) do
     table.insert(lines, { filename = line, lnum = 1, col = 1, text = line })
   end
 

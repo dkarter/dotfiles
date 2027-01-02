@@ -11,8 +11,10 @@ return {
     vim.api.nvim_create_autocmd({ 'FileType' }, {
       pattern = { 'toml', 'yaml', 'markdown' },
       group = group,
-      callback = function()
-        require('otter').activate()
+      callback = function(ev)
+        if require('core.security').allowed(ev.buf) then
+          require('otter').activate()
+        end
       end,
     })
   end,

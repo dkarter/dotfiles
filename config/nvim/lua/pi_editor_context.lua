@@ -220,7 +220,7 @@ local function capture()
 
   local bufnr = vim.api.nvim_get_current_buf()
   local file_path = vim.api.nvim_buf_get_name(bufnr)
-  if file_path == '' then
+  if file_path == '' or require('core.security').private(bufnr) then
     held_visual = nil
     pending_visual = nil
     publish(nil)
@@ -305,11 +305,15 @@ function M.apply()
 
   local group = vim.api.nvim_create_augroup('PiEditorContext', { clear = true })
   vim.api.nvim_create_autocmd(
-    { 'CursorMoved', 'CursorMovedI', 'BufEnter', 'WinEnter', 'TextChanged', 'TextChangedI' },
+    { 'CursorMoved', 'CursorMovedI', 'BufEnter', 'BufFilePost', 'WinEnter', 'TextChanged', 'TextChangedI' },
     {
       group = group,
-      callback = function()
-        schedule_capture()
+      callback = function(ev)
+        if require('core.security').private(ev.buf) then
+          capture()
+        else
+          schedule_capture()
+        end
       end,
       desc = 'Debounce Pi editor context updates',
     }

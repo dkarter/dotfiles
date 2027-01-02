@@ -14,6 +14,7 @@ return {
     local b = null_ls.builtins
 
     null_ls.setup {
+      should_attach = require('core.security').allowed,
       sources = {
         ----------------------
         --   Code Actions   --

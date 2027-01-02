@@ -7,6 +7,9 @@ return {
   ---@module 'copilot'
   ---@type CopilotConfig
   opts = {
+    should_attach = function(buf)
+      return vim.bo[buf].buflisted and vim.bo[buf].buftype == '' and not require('core.security').private(buf)
+    end,
     suggestion = {
       enabled = true,
       auto_trigger = true,

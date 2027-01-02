@@ -44,10 +44,43 @@ M.setup = function()
     end,
   })
 
-  -- enable additional LSP servers that are not installed via mason here
-  -- their configs should be in lsp/<server_name>.lua
-  vim.lsp.enable 'dexter'
-  vim.lsp.enable 'denols'
+  -- Gate each buffer before server startup, including reuse of an existing client.
+  local function enable_servers()
+    local servers = require('mason-lspconfig').get_installed_servers()
+    vim.list_extend(servers, { 'dexter', 'denols' })
+    local pending = {}
+    for _, name in ipairs(servers) do
+      if not vim.lsp.is_enabled(name) then
+        local ok, overrides = pcall(require, 'mason-lspconfig.lsp.' .. name)
+        if ok then
+          vim.lsp.config(name, overrides)
+        end
+        local config = vim.lsp.config[name]
+        if config then
+          local resolve = config.root_dir
+          vim.lsp.config(name, {
+            root_dir = function(buf, start)
+              if not require('core.security').allowed(buf) then
+                return
+              end
+              if type(resolve) == 'function' then
+                resolve(buf, start)
+              else
+                -- Neovim still resolves root_markers when root_dir is nil.
+                start(resolve)
+              end
+            end,
+          })
+          table.insert(pending, name)
+        end
+      end
+    end
+    if #pending > 0 then
+      vim.lsp.enable(pending)
+    end
+  end
+  enable_servers()
+  require('mason-registry'):on('package:install:success', vim.schedule_wrap(enable_servers))
 end
 
 return M

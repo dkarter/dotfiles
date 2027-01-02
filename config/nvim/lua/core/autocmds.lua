@@ -2,6 +2,7 @@
 
 local augroup = require('core.utils').augroup
 
+require('core.security').setup()
 require('pi_editor_context').apply()
 
 augroup('EditingPlugins', {

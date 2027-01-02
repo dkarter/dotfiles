@@ -21,10 +21,10 @@ return {
     { 'b0o/schemastore.nvim', lazy = true },
   },
   opts = {
-    automatic_enable = true,
+    automatic_enable = false, -- core.lsp checks project trust before starting each server
   },
   config = function(_self, opts)
-    require('core.lsp').setup()
     require('mason-lspconfig').setup(opts)
+    require('core.lsp').setup()
   end,
 }

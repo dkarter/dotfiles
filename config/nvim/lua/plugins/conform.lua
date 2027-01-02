@@ -102,7 +102,7 @@ return {
     -- Set up format-on-save
     format_on_save = function(bufnr)
       -- Disable with a global or buffer-local variable
-      if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
+      if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat or not require('core.security').allowed(bufnr) then
         return
       end
 
@@ -162,6 +162,10 @@ return {
     })
 
     vim.api.nvim_create_user_command('Format', function()
+      if not require('core.security').allowed(0) then
+        vim.notify 'Formatting restricted. Use :ProjectTrust for trusted projects.'
+        return
+      end
       conform.format { async = true }
     end, {
       desc = 'Format file',
